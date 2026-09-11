@@ -38,3 +38,4 @@ Use this in a PR, issue, or fresh model conversation. Git already records change
 ## Next bounded action
 
 - One concrete next action:
+- If unknown: blocking question and proposed short plan for Alyson to approve:

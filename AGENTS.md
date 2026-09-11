@@ -23,7 +23,8 @@ These rules apply to every human and AI contributor in this repository. Read `ET
 4. Make a reversible step that leaves the repository valid.
 5. Run proportionate checks and inspect the diff.
 6. Record rationale, evidence labels, residual risks, and unresolved questions in the handoff or PR—not a duplicate file history.
-7. Stop at the task boundary or human-approval gate.
+7. State the next concrete step after every completed step. If the next step depends on missing information or a human choice, ask Alyson and create or update the plan instead of leaving an open-ended handoff.
+8. Stop at the task boundary or human-approval gate.
 
 ## Risk tiers and gates
 
@@ -53,6 +54,7 @@ When uncertain, choose the higher tier. Models cannot downgrade their own work t
 - Models work independently from `.hydra/TASK_PACKET.md`, relevant repository content, and Git diffs. Shared chat history is never required.
 - Use provider-neutral outputs: unified diffs, commits, test results, evidence lists, and `.hydra/HANDOFF.md` fields.
 - Checkpoint at coherent boundaries with a valid repository state. A credit limit is a pause condition: record the base/head ref, completed checks, unresolved questions, and the next bounded action.
+- Every progress update and final handoff must identify what happens next. If no valid next action can be determined, state the blocking question and propose a short plan for Alyson to approve.
 - Do not duplicate another model's work without a stated review purpose. Prefer the smallest adequate model and context.
 
 ## Human approval boundaries

@@ -29,4 +29,4 @@
 
 ## Next bounded action
 
-
+- One concrete next action, or the blocking question and proposed short plan:
