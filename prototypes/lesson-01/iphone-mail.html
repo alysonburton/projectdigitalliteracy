@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PDL fictional billing email — unapproved practice prototype</title>
+<!--
+SCOPE AND CONTEXT RECORD — PENDING ACCEPTANCE
+Standalone, second priority after HLS MVP. Does not replay pdl-lesson-1-part-2,
+modify either Lesson 1, or adapt approved curriculum. No other issue completion
+is claimed. The task lists the SMS dependency as merged; merge state has not
+been independently verified here. This file has no dependency on the SMS file.
+Inspected supplied context: docs/process/PROJECT_DECISIONS.md,
+docs/product/LEARNING_PHILOSOPHY.md, docs/product/MVP_SPEC.md, and supplemental
+prototypes/lesson-01/iphone-messages.html. DR-002 informs Stop/Check/Verify and
+clues-not-proof; DR-003 informs accessibility; DR-008/009 and the philosophy
+inform learner-controlled reversible support. This is fictional exploratory
+content, not an assessment or evidence of educational effectiveness.
+Feedback inspected: supplied feedback is null. Supplemental SMS comments also
+record unavailable prior feedback and pending reviews; they are not approvals.
+No prior Designer, owner, learner, or independent QA feedback was supplied.
+Feedback retrieval/reconciliation remains pending; do not invent feedback.
+
+OUTSTANDING SEPARATE REVIEW GATES:
+- REQUEST TO DESIGNER: please visually review this email screen at phone width,
+  enlarged text, focus states, support layouts, and explanation layouts.
+  Designer reviews/designs visual screens only; Developer implements HTML/CSS/JS.
+  This request does not mean a review has occurred.
+- Owner editorial approval and content/research validation remain pending.
+- Regression execution, manual accessibility/safety checks, and independent
+  QA/Checker/Menace review remain pending. No execution or approval is claimed.
+- Keep separately reviewed and pending acceptance until these gates complete.
+
+TEST INVOCATION:
+Open this HTML alone offline. Expand Developer checks and activate Run inline
+regression tests, or call window.runPDLMailTests() in the browser console.
+The synchronous suite clicks real DOM controls, reports PASS/FAIL, returns
+results, and resets practice. It uses no network, dependencies, or storage.
+Repository check supplied: node --test. Run that separately in the repository;
+this browser DOM suite is not claimed to be discovered by node --test.
+
+MANUAL ACCESSIBILITY / SAFETY CHECKLIST — ALL PENDING:
+1. Open offline. Confirm prominent fictional PDL / NOT approved curriculum
+   labels and complete styling. Network inspector: only the local document,
+   no outbound requests. No logo, real account, reply, form, call or payment.
+2. Tab and Shift+Tab through EVERY control: sender, verification simulation,
+   three modes, walkthrough Next (when shown), explanation Return (when shown),
+   Retry, Developer checks summary, and test runner. Confirm logical order,
+   >=44px targets, visible focus, no traps; test Enter/Space on each button
+   and the summary. No navigation or information collection must occur.
+3. VoiceOver/Safari and NVDA/Firefox: check headings, meaningful sender/link
+   simulation names, group label, pressed/expanded states. Support changes and
+   steps must be announced intelligibly through status; inspection must focus
+   its heading and announce no navigation. Read the full explanation. Return
+   must focus the originating sender/link. Test both origins, switching modes
+   while explanation is open, every walkthrough step, and retry focus return.
+   Confirm hidden content is absent from the accessibility tree.
+4. At 320 CSS px and 200%/400% zoom, check no clipped content or horizontal
+   reading scroll. Long sender address must wrap; all controls stay reachable.
+5. Enable OS reduced motion: no animation, transition, smooth scrolling, or
+   flashing. Test forced colors/high contrast, selected states and focus rings.
+6. Switch all three modes repeatedly in both directions. Walkthrough gives one
+   step at a time; hint asks one targeted question; Let me try removes assistance.
+   Mode changes close prior explanations; retry resets mode, step and feedback.
+7. Inspect both targets. Confirm sender identity, deadline pressure, sensitive
+   information request, clues-not-proof and independent verification are taught.
+   No claim that familiar branding, HTTPS or polished text proves legitimacy.
+   Independent verification must not use this email's address/link/contact.
+8. Run inline regressions, inspect every result, then repeat manual interactions.
+   DOM tests do not certify screen-reader announcements, visual quality, browser
+   network behavior or learning effectiveness. Record findings in review process.
+-->
+<style>
+:root { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #192939; background: #edf1f6; line-height: 1.55; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; }
+main { max-width: 32rem; margin-inline: auto; }
+h1 { font-size: 1.55rem; line-height: 1.25; margin: .5rem 0; }
+h2 { font-size: 1.2rem; line-height: 1.35; }
+p { margin: .7rem 0; }
+.notice { padding: 1rem; margin-bottom: 1rem; border: 2px solid #795900; border-radius: 1rem; background: #fff2cb; }
+.notice strong { display: block; }
+.eyebrow { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 750; }
+.phone { background: #fff; border: 2px solid #acb9c9; border-radius: 1.5rem; overflow: hidden; }
+.mailbar { background: #f3f6fa; padding: .8rem 1rem; border-bottom: 1px solid #bdc9d7; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; }
+.mailbar strong { color: #214e7b; }
+.email, .support, .explanation { padding: 1rem; }
+.email h2 { font-size: 1.4rem; margin: .3rem 0 1rem; }
+.small { font-size: .875rem; color: #43566c; }
+button { font: inherit; line-height: 1.4; color: #174779; border: 1px solid #71839a; border-radius: .65rem; background: #fff; min-height: 44px; padding: .7rem .85rem; cursor: pointer; touch-action: manipulation; max-width: 100%; overflow-wrap: anywhere; }
+button:hover { background: #eaf1fb; }
+button:focus-visible, summary:focus-visible, [tabindex="-1"]:focus { outline: 3px solid #853b00; outline-offset: 4px; }
+.sender { width: 100%; text-align: left; background: #f4f7fb; }
+.sender span { display: block; }
+.sender .name { font-weight: 750; color: #192939; }
+.address { overflow-wrap: anywhere; }
+.meta { border-bottom: 1px solid #c7d1dd; padding-bottom: .8rem; }
+.letter { margin-top: 1.25rem; }
+.verify { display: block; width: 100%; background: #edf4ff; text-align: left; text-decoration: underline; }
+.safe-note { border-left: 3px solid #7a899c; padding-left: .7rem; margin-top: 1rem; }
+.support { border-top: 1px solid #bdc9d7; }
+.support h2 { margin-top: 0; }
+.modes { display: grid; gap: .5rem; }
+.modes button { text-align: left; }
+button[aria-pressed="true"] { background: #204d79; color: white; border-color: #204d79; font-weight: 700; }
+.guidance { background: #f0f5fb; border-left: 4px solid #456e9e; padding: .8rem; margin-top: 1rem; }
+.guidance p { margin: 0; }
+#next { margin-top: .8rem; }
+.explanation { border-top: 3px solid #387159; background: #f1f8f4; }
+.explanation h2 { margin-top: 0; }
+.explanation ol { padding-left: 1.4rem; }
+.explanation li { margin-bottom: .8rem; }
+#retry { width: 100%; margin-top: 1rem; }
+#status { min-height: 1.6em; font-size: .9rem; }
+details { background: #fff; border: 1px solid #acb9c9; padding: .85rem; border-radius: .7rem; margin-top: 1rem; }
+summary { min-height: 44px; padding-block: .5rem; font-weight: 700; cursor: pointer; }
+#test-results { padding-left: 1.4rem; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+@media (max-width: 360px) { body { padding: .5rem; } .email, .support, .explanation { padding: .8rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (forced-colors: active) { button[aria-pressed="true"] { border: 3px solid Highlight; } button:focus-visible, summary:focus-visible, [tabindex="-1"]:focus { outline-color: Highlight; } }
+</style>
+</head>
+<body>
+<main>
+<header class="notice">
+<div class="eyebrow">Project Digital Literacy · Email prototype</div>
+<h1>Pause before verifying billing</h1>
+<strong>Fictional PDL practice</strong>
+<strong>NOT approved curriculum</strong>
+<p>This is a practice email, not your mail app or an account notice. Nothing here signs in, sends a message, or takes payment.</p>
+</header>
+<section class="phone" aria-label="Fictional account and billing email practice">
+<div class="mailbar"><strong>Mail practice</strong><span class="small">1 fictional email · Offline</span></div>
+<article class="email" aria-labelledby="subject">
+<h2 id="subject">Action required: verify your billing today</h2>
+<button type="button" id="sender" class="sender" aria-label="Inspect simulated sender: Harbor Shelf Billing. No email will be sent." aria-controls="explanation" aria-expanded="false">
+<span class="name">Harbor Shelf Billing <span aria-hidden="true">ⓘ</span></span>
+<span class="address">billing@harbor-shelf-review.invalid</span>
+<span class="small">Fictional sender · tap to inspect</span>
+</button>
+<p class="small meta">To: Practice learner<br>Today · 9:14 AM · Fictional email</p>
+<div class="letter">
+<p>Hello member,</p>
+<p>We could not confirm the billing details for your Harbor Shelf subscription. Your account will be suspended in <strong>2 hours</strong> unless you verify now.</p>
+<p>Use the verification link to confirm your account password, full card number, and security code to keep your service active.</p>
+<button type="button" id="verification" class="verify" aria-label="Inspect simulated verification link: Verify billing details. Does not open a website." aria-controls="explanation" aria-expanded="false">Verify billing details <span aria-hidden="true">↗</span></button>
+<p>Harbor Shelf Account Team</p>
+</div>
+<p class="small safe-note">Safe simulation: sender and verification link are inspection buttons only. Harbor Shelf and the .invalid address are fictional. Do not enter any real information; there is nowhere to enter it here.</p>
+</article>
+<section class="support" aria-labelledby="support-title">
+<h2 id="support-title">Choose your support</h2>
+<p class="small">You can take your time and change support whenever you want.</p>
+<div class="modes" role="group" aria-label="Support mode">
+<button type="button" data-mode="walk" aria-pressed="false" aria-controls="guidance">Walk me through it</button>
+<button type="button" data-mode="hint" aria-pressed="false" aria-controls="guidance">Give me a hint</button>
+<button type="button" data-mode="try" aria-pressed="true" aria-controls="guidance">Let me try</button>
+</div>
+<div id="guidance" class="guidance">
+<p id="guidance-text">Take your time. Inspect the sender or verification link when you choose. No clues are shown until you ask.</p>
+<button type="button" id="next" hidden>Next: Check</button>
+</div>
+</section>
+<section id="explanation" class="explanation" aria-labelledby="explanation-title" hidden>
+<h2 id="explanation-title" tabindex="-1">Inspect the email</h2>
+<p id="target-clue"></p>
+<ol>
+<li><strong>Stop</strong> — The two-hour threat is pressure, not a reason to rush. Pause before replying, signing in, paying, or sharing details. You do not need to solve everything at once.</li>
+<li><strong>Check</strong> — The email claims a billing problem and asks for a password, full card number, and security code. Its display name is not verified identity. The sender address and urgent suspension threat are clues, not proof. Familiar branding, polished wording, or HTTPS would not prove the email genuine either.</li>
+<li><strong>Verify</strong> — Leave this email. Separately open the trusted service app you already use or a previously saved trusted website and check account notices there. Alternatively, obtain contact details independently, such as from an earlier trusted statement. Do not use this email’s link, sender address, or supplied contact details to verify its claim. If uncertain, ask a trusted person to help find an independent source. Do not send passwords or security codes in reply.</li>
+</ol>
+<p>No site opened and no information was collected. Independent evidence, rather than a verdict from PDL or the email itself, supports your next decision.</p>
+<button type="button" id="return">Return to email</button>
+</section>
+</section>
+<button type="button" id="retry">Retry practice</button>
+<p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+<details>
+<summary>Developer checks · pending acceptance</summary>
+<p>Designer visual review requested; owner editorial approval and independent QA/Checker/Menace review remain pending. Prior feedback was unavailable.</p>
+<p>Open offline, then run the inline tests below or call <code>window.runPDLMailTests()</code> in the browser console. Tests reset practice. View Source for invocation details, the manual accessibility/safety checklist, and review gates. No tests are claimed as already executed.</p>
+<button type="button" id="run-tests">Run inline regression tests</button>
+<ol id="test-results" aria-label="Inline regression results"></ol>
+</details>
+<noscript><p>JavaScript is needed for local explanations and support controls. This email is fictional. No account or billing action can occur.</p></noscript>
+</main>
+<script>
+'use strict';
+(() => {
+  const el = id => document.getElementById(id);
+  const modes = [...document.querySelectorAll('[data-mode]')];
+  const targets = [el('sender'), el('verification')];
+  const initial = 'Take your time. Inspect the sender or verification link when you choose. No clues are shown until you ask.';
+  const hint = 'One question: what information does this email ask you to share before you have independently checked whether there is a billing problem?';
+  const steps = [
+    'Stop — Take a breath. The deadline does not require an immediate reply. For now, leave the requested action alone.',
+    'Check — Look at the sender address, the two-hour suspension threat, and the password and card details requested. These are clues, not proof. What evidence is missing?',
+    'Verify — Leave the email and separately open your trusted service app or saved trusted website. Check notices there, or find contact details independently. You can ask someone you trust to help.'
+  ];
+  let mode = 'try';
+  let step = 0;
+  let origin = null;
+  const announce = text => { el('status').textContent = text; };
+  function render() {
+    modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    el('guidance-text').textContent = mode === 'walk' ? steps[step] : mode === 'hint' ? hint : initial;
+    el('next').hidden = mode !== 'walk';
+    el('next').textContent = ['Next: Check', 'Next: Verify', 'Start walkthrough again'][step];
+  }
+  function close(restore) {
+    el('explanation').hidden = true;
+    targets.forEach(button => button.setAttribute('aria-expanded', 'false'));
+    if (restore && origin) origin.focus();
+    origin = null;
+  }
+  modes.forEach(button => button.addEventListener('click', () => {
+    close(false);
+    mode = button.dataset.mode;
+    step = 0;
+    render();
+    button.focus();
+    announce(button.textContent + ' selected. ' + el('guidance-text').textContent);
+  }));
+  el('next').addEventListener('click', () => {
+    step = (step + 1) % steps.length;
+    render();
+    announce(steps[step]);
+  });
+  targets.forEach(button => button.addEventListener('click', () => {
+    origin = button;
+    targets.forEach(target => target.setAttribute('aria-expanded', String(target === button)));
+    el('explanation-title').textContent = button.id === 'sender' ? 'Inspecting the simulated sender' : 'Inspecting the simulated verification link';
+    el('target-clue').textContent = button.id === 'sender'
+      ? '“Harbor Shelf Billing” is a display name, not verified identity. The full fictional address is billing@harbor-shelf-review.invalid. A billing-sounding address does not show who sent the email; even a familiar address can be misleading. Check independently rather than replying.'
+      : '“Verify billing details” is link text, not evidence of its destination or owner. This button opens only an explanation. In a real email, do not use a verification link to submit a password or card details under pressure; separately open a trusted service instead.';
+    el('explanation').hidden = false;
+    el('explanation-title').focus();
+    announce('Safe explanation opened. No site opened and no information was collected.');
+  }));
+  el('return').addEventListener('click', () => {
+    close(true);
+    announce('Returned to the inspection button. No email or billing action taken.');
+  });
+  function reset(focus = true) {
+    close(false);
+    mode = 'try';
+    step = 0;
+    el('target-clue').textContent = '';
+    el('explanation-title').textContent = 'Inspect the email';
+    render();
+    if (focus) el('sender').focus();
+    el('status').textContent = '';
+  }
+  el('retry').addEventListener('click', () => {
+    reset();
+    announce('Practice reset. Let me try selected. No information was collected or saved.');
+  });
+
+  // Browser DOM regressions; not a replacement for independent manual review.
+  window.runPDLMailTests = function () {
+    const results = [];
+    const assert = (condition, message) => { if (!condition) throw new Error(message); };
+    const test = (name, fn) => {
+      try { fn(); results.push({ name, pass: true }); }
+      catch (error) { results.push({ name, pass: false, error: error.message }); }
+    };
+    reset(false);
+    targets.forEach(target => test(target.id + ': activation, teaching, announcement and return', () => {
+      target.click();
+      assert(!el('explanation').hidden, 'Explanation must open');
+      assert(document.activeElement === el('explanation-title'), 'Explanation heading focus');
+      assert(target.getAttribute('aria-expanded') === 'true', 'Origin expanded');
+      assert(targets.filter(button => button.getAttribute('aria-expanded') === 'true').length === 1, 'Only origin expanded');
+      const text = el('explanation').textContent;
+      ['Stop', 'Check', 'Verify', 'clues, not proof', 'password', 'card number', 'two-hour', 'Separately open', 'Do not use this email'].forEach(part => assert(text.includes(part), 'Missing safety explanation: ' + part));
+      assert(el('target-clue').textContent.includes(target.id === 'sender' ? 'display name' : 'link text'), 'Target-specific clue');
+      assert(el('status').textContent.includes('No site opened'), 'Safety announcement');
+      el('return').click();
+      assert(el('explanation').hidden, 'Return closes explanation');
+      assert(document.activeElement === target, 'Return restores origin focus');
+      assert(targets.every(button => button.getAttribute('aria-expanded') === 'false'), 'Expanded states reset');
+    }));
+    test('Distinct reversible support modes and all walkthrough steps', () => {
+      const texts = new Set();
+      ['walk', 'hint', 'try', 'walk', 'try', 'hint'].forEach(value => {
+        const button = modes.find(item => item.dataset.mode === value);
+        button.click();
+        assert(mode === value && step === 0, 'Selected mode starts at first step');
+        assert(document.activeElement === button, 'Mode retains focus');
+        assert(modes.filter(item => item.getAttribute('aria-pressed') === 'true').length === 1, 'One pressed mode');
+        assert(button.getAttribute('aria-pressed') === 'true', 'Correct pressed mode');
+        assert(el('next').hidden === (value !== 'walk'), 'Next only in walkthrough');
+        assert(el('status').textContent.includes(el('guidance-text').textContent), 'Guidance announced');
+        texts.add(el('guidance-text').textContent);
+      });
+      assert(texts.size === 3, 'Three distinct assistance texts');
+      modes[0].click();
+      el('next').focus();
+      [1, 2, 0].forEach(expected => {
+        el('next').click();
+        assert(step === expected && el('guidance-text').textContent === steps[expected], 'Walkthrough step sequence');
+        assert(document.activeElement === el('next'), 'Next focus remains visible');
+        assert(el('status').textContent === steps[expected], 'Step announcement');
+      });
+    });
+    test('Every mode closes an open explanation safely', () => {
+      modes.forEach(button => {
+        el('verification').click();
+        button.click();
+        assert(el('explanation').hidden, 'Old explanation hidden');
+        assert(document.activeElement === button, 'Focus not hidden');
+        assert(targets.every(target => target.getAttribute('aria-expanded') === 'false'), 'Expanded reset');
+      });
+    });
+    test('Retry restores initial mode, step, content and focus', () => {
+      modes[0].click();
+      el('next').click();
+      el('sender').click();
+      el('retry').click();
+      assert(mode === 'try' && step === 0, 'Initial state');
+      assert(el('explanation').hidden && el('next').hidden, 'Initial visibility');
+      assert(el('target-clue').textContent === '', 'Prior feedback cleared');
+      assert(el('guidance-text').textContent === initial, 'Initial guidance');
+      assert(modes[2].getAttribute('aria-pressed') === 'true', 'Let me try selected');
+      assert(document.activeElement === el('sender'), 'Retry focuses sender');
+      assert(el('status').textContent.includes('Practice reset'), 'Reset announcement');
+      modes[0].click();
+      assert(el('guidance-text').textContent === steps[0], 'Walkthrough restarts');
+    });
+    test('No external resources, destinations, forms or data-entry controls', () => {
+      assert(!document.querySelector('a, area, form, input, textarea, select, iframe, frame, object, embed, img, image, video, audio, source, track, link, base'), 'Unexpected actionable/resource element');
+      assert(!document.querySelector('[href], [src], [srcset], [action], [formaction], [ping], [poster], [contenteditable]'), 'Destination or data-entry attribute');
+      assert([...document.scripts].every(script => !script.src), 'Inline scripts only');
+      const css = [...document.querySelectorAll('style')].map(style => style.textContent).join('');
+      assert(!/url\s*\(|@import/i.test(css), 'No CSS resource requests');
+      assert([...document.querySelectorAll('button')].every(button => button.type === 'button'), 'Non-submitting controls');
+      assert(targets.every(button => button.tagName === 'BUTTON' && button.getAttribute('aria-label').includes('simulated')), 'Accessible simulated buttons');
+      const policy = document.querySelector('meta[http-equiv="Content-Security-Policy"]').content;
+      ["default-src 'none'", "connect-src 'none'", "form-action 'none'", "base-uri 'none'"].forEach(rule => assert(policy.includes(rule), 'Missing protection: ' + rule));
+      assert(document.querySelector('.notice').textContent.includes('NOT approved curriculum'), 'Unapproved notice');
+      assert(document.querySelector('.notice').textContent.includes('Fictional PDL practice'), 'Fictional notice');
+      assert(el('status').getAttribute('role') === 'status' && el('status').getAttribute('aria-live') === 'polite', 'Live feedback');
+    });
+    reset(false);
+    el('test-results').replaceChildren();
+    results.forEach(result => {
+      const item = document.createElement('li');
+      item.textContent = (result.pass ? 'PASS: ' : 'FAIL: ') + result.name + (result.error ? ' — ' + result.error : '');
+      el('test-results').append(item);
+    });
+    el('run-tests').closest('details').open = true;
+    el('run-tests').focus();
+    announce('Inline tests finished: ' + results.filter(result => result.pass).length + ' of ' + results.length + ' passed. Practice reset. Manual checks and independent reviews remain pending.');
+    return results;
+  };
+  el('run-tests').addEventListener('click', () => window.runPDLMailTests());
+  render();
+})();
+</script>
+</body>
+</html>
