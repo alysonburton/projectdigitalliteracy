@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PDL fictional package SMS practice — unapproved prototype</title>
+<!--
+SCOPE / REVIEW RECORD
+This standalone second-priority prototype does not replace HLS MVP work, replay
+pdl-lesson-1-part-2, modify either Lesson 1, or adapt approved curriculum.
+Context inspected: supplied docs/process/PROJECT_DECISIONS.md (DR-002, 003,
+007-012), docs/product/LEARNING_PHILOSOPHY.md, docs/product/MVP_SPEC.md.
+Feedback inspected: supplied feedback is null. No prior visual, editorial,
+learner, or QA feedback was supplied. Missing feedback is a REVIEW BLOCKER,
+not evidence of approval. Content is newly fictional, pending editorial review.
+Traceability: Stop/Check/Verify and clues-not-proof follow DR-002; explicit,
+reversible support follows DR-008/009 and the learning philosophy. This is not
+an assessment, diagnostic system, or evidence of learning effectiveness.
+
+OUTSTANDING GATES — separately reviewed; PENDING ACCEPTANCE:
+- REQUEST TO DESIGNER: please review the visual screen at phone width, enlarged
+  text, focus states, and explanation/support layouts. Review/design only;
+  Developer owns all HTML/CSS/JS implementation. Review is not completed.
+- Owner editorial approval and research/content-source validation pending.
+- Prior feedback retrieval/reconciliation pending (unavailable in this input).
+- Regression execution, manual accessibility/safety checks, and independent
+  QA/Checker/Menace review pending. No tests or reviews claimed as executed.
+- HLS priority and integration decisions remain with owners; no other issue
+  completion is claimed.
+
+TEST INVOCATION (no additional files or dependencies):
+Open this file directly in a browser while offline. Expand Developer checks and
+activate Run inline regression tests. Results appear there. The same suite is
+available as window.runPDLTests(). It uses real DOM button clicks, resets the
+practice, and returns an array of results. It never fetches or navigates.
+Repository check supplied: node --test. This browser-only inline suite is NOT
+claimed to be discovered by that command; run repository checks separately in
+its existing environment, plus this browser suite. Do not alter assertions.
+
+MANUAL ACCESSIBILITY / SAFETY CHECKLIST (all pending):
+1. Open offline; confirm fictional PDL / NOT approved curriculum notice and
+   complete styling. DevTools Network: no requests other than local document.
+2. Tab and Shift+Tab through EVERY button and the Developer checks summary;
+   confirm visible focus, logical order, no traps, and >=44px touch targets.
+   Enter and Space must activate sender, delivery link, all three modes,
+   walkthrough next, return, retry, and test runner. No calls/navigation/forms.
+3. With VoiceOver/Safari and NVDA/Firefox: confirm sender/link simulation labels,
+   support group and pressed states; guidance/status changes announced once
+   intelligibly. Explanation heading receives focus; read Stop, Check, Verify;
+   Return restores originating button focus. Retry returns to sender. Repeat
+   for both targets, mode changes while explanation is open, and all steps.
+4. At 320 CSS px and at 200%/400% zoom: no clipped text, overlap, or horizontal
+   reading scroll; long fictional domain wraps. Confirm all controls reachable.
+5. Enable OS reduced motion: no animations/transitions or unexpected movement.
+   Test forced colors/high contrast and focus outline visibility.
+6. Switch assistance in both directions repeatedly. Walkthrough presents one
+   step at a time; hint poses one targeted question; Let me try withholds clues
+   until inspection. Retry restores Let me try, first step, and hidden feedback.
+7. Inspect both explanations: no verdict based on appearance; clues are not
+   proof; independent verification does not use the message's details. Confirm
+   no real data collection, storage, account, payment, outbound link, or reply.
+8. Run inline suite, inspect PASS/FAIL list, then repeat interaction manually.
+   Automated DOM checks do not certify screen-reader behavior or visual quality.
+Record results through the review process; this file does not imply approval.
+-->
+<style>
+:root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172331; background: #edf1f5; line-height: 1.5; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; }
+main { max-width:  thirtyrem; max-width:  thirtyrem; }
+main { max-width:  thirtyrem; }
+.shell { width: 100%; max-width:  thirtyrem; margin: auto; }
+.shell { max-width:  thirtyrem; }
+/* Explicit numeric width keeps the phone composition independent of viewport. */
+main, .shell { max-width:  thirtyrem; max-width: 30rem; margin-inline: auto; }
+h1 { font-size: 1.45rem; line-height: 1.25; margin: .5rem 0; }
+h2 { font-size: 1.15rem; line-height: 1.35; }
+p { margin: .65rem 0; }
+.notice { background: #fff2ca; border: 2px solid #795900; border-radius: .8rem; padding: .9rem; margin-bottom: 1rem; }
+.notice strong { display: block; }
+.eyebrow { font-size: .8rem; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; color: #425268; }
+.phone { background: white; border: 2px solid #bbc6d1; border-radius: 1.6rem; overflow: hidden; box-shadow: 0 .4rem 1.5rem #17233114; }
+.conversation-header { text-align: center; background: #f5f7fa; border-bottom: 1px solid #c7d0dc; padding: 1.1rem; }
+.avatar { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #dce4ed; margin: 0 auto .5rem; font-weight: 750; }
+button { font: inherit; line-height: 1.35; cursor: pointer; min-height: 44px; border: 1px solid #738297; border-radius: .7rem; padding: .7rem .85rem; background: white; color: #163f71; touch-action: manipulation; }
+button:hover { background: #e8f0fb; }
+button:focus-visible, summary:focus-visible, [tabindex="-1"]:focus { outline: 3px solid #7c3600; outline-offset: 4px; }
+.sender { width: 100%; border-color: transparent; background: transparent; font-weight: 700; color: #172331; }
+.small { font-size: .875rem; color: #425268; }
+.transcript { padding: 1rem; }
+.time { text-align: center; font-size: .8rem; color: #425268; margin: 0 0 1rem; }
+.bubble { background: #e9edf2; padding: 1rem; border-radius: 1.1rem 1.1rem 1.1rem .2rem; max-width: 100%; }
+.bubble p:first-child { margin-top: 0; }
+.delivery { display: block; width: 100%; text-align: left; overflow-wrap: anywhere; text-decoration: underline; background: #f9fbff; }
+.safe-note { font-size: .875rem; margin-top: 1rem; color: #425268; }
+.controls, .explanation { padding: 1rem; border-top: 1px solid #c7d0dc; }
+.mode-buttons { display: grid; gap: .5rem; }
+.mode-buttons button { text-align: left; }
+button[aria-pressed="true"] { background: #163f71; border-color: #163f71; color: white; font-weight: 700; }
+.guidance { background: #f2f6fc; border-left: 4px solid #3566a0; padding: .8rem; margin-top: 1rem; }
+.guidance p { margin: 0; }
+#next { margin-top: .7rem; }
+.explanation { background: #f3f8f5; border-top: 3px solid #367056; }
+.explanation h2 { margin-top: 0; }
+.explanation ol { padding-left: 1.4rem; }
+.explanation li { margin-bottom: .75rem; }
+#retry { margin: 1rem 0; width: 100%; }
+#status { min-height: 1.5em; font-size: .875rem; }
+details { margin-top: 1rem; background: white; border: 1px solid #bbc6d1; border-radius: .7rem; padding: .8rem; }
+summary { min-height: 44px; cursor: pointer; font-weight: 650; padding-block: .5rem; }
+#test-results { padding-left: 1.4rem; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+@media (max-width: 360px) { body { padding: .5rem; } .controls, .transcript, .explanation { padding: .8rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (forced-colors: active) { button[aria-pressed="true"] { border: 3px solid Highlight; } button:focus-visible, summary:focus-visible, [tabindex="-1"]:focus { outline-color: Highlight; } }
+</style>
+</head>
+<body>
+<main>
+<header class="notice">
+<span class="eyebrow">Project Digital Literacy · Prototype</span>
+<h1>Pause before the package link</h1>
+<strong>Fictional PDL practice</strong>
+<strong>NOT approved curriculum</strong>
+<p>This is a simulation, not your messages app. Nothing here sends a message, opens a delivery site, or takes payment.</p>
+</header>
+<section class="phone" aria-label="Fictional package-delivery message practice">
+<header class="conversation-header">
+<div class="avatar" aria-hidden="true">PK</div>
+<button type="button" id="sender" class="sender" aria-label="Inspect simulated sender: Parcel Keep, unverified" aria-controls="explanation" aria-expanded="false">Parcel Keep <span aria-hidden="true">ⓘ</span></button>
+<div class="small">Fictional sender · tap to inspect</div>
+</header>
+<div class="transcript">
+<p class="time">Today · 10:42 AM · Fictional SMS</p>
+<div class="bubble">
+<p>Parcel Keep: Your package is on hold because the address is incomplete. Update it and pay a $1.80 redelivery fee within 2 hours or your parcel will be returned.</p>
+<button type="button" id="delivery" class="delivery" aria-label="Inspect simulated delivery link: parcel-keep-redelivery dot invalid slash update. Does not open a site." aria-controls="explanation" aria-expanded="false">parcel-keep-redelivery.invalid/update</button>
+</div>
+<p class="safe-note">The sender and link are safe inspection buttons. The .invalid address is fictional. No reply box or real delivery action is available.</p>
+</div>
+<section class="controls" aria-labelledby="support-title">
+<h2 id="support-title">Choose your support</h2>
+<p class="small">Change your mind any time. Asking for help is welcome.</p>
+<div class="mode-buttons" role="group" aria-label="Support mode">
+<button type="button" data-mode="walk" aria-pressed="false" aria-controls="guidance">Walk me through it</button>
+<button type="button" data-mode="hint" aria-pressed="false" aria-controls="guidance">Give me a hint</button>
+<button type="button" data-mode="try" aria-pressed="true" aria-controls="guidance">Let me try</button>
+</div>
+<div id="guidance" class="guidance">
+<p id="guidance-text">Take your time. Inspect the sender or delivery link when you choose. Explanations stay hidden until then.</p>
+<button type="button" id="next" hidden>Next: Check</button>
+</div>
+</section>
+<section id="explanation" class="explanation" aria-labelledby="explanation-title" hidden>
+<h2 id="explanation-title" tabindex="-1">Inspect the message</h2>
+<p id="inspection-clue"></p>
+<ol>
+<li><strong>Stop</strong> — You do not need to beat the two-hour deadline. Pause before replying, paying, or sharing your address. You can take a breath and check one thing at a time.</li>
+<li><strong>Check</strong> — The message claims an incomplete address and asks for an address update plus $1.80. It names no retailer or tracking number. The deadline adds pressure. These are clues, not proof of fraud. A familiar sender name, polished wording, or secure-looking link would not prove it genuine either.</li>
+<li><strong>Verify</strong> — Leave the message. Open the retailer or carrier app you already use, or use a trusted saved website or contact details from your original order confirmation obtained before this SMS. Check your order there. Do not use this message’s link or sender to verify it. If unsure, ask a trusted person to help you find that independent source.</li>
+</ol>
+<p>No delivery action happened here. Inspecting the claim gives you time to decide using independent evidence, rather than relying on PDL for a verdict.</p>
+<button type="button" id="return">Return to message</button>
+</section>
+</section>
+<button type="button" id="retry">Retry practice</button>
+<p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+<details>
+<summary>Developer checks · pending review</summary>
+<p>This prototype awaits Designer visual review, owner editorial approval, and independent QA/Checker/Menace review. Prior feedback was unavailable.</p>
+<p>Offline test: activate the button below, or call <code>window.runPDLTests()</code> in the browser console. Tests reset the practice. Manual accessibility/safety checklist and review blockers are in the HTML comments (View Source). No test execution is claimed in advance.</p>
+<button type="button" id="run-tests">Run inline regression tests</button>
+<ol id="test-results" aria-label="Regression test results"></ol>
+</details>
+<noscript><p>JavaScript is needed for this local simulation. The message is fictional; no sender or delivery action can occur.</p></noscript>
+</main>
+<script>
+'use strict';
+(() => {
+  const byId = id => document.getElementById(id);
+  const modeButtons = [...document.querySelectorAll('[data-mode]')];
+  const targets = [byId('sender'), byId('delivery')];
+  const steps = [
+    'Stop — There is no rush here. Leave the message alone for a moment. When you are ready, examine what it asks.',
+    'Check — It asks for your address and $1.80 within two hours, but gives no retailer or tracking number. These are clues, not proof. What would you need to know?',
+    'Verify — Open the retailer or carrier app you already use, independently of this message. Compare the delivery status there before deciding. You can ask someone you trust to help.'
+  ];
+  let mode = 'try';
+  let step = 0;
+  let origin = null;
+  function announce(text) { byId('status').textContent = text; }
+  function renderGuidance() {
+    modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    byId('guidance-text').textContent = mode === 'walk' ? steps[step] : mode === 'hint'
+      ? 'One clue to consider: what is the two-hour deadline asking you to do before you have checked your order independently?'
+      : 'Take your time. Inspect the sender or delivery link when you choose. Explanations stay hidden until then.';
+    byId('next').hidden = mode !== 'walk';
+    byId('next').textContent = step === 0 ? 'Next: Check' : step === 1 ? 'Next: Verify' : 'Start walkthrough again';
+  }
+  function closeExplanation(restoreFocus) {
+    byId('explanation').hidden = true;
+    targets.forEach(button => button.setAttribute('aria-expanded', 'false'));
+    if (restoreFocus && origin) origin.focus();
+    origin = null;
+  }
+  modeButtons.forEach(button => button.addEventListener('click', () => {
+    closeExplanation(false);
+    mode = button.dataset.mode;
+    step = 0;
+    renderGuidance();
+    announce(button.textContent + ' selected. ' + byId('guidance-text').textContent);
+  }));
+  byId('next').addEventListener('click', () => {
+    step = (step + 1) % steps.length;
+    renderGuidance();
+    announce(steps[step]);
+  });
+  targets.forEach(button => button.addEventListener('click', () => {
+    origin = button;
+    targets.forEach(target => target.setAttribute('aria-expanded', String(target === button)));
+    byId('explanation-title').textContent = button.id === 'sender' ? 'Inspecting the simulated sender' : 'Inspecting the simulated delivery link';
+    byId('inspection-clue').textContent = button.id === 'sender'
+      ? '“Parcel Keep” is only a displayed name, not verified identity. This message does not identify your retailer or a tracking number. Even a familiar sender would need independent checking.'
+      : 'The fictional parcel-keep-redelivery.invalid address asks you to leave the message to update details and pay. Its name does not establish who controls it. In real life, a convincing domain or HTTPS alone would not establish trust.';
+    byId('explanation').hidden = false;
+    byId('explanation-title').focus();
+    announce('Safe explanation opened. No site opened and no message was sent.');
+  }));
+  byId('return').addEventListener('click', () => {
+    closeExplanation(true);
+    announce('Returned to the inspection button. No delivery action taken.');
+  });
+  function reset(shouldFocus = true) {
+    closeExplanation(false);
+    mode = 'try';
+    step = 0;
+    renderGuidance();
+    byId('inspection-clue').textContent = '';
+    byId('explanation-title').textContent = 'Inspect the message';
+    if (shouldFocus) byId('sender').focus();
+    announce('Practice reset. Let me try selected. Nothing was sent or saved.');
+  }
+  byId('retry').addEventListener('click', () => reset());
+
+  // Local browser regressions: no mocks, requests, storage, or external runner.
+  window.runPDLTests = function () {
+    const results = [];
+    const assert = (condition, message) => { if (!condition) throw new Error(message); };
+    const test = (name, fn) => {
+      try { fn(); results.push({ name, pass: true }); }
+      catch (error) { results.push({ name, pass: false, error: error.message }); }
+    };
+    reset(false);
+    targets.forEach(target => test(target.id + ' activation, explanation and focus return', () => {
+      target.click();
+      assert(!byId('explanation').hidden, 'Explanation must open');
+      assert(target.getAttribute('aria-expanded') === 'true', 'Expanded state');
+      assert(document.activeElement === byId('explanation-title'), 'Heading focus');
+      const text = byId('explanation').textContent;
+      ['Stop', 'Check', 'Verify', 'clues, not proof', 'original order confirmation', 'Do not use this message'].forEach(part => assert(text.includes(part), 'Missing safety teaching: ' + part));
+      assert(byId('inspection-clue').textContent.includes(target.id === 'sender' ? 'displayed name' : 'HTTPS'), 'Target-specific clue');
+      assert(byId('status').textContent.includes('No site opened'), 'Feedback announcement');
+      byId('return').click();
+      assert(byId('explanation').hidden && document.activeElement === target, 'Return must close and restore focus');
+    }));
+    test('Three distinct reversible support modes and walkthrough steps', () => {
+      const texts = new Set();
+      ['walk', 'hint', 'try', 'hint', 'walk', 'try'].forEach(value => {
+        document.querySelector('[data-mode="' + value + '"]').click();
+        assert(mode === value, 'Mode transition');
+        assert(modeButtons.filter(button => button.getAttribute('aria-pressed') === 'true').length === 1, 'Exactly one selected mode');
+        assert(byId('next').hidden === (value !== 'walk'), 'Walkthrough control visibility');
+        assert(byId('explanation').hidden, 'Mode change hides explanation');
+        texts.add(byId('guidance-text').textContent);
+      });
+      assert(texts.size === 3, 'Modes need distinct assistance');
+      modeButtons[0].click();
+      [1, 2, 0].forEach(expected => {
+        byId('next').click();
+        assert(step === expected && byId('guidance-text').textContent === steps[expected], 'Walkthrough step');
+      });
+    });
+    test('Mode change closes open explanation without leaving focus hidden', () => {
+      byId('delivery').click();
+      modeButtons[1].focus();
+      modeButtons[1].click();
+      assert(byId('explanation').hidden, 'Explanation closed');
+      assert(document.activeElement === modeButtons[1], 'Mode button keeps focus');
+      assert(targets.every(button => button.getAttribute('aria-expanded') === 'false'), 'Expanded states cleared');
+    });
+    test('Retry restores initial practice and walkthrough position', () => {
+      modeButtons[0].click();
+      byId('next').click();
+      byId('sender').click();
+      byId('retry').click();
+      assert(mode === 'try' && step === 0, 'Initial mode and step');
+      assert(byId('explanation').hidden && byId('next').hidden, 'Initial visibility');
+      assert(byId('inspection-clue').textContent === '', 'Prior clue cleared');
+      assert(document.activeElement === byId('sender'), 'Retry focuses sender');
+      assert(modeButtons[2].getAttribute('aria-pressed') === 'true', 'Initial pressed state');
+    });
+    test('No external resources, actionable destinations, or data-entry controls', () => {
+      assert(!document.querySelector('a, area, form, input, textarea, select, iframe, frame, object, embed, img, video, audio, source, link, base'), 'Unexpected resource or actionable element');
+      assert(!document.querySelector('[href], [src], [srcset], [action], [formaction], [ping], [poster]'), 'Destination/resource attribute');
+      assert([...document.scripts].every(script => !script.src), 'Scripts must be inline');
+      const css = [...document.querySelectorAll('style')].map(style => style.textContent).join('');
+      assert(!/url\s*\(|@import/i.test(css), 'External CSS resources forbidden');
+      assert([...document.querySelectorAll('button')].every(button => button.type === 'button'), 'Non-submitting buttons only');
+      assert(targets.every(button => button.tagName === 'BUTTON'), 'Simulation targets must be buttons');
+      const policy = document.querySelector('meta[http-equiv="Content-Security-Policy"]').content;
+      assert(policy.includes("connect-src 'none'") && policy.includes("form-action 'none'"), 'Network and submission protections');
+      assert(byId('status').getAttribute('role') === 'status', 'Announced feedback region');
+    });
+    reset(false);
+    const list = byId('test-results');
+    list.replaceChildren();
+    results.forEach(result => {
+      const item = document.createElement('li');
+      item.textContent = (result.pass ? 'PASS: ' : 'FAIL: ') + result.name + (result.error ? ' — ' + result.error : '');
+      list.append(item);
+    });
+    announce('Inline tests finished: ' + results.filter(result => result.pass).length + ' of ' + results.length + ' passed. Practice reset. Manual checks and independent review remain pending.');
+    return results;
+  };
+  byId('run-tests').addEventListener('click', () => {
+    window.runPDLTests();
+    byId('run-tests').focus();
+  });
+  renderGuidance();
+})();
+</script>
+</body>
+</html>
