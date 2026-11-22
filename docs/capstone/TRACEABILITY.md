@@ -17,7 +17,7 @@ Purpose: keep coursework, implementation, testing, and repository evidence synch
 | Night Mode theme | theme implementation + contrast checks | Planned |
 | Integration | integrated application + regression tests | Planned |
 | Accessibility and functional testing | `docs/testing/` plans/results + automated/manual evidence | Planned |
-| Target-user usability sessions | protocol, consent/minimal-data approach, anonymized observations | Planned |
+| Usability review (no human participants in the capstone) | WCAG 2.2 AA checks, keyboard-only walkthroughs, heuristic review notes | Planned |
 | Analyze results | evaluation summary + prioritized findings | Planned |
 | Revise prototype | code/docs changes linked to findings | Planned |
 | Final documentation/presentation | final report support materials + demo script/slides | Planned |
