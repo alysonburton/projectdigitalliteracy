@@ -1,1 +1,57 @@
-# projectdigitalliteracy
+# Project Digital Literacy
+
+Scammers count on one thing: that you'll act before you think. Project Digital Literacy (PDL) is a web app that gives people a safe place to practice the opposite. It's built for older adults and for anyone who doesn't feel confident online, and it teaches one habit that works no matter what the scam looks like: **Stop, Check, Verify.**
+
+This repo is also my MSIT 5910 capstone at the University of the People. The full PDL product will be bigger. The capstone version is deliberately small enough to build well in eight weeks.
+
+## What's in the capstone version
+
+- **Three short lessons:** impersonation, urgency and payment pressure, and independent verification. Each one has practice scenarios with explanations, because getting the answer right matters less than knowing *why* it's right.
+- **Scam Trivia Showdown:** an original trivia game with 30+ fictional questions. Untimed, keyboard friendly, and it always explains the answer.
+- **A bounded chat helper:** it answers questions using only the reviewed lesson content. It won't touch anything about real passwords, money transfers or account access, and it tells you up front that it's an AI and can be wrong.
+- **A small backend:** FastAPI and SQLite hold the lessons, the questions and anonymous progress.
+
+What it doesn't do: no accounts, no payments, no real personal data, and no judging whether a real message you got is a scam. If you're worried about a real message, contact the company or person through a number or website you already trust.
+
+## How it's built
+
+| Piece | Tool | Why |
+| --- | --- | --- |
+| Interface | React + Vite | Components for lessons, game and chat; easy to keep accessible |
+| API | Python + FastAPI | Typed endpoints and built-in input validation |
+| Database | SQLite | One file, no server to manage, plenty for this content |
+| Chat helper | OpenAI API | Explains warning signs from the lesson content, with a hard spend limit and a fallback when it's unavailable |
+| Tests | pytest, Playwright, axe-core | API, scoring, browser and accessibility checks |
+| CI | GitHub Actions | Runs the tests on every pull request |
+
+There's an architecture diagram in `design/architecture/`.
+
+## Repo map
+
+```
+src/backend/     FastAPI app, database, seed data, chat helper
+src/frontend/    React + Vite app
+tests/           pytest and Playwright tests
+docs/capstone/   requirements matrix, schema, test reports, metrics
+docs/product/    MVP spec and learning philosophy
+docs/process/    project decisions and branching guide
+docs/explainers/ plain-English notes on each part of the code
+design/          architecture, wireframes, prototypes
+curriculum/      lesson scripts
+```
+
+## Running it
+
+Setup steps land here with the first working build (Unit 4). The goal is five commands or fewer from a fresh clone.
+
+## Running the tests
+
+Coming with the first build, along with the CI pipeline.
+
+## Accessibility promise
+
+Every flow works with a keyboard alone, keeps a visible focus ring, holds up at 200% zoom and meets WCAG 2.2 AA contrast. Nothing is timed. If something here fails that bar, it's a bug.
+
+## Privacy
+
+Learners are anonymous. The app never asks for names, emails, account numbers or passwords, and every scam example in it is made up. Secrets live in a `.env` file that never gets committed.
