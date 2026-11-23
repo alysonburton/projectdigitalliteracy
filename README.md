@@ -55,3 +55,7 @@ Every flow works with a keyboard alone, keeps a visible focus ring, holds up at 
 ## Privacy
 
 Learners are anonymous. The app never asks for names, emails, account numbers or passwords, and every scam example in it is made up. Secrets live in a `.env` file that never gets committed.
+
+## How I built this
+
+I planned and directed this project and reviewed every change. I used AI assistants (Claude and ChatGPT) to help draft code and docs, within my course's AI-use policy. The notes in `docs/explainers/` are how I make sure I can explain every piece myself.
