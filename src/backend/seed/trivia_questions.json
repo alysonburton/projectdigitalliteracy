@@ -1,0 +1,146 @@
+{
+  "game": "Scam Trivia Showdown",
+  "version": 1,
+  "questions": [
+    {
+      "id": "IMP-01",
+      "category": "impersonation",
+      "question": "A text says it's from your grandson. He's in trouble, needs bail money today, and begs you not to tell his parents. What's the safest first move?",
+      "choices": [
+        "Send the money quickly so he isn't stuck",
+        "Call your grandson or his parents on a number you already have",
+        "Reply and ask him a personal question only he would know",
+        "Ask the caller to send a photo to prove it's him"
+      ],
+      "answer": "Call your grandson or his parents on a number you already have",
+      "explanation": "Calling him or his family on a number you already trust is the fastest way to know for sure. \"Don't tell your parents\" is there to stop you from doing exactly that. Personal questions and photos can be faked or found online.",
+      "points": 10
+    },
+    {
+      "id": "IMP-02",
+      "category": "impersonation",
+      "question": "Someone calls saying they're from Medicare and need your Medicare number to send you a new card. What's going on?",
+      "choices": [
+        "Medicare is updating its cards, so it's fine to share",
+        "It's a scam. Medicare won't call out of the blue asking for your number",
+        "It's fine if they already know your name and address",
+        "It's fine as long as you don't give your bank details too"
+      ],
+      "answer": "It's a scam. Medicare won't call out of the blue asking for your number",
+      "explanation": "Medicare doesn't call people unprompted to ask for their Medicare number. Knowing your name and address doesn't prove anything, because that information is easy to buy. If you're unsure, call the number on your own Medicare card.",
+      "points": 10
+    },
+    {
+      "id": "IMP-03",
+      "category": "impersonation",
+      "question": "Your caller ID shows your bank's real name and phone number. Does that prove the call is really from your bank?",
+      "choices": [
+        "Yes, caller ID can't be faked",
+        "Yes, if the number matches the back of your card",
+        "No. Scammers can fake caller ID to show any name or number",
+        "Only if the call comes during business hours"
+      ],
+      "answer": "No. Scammers can fake caller ID to show any name or number",
+      "explanation": "Faking caller ID is called spoofing, and it's cheap and common. If the call worries you, hang up and dial the number on the back of your card yourself.",
+      "points": 10
+    },
+    {
+      "id": "IMP-04",
+      "category": "impersonation",
+      "question": "An email says \"Your Amazon account is locked\" and has a button to sign in and fix it. The sender looks official. What should you do?",
+      "choices": [
+        "Click the button and sign in to unlock it",
+        "Reply asking whether the email is real",
+        "Ignore the button, then open the Amazon app or type the web address yourself to check",
+        "Forward it to friends so they can warn you"
+      ],
+      "answer": "Ignore the button, then open the Amazon app or type the web address yourself to check",
+      "explanation": "If there's really a problem with your account, you'll see it when you sign in the way you normally do. Links in surprise emails can lead to fake sign-in pages built to steal your password.",
+      "points": 10
+    },
+    {
+      "id": "IMP-05",
+      "category": "impersonation",
+      "question": "A caller says he's a police officer and you'll be arrested today unless you pay a fine. What's true?",
+      "choices": [
+        "Police sometimes collect fines over the phone",
+        "Real police won't call demanding payment to stop an arrest",
+        "It's real if he gives you a badge number",
+        "Paying with a gift card makes it official"
+      ],
+      "answer": "Real police won't call demanding payment to stop an arrest",
+      "explanation": "Police and courts don't call people demanding money to cancel an arrest. A badge number is just something anyone can say out loud. Hang up and call your local police station's non-emergency number if you want to check.",
+      "points": 10
+    },
+    {
+      "id": "IMP-06",
+      "category": "impersonation",
+      "question": "A pop-up on your computer says it's from Microsoft, your computer is infected, and you must call a number right now. What is it most likely?",
+      "choices": [
+        "A real warning from Microsoft",
+        "A tech support scam",
+        "A normal Windows update",
+        "A message from your internet company"
+      ],
+      "answer": "A tech support scam",
+      "explanation": "Microsoft and Apple don't put phone numbers in pop-up warnings. Close the browser (restart the computer if it won't close) and don't call the number. If you're worried, ask someone you trust or take it to a store you know.",
+      "points": 10
+    },
+    {
+      "id": "IMP-07",
+      "category": "impersonation",
+      "question": "You meet someone lovely on a dating site. After a few weeks, they can never video chat and now need money for a plane ticket to visit you. What's the pattern?",
+      "choices": [
+        "Normal for long-distance relationships",
+        "A common romance scam pattern",
+        "A sign they're shy",
+        "Fine if they promise to pay you back"
+      ],
+      "answer": "A common romance scam pattern",
+      "explanation": "Romance scammers build trust for weeks, dodge video calls, then need money for travel, medical bills or customs fees. Never send money or gift cards to someone you haven't met in person, however real the feelings are.",
+      "points": 10
+    },
+    {
+      "id": "IMP-08",
+      "category": "impersonation",
+      "question": "A text says it's from your boss, who needs you to buy gift cards for a client and text back the numbers. What should you do?",
+      "choices": [
+        "Buy them, it sounds urgent",
+        "Text back to ask what amount",
+        "Check with your boss in person or by calling a number you already have",
+        "Buy just one card to be safe"
+      ],
+      "answer": "Check with your boss in person or by calling a number you already have",
+      "explanation": "Asking for gift card numbers by text is one of the clearest scam signs there is. Gift cards are for gifts. Check with the real person through a way you already use.",
+      "points": 10
+    },
+    {
+      "id": "IMP-09",
+      "category": "impersonation",
+      "question": "Someone emails saying they're from your internet company and need you to install a program so they can fix your slow connection. What's the risk?",
+      "choices": [
+        "None, it's their job",
+        "The program can give a stranger full control of your computer",
+        "It might use a little extra data",
+        "It's only risky on a phone"
+      ],
+      "answer": "The program can give a stranger full control of your computer",
+      "explanation": "Remote-access programs let the other person see and control your screen, including your banking. Only allow remote access when you started the contact yourself, with a company you looked up on your own.",
+      "points": 10
+    },
+    {
+      "id": "IMP-10",
+      "category": "impersonation",
+      "question": "A message from a \"friend\" on social media says they won a grant and you qualify too, if you pay a small processing fee. What's most likely?",
+      "choices": [
+        "Your friend's account was hacked or copied",
+        "Your friend found a great deal",
+        "Grants often have processing fees",
+        "It's real because it came from someone you know"
+      ],
+      "answer": "Your friend's account was hacked or copied",
+      "explanation": "Scammers take over or copy real accounts so their messages feel trusted. Government grants don't charge a fee to receive them. Call your friend on the phone to check.",
+      "points": 10
+    }
+  ]
+}
