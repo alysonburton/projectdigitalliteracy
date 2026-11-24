@@ -141,6 +141,146 @@
       "answer": "Your friend's account was hacked or copied",
       "explanation": "Scammers take over or copy real accounts so their messages feel trusted. Government grants don't charge a fee to receive them. Call your friend on the phone to check.",
       "points": 10
+    },
+    {
+      "id": "URG-01",
+      "category": "urgency",
+      "question": "A caller says you owe back taxes and will be arrested in an hour unless you pay with gift cards. Which part is the biggest giveaway?",
+      "choices": [
+        "They know your name",
+        "They want payment by gift card",
+        "They called during the day",
+        "They sound serious"
+      ],
+      "answer": "They want payment by gift card",
+      "explanation": "No real government agency takes payment in gift cards. Asking for gift cards, wire transfers or cryptocurrency is a strong sign of a scam, and the one-hour deadline is there to keep you from checking.",
+      "points": 10
+    },
+    {
+      "id": "URG-02",
+      "category": "urgency",
+      "question": "Why do scammers add a deadline like \"act in the next 30 minutes\"?",
+      "choices": [
+        "Their offers really do expire fast",
+        "Pressure makes it harder to stop and check",
+        "It's required by law",
+        "It means the business is busy"
+      ],
+      "answer": "Pressure makes it harder to stop and check",
+      "explanation": "Rushing you is the whole point. When you feel pressure to act fast, that's your cue to slow down. A real problem will still be there after a phone call to check it.",
+      "points": 10
+    },
+    {
+      "id": "URG-03",
+      "category": "urgency",
+      "question": "A text says your package can't be delivered until you pay a $1.99 redelivery fee through a link. What's the safe move?",
+      "choices": [
+        "Pay it, it's only $1.99",
+        "Don't use the link. Check the tracking number on the shipper's own website or app",
+        "Reply STOP",
+        "Forward it to the shipping company"
+      ],
+      "answer": "Don't use the link. Check the tracking number on the shipper's own website or app",
+      "explanation": "The small fee is bait to collect your card number. Shippers don't text links asking for fees like this. If you're expecting a package, look it up yourself on the shipper's site or app.",
+      "points": 10
+    },
+    {
+      "id": "URG-04",
+      "category": "urgency",
+      "question": "Which payment methods do scammers ask for most because the money is hard to get back?",
+      "choices": [
+        "Credit cards",
+        "Gift cards, wire transfers, payment apps and cryptocurrency",
+        "Checks mailed to a company address",
+        "Paying in person at a store you know"
+      ],
+      "answer": "Gift cards, wire transfers, payment apps and cryptocurrency",
+      "explanation": "Once money goes out by gift card, wire, payment app or crypto, it's very hard to recover. Credit cards come with fraud protections. Anyone who insists on one of the hard-to-trace methods is waving a red flag.",
+      "points": 10
+    },
+    {
+      "id": "URG-05",
+      "category": "urgency",
+      "question": "Someone says your bank account is under attack and you must move your money to a \"safe account\" they set up. What should you do?",
+      "choices": [
+        "Move it quickly before it's stolen",
+        "Move half to be careful",
+        "Hang up and call your bank using the number on your card",
+        "Ask them to email the account details"
+      ],
+      "answer": "Hang up and call your bank using the number on your card",
+      "explanation": "Your bank will never ask you to move money to a new account to keep it safe. That safe account belongs to the scammer. Calling the number on your card puts you in touch with the real bank.",
+      "points": 10
+    },
+    {
+      "id": "URG-06",
+      "category": "urgency",
+      "question": "A website offers a cruise for 90% off, but only if you buy in the next 10 minutes and pay by wire transfer. What's the best reading?",
+      "choices": [
+        "A rare bargain",
+        "The countdown and wire transfer together point to a scam",
+        "Normal for last-minute travel",
+        "Safe if the website looks professional"
+      ],
+      "answer": "The countdown and wire transfer together point to a scam",
+      "explanation": "A countdown pressures you, and a wire transfer means you can't get your money back. Real travel companies take credit cards. A polished website is easy to build.",
+      "points": 10
+    },
+    {
+      "id": "URG-07",
+      "category": "urgency",
+      "question": "You get a letter saying you won a lottery you never entered. You just need to pay taxes and fees first. What's true?",
+      "choices": [
+        "Winners always pay fees up front",
+        "You can't win a lottery you didn't enter, and real prizes don't ask you to pay to collect",
+        "It's real if the letter has a logo",
+        "It's fine if the fee is small"
+      ],
+      "answer": "You can't win a lottery you didn't enter, and real prizes don't ask you to pay to collect",
+      "explanation": "Paying to receive a prize is the scam itself. Legitimate prizes don't require a fee, and you can't win a contest you never entered.",
+      "points": 10
+    },
+    {
+      "id": "URG-08",
+      "category": "urgency",
+      "question": "A caller says your grandchild was in an accident and a \"courier\" will come to your house to pick up cash. What should you do?",
+      "choices": [
+        "Have the cash ready",
+        "Hang up and call your grandchild or a family member directly",
+        "Give the courier half",
+        "Ask the courier for ID at the door"
+      ],
+      "answer": "Hang up and call your grandchild or a family member directly",
+      "explanation": "Sending someone to collect cash is a newer twist on the grandparent scam. Calling family directly is the check that works. Never hand cash to a stranger who comes to collect it.",
+      "points": 10
+    },
+    {
+      "id": "URG-09",
+      "category": "urgency",
+      "question": "Someone says they accidentally sent you $500 through a payment app and asks you to send it back. What's the safest response?",
+      "choices": [
+        "Send it back right away",
+        "Don't send anything. Contact the payment app's support through the app itself",
+        "Send it to a different account they give you",
+        "Ask them to call you"
+      ],
+      "answer": "Don't send anything. Contact the payment app's support through the app itself",
+      "explanation": "Often the original payment came from a stolen card and gets reversed later, leaving you out the money you sent. Let the app's own support sort it out.",
+      "points": 10
+    },
+    {
+      "id": "URG-10",
+      "category": "urgency",
+      "question": "A message says your social media account will be deleted in 24 hours because of a copyright violation, and you have to appeal through a link. Which warning signs are there?",
+      "choices": [
+        "None, platforms do this",
+        "A tight deadline plus a link asking you to sign in",
+        "Only the spelling",
+        "It's fine if it uses the platform's logo"
+      ],
+      "answer": "A tight deadline plus a link asking you to sign in",
+      "explanation": "A deadline plus a link to sign in is a classic way to steal passwords. Open the app yourself and check your notifications or account status there.",
+      "points": 10
     }
   ]
 }
