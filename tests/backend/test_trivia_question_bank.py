@@ -75,3 +75,17 @@ def test_no_real_contact_details_slip_in(questions):
 def test_the_game_is_never_named_after_a_tv_show(questions):
     with BANK_PATH.open(encoding="utf-8") as f:
         assert "jeopardy" not in f.read().lower()
+
+
+def test_answer_positions_are_spread_out(questions):
+    # If most answers sat in the same spot, "always pick B" would win the game.
+    positions = Counter(q["choices"].index(q["answer"]) for q in questions)
+    assert max(positions.values()) <= 0.4 * len(questions), positions
+
+
+def test_the_longest_choice_is_not_a_giveaway(questions):
+    # Quizzes often give themselves away by making the right answer the most detailed one.
+    longest = sum(
+        1 for q in questions if len(q["answer"]) == max(len(c) for c in q["choices"])
+    )
+    assert longest <= len(questions) / 3, f"{longest} answers are the longest choice"
