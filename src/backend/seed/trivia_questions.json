@@ -281,6 +281,146 @@
       "answer": "A tight deadline plus a link asking you to sign in",
       "explanation": "A deadline plus a link to sign in is a classic way to steal passwords. Open the app yourself and check your notifications or account status there.",
       "points": 10
+    },
+    {
+      "id": "VER-01",
+      "category": "verification",
+      "question": "You get a call that seems to be from your bank. What's the best way to check it's real?",
+      "choices": [
+        "Ask the caller to confirm your account number",
+        "Hang up and call the number on the back of your card",
+        "Call back the number shown on caller ID",
+        "Ask for their employee ID"
+      ],
+      "answer": "Hang up and call the number on the back of your card",
+      "explanation": "Using a number you already have means you know who answers. The caller ID number and anything the caller tells you could be part of the scam.",
+      "points": 10
+    },
+    {
+      "id": "VER-02",
+      "category": "verification",
+      "question": "Your bank texts you a six-digit code you didn't ask for, then someone calls saying they're from the bank and need that code. What should you do?",
+      "choices": [
+        "Read it to them so they can verify you",
+        "Never share it. Hang up and call your bank yourself",
+        "Share only the first three digits",
+        "Text it instead of saying it"
+      ],
+      "answer": "Never share it. Hang up and call your bank yourself",
+      "explanation": "That code is a key to your account. Real banks don't call to ask for it. If someone wants it, they're probably trying to sign in as you right now.",
+      "points": 10
+    },
+    {
+      "id": "VER-03",
+      "category": "verification",
+      "question": "Where's the safest place to find a company's phone number?",
+      "choices": [
+        "In the email that worried you",
+        "In a pop-up ad",
+        "On a bill, statement, the back of your card, or the company's official website that you typed in yourself",
+        "In the first sponsored search result"
+      ],
+      "answer": "On a bill, statement, the back of your card, or the company's official website that you typed in yourself",
+      "explanation": "Scammers buy search ads and put fake numbers in emails. A number from something you already trust, like a statement or your card, is the safest place to start.",
+      "points": 10
+    },
+    {
+      "id": "VER-04",
+      "category": "verification",
+      "question": "A friend sends a link to a news story that seems shocking. How can you check it before sharing?",
+      "choices": [
+        "Share it, your friend wouldn't send something fake",
+        "Look for the same story on a news source you already trust",
+        "Check if it has a lot of likes",
+        "Look at whether the photo seems real"
+      ],
+      "answer": "Look for the same story on a news source you already trust",
+      "explanation": "Popular isn't the same as true. If a big story is real, trusted news outlets will usually be covering it too.",
+      "points": 10
+    },
+    {
+      "id": "VER-05",
+      "category": "verification",
+      "question": "What does \"Stop, Check, Verify\" ask you to do first when a message makes you nervous?",
+      "choices": [
+        "Reply quickly so it goes away",
+        "Pause before you click, pay or share anything",
+        "Call the number in the message",
+        "Delete your account"
+      ],
+      "answer": "Pause before you click, pay or share anything",
+      "explanation": "Stopping comes first because scams depend on fast reactions. Pausing gives you room to think. You don't have to solve everything right away.",
+      "points": 10
+    },
+    {
+      "id": "VER-06",
+      "category": "verification",
+      "question": "You're not sure whether a letter from Social Security is real. What's the best next step?",
+      "choices": [
+        "Call the phone number printed in the letter",
+        "Contact Social Security using the number on its official website, ssa.gov",
+        "Reply to the return address",
+        "Ignore all mail from Social Security"
+      ],
+      "answer": "Contact Social Security using the number on its official website, ssa.gov",
+      "explanation": "If a letter is fake, its phone number is fake too. The official website gives you a number you know is real.",
+      "points": 10
+    },
+    {
+      "id": "VER-07",
+      "category": "verification",
+      "question": "Someone in an online marketplace wants to buy your couch and sends a check for more than the price, asking you to wire back the difference. What's likely?",
+      "choices": [
+        "A generous buyer",
+        "A fake-check scam",
+        "A bank error in your favor",
+        "Normal for marketplaces"
+      ],
+      "answer": "A fake-check scam",
+      "explanation": "The check can look fine at first and bounce days later, after you've sent real money. Never send back \"extra\" money from a check.",
+      "points": 10
+    },
+    {
+      "id": "VER-08",
+      "category": "verification",
+      "question": "A charity calls after a disaster asking for donations right now by gift card. How can you give safely?",
+      "choices": [
+        "Give the gift card, it's for a good cause",
+        "Look the charity up yourself, then donate through its official website",
+        "Give your card number over the phone",
+        "Text a donation to the number they give"
+      ],
+      "answer": "Look the charity up yourself, then donate through its official website",
+      "explanation": "Real charities don't ask for gift cards, and they'll still be glad to get your donation tomorrow. Looking them up yourself makes sure your money reaches the people it's meant for.",
+      "points": 10
+    },
+    {
+      "id": "VER-09",
+      "category": "verification",
+      "question": "A tech support person you called from a search ad asks for remote access to your computer. What's the safer choice?",
+      "choices": [
+        "Let them in, you called them",
+        "Hang up and find support through the company's official website or the store where you bought the device",
+        "Give access but watch closely",
+        "Ask them to email instructions instead"
+      ],
+      "answer": "Hang up and find support through the company's official website or the store where you bought the device",
+      "explanation": "Search ads can lead to fake support lines, even when you're the one who called. Starting from the company's official site, or a store you trust, avoids that trap.",
+      "points": 10
+    },
+    {
+      "id": "VER-10",
+      "category": "verification",
+      "question": "You realize you gave a scammer your bank card number. What should you do first?",
+      "choices": [
+        "Wait and see if anything happens",
+        "Call your bank's fraud line right away, using the number on your card",
+        "Post about it online",
+        "Call the scammer back to ask for it to be cancelled"
+      ],
+      "answer": "Call your bank's fraud line right away, using the number on your card",
+      "explanation": "The faster your bank knows, the more it can do to block charges. You can also report it to the FTC at ReportFraud.ftc.gov. Being targeted isn't your fault, and reporting it helps.",
+      "points": 10
     }
   ]
 }
