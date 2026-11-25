@@ -32,10 +32,28 @@ def parse_lesson(markdown: str) -> tuple[str, str, list[dict]]:
     """Pull the title, the learner-facing body and the practice scenarios out of a lesson script."""
     title = markdown.splitlines()[0].lstrip("# ").strip()
     body = markdown.split(_END_OF_LEARNER_CONTENT)[0].rstrip() + "\n"
-    return title, body, _find_scenarios(body)
+    scenarios, spans = _find_scenarios(body)
+    # Cut each practice block out of the body and leave a marker where it was, so the
+    # page can show the interactive version in the same spot. This keeps the answers
+    # (and the "Correct answer" lines) out of body_md, which does go to the browser.
+    for number, (start, end) in reversed(list(enumerate(spans, start=1))):
+        body = body[:start] + f"<!-- practice:{number} -->" + body[end:]
+    return title, body, scenarios
 
 
-def _find_scenarios(body: str) -> list[dict]:
+def _balance(choices: list[str], correct: str, number: int) -> list[str]:
+    """Moves the right answer to a rotating spot (1st, 2nd, 3rd, 1st...).
+
+    The lesson scripts tend to put the safe move second. Rotating it means nobody can
+    win by always picking the middle option, and the order is still the same every
+    time the seed runs, so tests stay predictable.
+    """
+    others = [c for c in choices if c != correct]
+    others.insert((number - 1) % len(choices), correct)
+    return others
+
+
+def _find_scenarios(body: str) -> tuple[list[dict], list[tuple[int, int]]]:
     """Finds every multiple-choice block in a lesson.
 
     The scripts use two shapes:
@@ -50,16 +68,22 @@ def _find_scenarios(body: str) -> list[dict]:
         r"\*\*(?:Best move|Correct answer):\*\* (?P<answer>[^\n]+)\n\n"
         r"\*\*(?:Why|Feedback):\*\* (?P<why>[^\n]+)"
     )
-    scenarios = []
-    for m in pattern.finditer(body):
+    scenarios, spans = [], []
+    for number, m in enumerate(pattern.finditer(body), start=1):
         choices = [line[2:].strip() for line in m["choices"].strip().splitlines()]
         answer = m["answer"].strip().rstrip(".")
         match = next((c for c in choices if c.rstrip(".") == answer), None)
         if match is None:
             raise ValueError(f"Answer {answer!r} isn't one of its choices: {choices}")
         prompt = re.sub(r"\s*\n\s*", " ", m["prompt"].strip())
-        scenarios.append({"prompt": prompt, "choices": choices, "correct_choice": match, "rationale": m["why"].strip()})
-    return scenarios
+        scenarios.append({
+            "prompt": prompt,
+            "choices": _balance(choices, match, number),
+            "correct_choice": match,
+            "rationale": m["why"].strip(),
+        })
+        spans.append((m.start("prompt"), m.end()))
+    return scenarios, spans
 
 
 def seed(session: Session, curriculum_dir: Path = config.CURRICULUM_DIR, seed_dir: Path = config.SEED_DIR) -> None:
