@@ -34,6 +34,7 @@ erDiagram
     }
     trivia_questions {
         int id PK
+        text code "e.g. IMP-01, from the seed file"
         text category "impersonation, urgency, verification"
         text question
         json choices
