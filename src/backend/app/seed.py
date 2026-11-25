@@ -1,0 +1,90 @@
+"""Builds the database from the files in curriculum/ and src/backend/seed/.
+
+The files are the source of truth. Running this again wipes the tables and
+reloads them, so the database always matches what's in git.
+
+Run it from src/backend with:  python -m app.seed
+"""
+import json
+import re
+from pathlib import Path
+
+from sqlalchemy.orm import Session
+
+from app import config
+from app.database import Base, SessionLocal, engine
+from app.models import Lesson, Scenario, TriviaQuestion
+
+# Each lesson in the capstone, in course order. Lessons 2 and 3 get added here as they're written.
+LESSONS = [
+    {
+        "slug": "stop-check-verify",
+        "file": "lesson-01-stop-check-verify.md",
+        "summary": "A simple way to handle a message that feels urgent or off: stop, check, then verify somewhere else.",
+    },
+]
+
+# Production notes for illustrators live at the bottom of the lesson file. Learners don't need them.
+_END_OF_LEARNER_CONTENT = "## Illustration and animation direction"
+
+
+def parse_lesson(markdown: str) -> tuple[str, str, list[dict]]:
+    """Pull the title, the learner-facing body and the practice scenarios out of a lesson script."""
+    title = markdown.splitlines()[0].lstrip("# ").strip()
+    body = markdown.split(_END_OF_LEARNER_CONTENT)[0].rstrip() + "\n"
+    return title, body, _find_scenarios(body)
+
+
+def _find_scenarios(body: str) -> list[dict]:
+    """Finds every multiple-choice block in a lesson.
+
+    The scripts use two shapes:
+      a practice prompt with "**Best move:**" and "**Why:**", and
+      a quick review question with "**Correct answer:**" and "**Feedback:**".
+    Both have a heading, a setup and question, a list of "- " choices, then the answer and the reason.
+    """
+    pattern = re.compile(
+        r"### [^\n]+\n\n?"  # the block's heading
+        r"(?P<prompt>(?:[^\n]|\n(?!- |#))+?)\n\n"  # the setup and question, which can run several lines
+        r"(?P<choices>(?:- [^\n]+\n)+)\n"  # the choices
+        r"\*\*(?:Best move|Correct answer):\*\* (?P<answer>[^\n]+)\n\n"
+        r"\*\*(?:Why|Feedback):\*\* (?P<why>[^\n]+)"
+    )
+    scenarios = []
+    for m in pattern.finditer(body):
+        choices = [line[2:].strip() for line in m["choices"].strip().splitlines()]
+        answer = m["answer"].strip().rstrip(".")
+        match = next((c for c in choices if c.rstrip(".") == answer), None)
+        if match is None:
+            raise ValueError(f"Answer {answer!r} isn't one of its choices: {choices}")
+        prompt = re.sub(r"\s*\n\s*", " ", m["prompt"].strip())
+        scenarios.append({"prompt": prompt, "choices": choices, "correct_choice": match, "rationale": m["why"].strip()})
+    return scenarios
+
+
+def seed(session: Session, curriculum_dir: Path = config.CURRICULUM_DIR, seed_dir: Path = config.SEED_DIR) -> None:
+    Base.metadata.drop_all(engine)
+    Base.metadata.create_all(engine)
+
+    for position, info in enumerate(LESSONS, start=1):
+        title, body, scenarios = parse_lesson((curriculum_dir / info["file"]).read_text(encoding="utf-8"))
+        lesson = Lesson(slug=info["slug"], title=title, summary=info["summary"], body_md=body, position=position)
+        lesson.scenarios = [Scenario(**s) for s in scenarios]
+        session.add(lesson)
+
+    bank = json.loads((seed_dir / "trivia_questions.json").read_text(encoding="utf-8"))
+    for q in bank["questions"]:
+        session.add(
+            TriviaQuestion(
+                code=q["id"], category=q["category"], question=q["question"], choices=q["choices"],
+                answer=q["answer"], explanation=q["explanation"], points=q["points"],
+            )
+        )
+    session.commit()
+
+
+if __name__ == "__main__":
+    with SessionLocal() as s:
+        seed(s)
+        print(f"Seeded {s.query(Lesson).count()} lesson(s), {s.query(Scenario).count()} scenarios, "
+              f"{s.query(TriviaQuestion).count()} trivia questions into {config.DATABASE_URL}")
