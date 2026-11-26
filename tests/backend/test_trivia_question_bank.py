@@ -1,4 +1,4 @@
-"""Checks the Scam Trivia Showdown question bank before it ever reaches the database.
+"""Checks the scam question bank before it ever reaches the database.
 
 Test IDs: T-DB-02 (bank shape and size), T-SEC-02 (fictional data only).
 """

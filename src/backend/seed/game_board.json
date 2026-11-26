@@ -1,0 +1,401 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "slug": "tv-60s",
+      "title": "TV of the '60s",
+      "position": 1,
+      "is_scam_column": false,
+      "clues": [
+        {
+          "value": 200,
+          "question": "On The Andy Griffith Show, Sheriff Andy Taylor keeps the peace in which small North Carolina town?",
+          "choices": [
+            "Mayberry",
+            "Hooterville",
+            "Bedford Falls",
+            "Walnut Grove"
+          ],
+          "answer": "Mayberry",
+          "explanation": "Mayberry, home of Andy, Opie, Aunt Bee and a very nervous Barney Fife.",
+          "media_url": null
+        },
+        {
+          "value": 400,
+          "question": "Which sitcom stranded seven castaways after a \"three-hour tour\" went wrong?",
+          "choices": [
+            "McHale's Navy",
+            "F Troop",
+            "Gilligan's Island",
+            "The Beverly Hillbillies"
+          ],
+          "answer": "Gilligan's Island",
+          "explanation": "The S.S. Minnow set out for a three-hour tour, and the castaways spent three seasons on that island.",
+          "media_url": null
+        },
+        {
+          "value": 600,
+          "question": "On Bewitched, how does Samantha usually work her magic?",
+          "choices": [
+            "She folds her arms and blinks",
+            "She snaps her fingers twice",
+            "She twitches her nose",
+            "She waves a silver wand"
+          ],
+          "answer": "She twitches her nose",
+          "explanation": "The nose twitch was Samantha's signature. Folded arms and a blink belonged to Jeannie, over on I Dream of Jeannie.",
+          "media_url": null,
+          "surprise_code": "TXT-02"
+        },
+        {
+          "value": 800,
+          "question": "In Get Smart, bumbling spy Maxwell Smart goes by which agent number?",
+          "choices": [
+            "99",
+            "007",
+            "13",
+            "86"
+          ],
+          "answer": "86",
+          "explanation": "Max was Agent 86. His sharper partner was Agent 99.",
+          "media_url": null
+        },
+        {
+          "value": 1000,
+          "question": "The original Star Trek premiered in 1966 on which TV network?",
+          "choices": [
+            "NBC",
+            "CBS",
+            "ABC",
+            "DuMont"
+          ],
+          "answer": "NBC",
+          "explanation": "NBC aired all three seasons of the original series, from 1966 to 1969.",
+          "media_url": null
+        }
+      ]
+    },
+    {
+      "slug": "stars-70s",
+      "title": "Stars of the '70s",
+      "position": 2,
+      "is_scam_column": false,
+      "clues": [
+        {
+          "value": 200,
+          "question": "Henry Winkler played which leather-jacketed favorite on Happy Days?",
+          "choices": [
+            "The Fonz",
+            "Potsie",
+            "Richie Cunningham",
+            "Ralph Malph"
+          ],
+          "answer": "The Fonz",
+          "explanation": "Arthur \"Fonzie\" Fonzarelli. One thumbs-up and an \"Ayyy\" was all it took.",
+          "media_url": null
+        },
+        {
+          "value": 400,
+          "question": "Who strutted down a Brooklyn sidewalk to the Bee Gees in Saturday Night Fever (1977)?",
+          "choices": [
+            "Burt Reynolds",
+            "Richard Gere",
+            "John Travolta",
+            "Patrick Swayze"
+          ],
+          "answer": "John Travolta",
+          "explanation": "Travolta played Tony Manero, and that white suit is still famous.",
+          "media_url": null
+        },
+        {
+          "value": 600,
+          "question": "Sylvester Stallone wrote and starred in which 1976 boxing movie?",
+          "choices": [
+            "Rocky",
+            "Raging Bull",
+            "The Champ",
+            "Hard Times"
+          ],
+          "answer": "Rocky",
+          "explanation": "Rocky won Best Picture, and Stallone wrote the script himself.",
+          "media_url": null
+        },
+        {
+          "value": 800,
+          "question": "Which TV show made Farrah Fawcett a household name in 1976?",
+          "choices": [
+            "Police Woman",
+            "The Bionic Woman",
+            "Charlie's Angels",
+            "Wonder Woman"
+          ],
+          "answer": "Charlie's Angels",
+          "explanation": "She played Jill Munroe, and her poster ended up on a lot of bedroom walls.",
+          "media_url": null
+        },
+        {
+          "value": 1000,
+          "question": "Carroll O'Connor played which outspoken character on All in the Family?",
+          "choices": [
+            "Fred Sanford",
+            "Archie Bunker",
+            "George Jefferson",
+            "Frank Barone"
+          ],
+          "answer": "Archie Bunker",
+          "explanation": "Archie Bunker, ruling his living room from his favorite armchair.",
+          "media_url": null,
+          "surprise_code": "TXT-01"
+        }
+      ]
+    },
+    {
+      "slug": "hits-60s-70s",
+      "title": "Hits of the '60s & '70s",
+      "position": 3,
+      "is_scam_column": false,
+      "clues": [
+        {
+          "value": 200,
+          "question": "Which band made its first live American TV appearance on The Ed Sullivan Show in February 1964?",
+          "choices": [
+            "The Beatles",
+            "The Rolling Stones",
+            "The Beach Boys",
+            "The Monkees"
+          ],
+          "answer": "The Beatles",
+          "explanation": "Roughly 73 million people tuned in to watch the Beatles that night.",
+          "media_url": null
+        },
+        {
+          "value": 400,
+          "question": "Aretha Franklin spelled out which word in her 1967 hit?",
+          "choices": [
+            "S-O-U-L",
+            "T-R-U-S-T",
+            "R-E-S-P-E-C-T",
+            "F-R-E-E-D-O-M"
+          ],
+          "answer": "R-E-S-P-E-C-T",
+          "explanation": "\"Respect\" was written by Otis Redding, but Aretha's version became the anthem.",
+          "media_url": null
+        },
+        {
+          "value": 600,
+          "question": "Diana Ross first found fame as the lead singer of which Motown group?",
+          "choices": [
+            "The Marvelettes",
+            "The Supremes",
+            "The Ronettes",
+            "Martha and the Vandellas"
+          ],
+          "answer": "The Supremes",
+          "explanation": "The Supremes had twelve number-one hits, and Diana went on to a huge solo career.",
+          "media_url": null
+        },
+        {
+          "value": 800,
+          "question": "Which 1978 Gloria Gaynor song became an anthem for getting back on your feet?",
+          "choices": [
+            "I'm Every Woman",
+            "Stayin' Alive",
+            "Don't Leave Me This Way",
+            "I Will Survive"
+          ],
+          "answer": "I Will Survive",
+          "explanation": "\"I Will Survive\" still fills dance floors more than forty years later.",
+          "media_url": null
+        },
+        {
+          "value": 1000,
+          "question": "ABBA won the 1974 Eurovision Song Contest with which song?",
+          "choices": [
+            "Dancing Queen",
+            "Waterloo",
+            "Mamma Mia",
+            "SOS"
+          ],
+          "answer": "Waterloo",
+          "explanation": "\"Waterloo\" launched ABBA worldwide. \"Dancing Queen\" came two years later.",
+          "media_url": null
+        }
+      ]
+    },
+    {
+      "slug": "movies",
+      "title": "At the Movies",
+      "position": 4,
+      "is_scam_column": false,
+      "clues": [
+        {
+          "value": 200,
+          "question": "Who played Maria in The Sound of Music (1965)?",
+          "choices": [
+            "Debbie Reynolds",
+            "Audrey Hepburn",
+            "Julie Andrews",
+            "Doris Day"
+          ],
+          "answer": "Julie Andrews",
+          "explanation": "Julie Andrews, singing on that Austrian hilltop, the year after Mary Poppins.",
+          "media_url": null
+        },
+        {
+          "value": 400,
+          "question": "Which 1975 movie made a lot of people think twice about swimming in the ocean?",
+          "choices": [
+            "The Deep",
+            "Jaws",
+            "Orca",
+            "The Poseidon Adventure"
+          ],
+          "answer": "Jaws",
+          "explanation": "Steven Spielberg's Jaws, and that two-note theme that still makes people nervous.",
+          "media_url": null
+        },
+        {
+          "value": 600,
+          "question": "In E.T. (1982), which candy does Elliott use to lead E.T. into the house?",
+          "choices": [
+            "M&M's",
+            "Reese's Pieces",
+            "Milk Duds",
+            "Junior Mints"
+          ],
+          "answer": "Reese's Pieces",
+          "explanation": "Reese's Pieces sales shot up after the movie came out.",
+          "media_url": null
+        },
+        {
+          "value": 800,
+          "question": "In Back to the Future (1985), what car does Doc Brown turn into a time machine?",
+          "choices": [
+            "A DeLorean",
+            "A Ford Mustang",
+            "A Chevy Corvette",
+            "A Pontiac Firebird"
+          ],
+          "answer": "A DeLorean",
+          "explanation": "A stainless-steel DeLorean that had to hit 88 miles per hour.",
+          "media_url": null,
+          "surprise_code": "TXT-03"
+        },
+        {
+          "value": 1000,
+          "question": "Which movie's heroine clicks her heels and says \"There's no place like home\"?",
+          "choices": [
+            "Gone with the Wind",
+            "Mary Poppins",
+            "Meet Me in St. Louis",
+            "The Wizard of Oz"
+          ],
+          "answer": "The Wizard of Oz",
+          "explanation": "Dorothy and her ruby slippers. For years, the TV airing of The Wizard of Oz was a family event.",
+          "media_url": null
+        }
+      ]
+    },
+    {
+      "slug": "around-the-house",
+      "title": "Around the House",
+      "position": 5,
+      "is_scam_column": false,
+      "clues": [
+        {
+          "value": 200,
+          "question": "Which toy let you draw by turning two knobs, then erase it all with a good shake?",
+          "choices": [
+            "Spirograph",
+            "Lite-Brite",
+            "View-Master",
+            "Etch A Sketch"
+          ],
+          "answer": "Etch A Sketch",
+          "explanation": "The Etch A Sketch hit stores in 1960, and it's still around.",
+          "media_url": null
+        },
+        {
+          "value": 400,
+          "question": "Which brand of plastic food containers was famous for selling at home parties?",
+          "choices": [
+            "Rubbermaid",
+            "Tupperware",
+            "Pyrex",
+            "Corning Ware"
+          ],
+          "answer": "Tupperware",
+          "explanation": "Tupperware parties turned food storage into a social event.",
+          "media_url": null
+        },
+        {
+          "value": 600,
+          "question": "On a rotary phone, which number did you dial to reach the operator?",
+          "choices": [
+            "9",
+            "1",
+            "0",
+            "411"
+          ],
+          "answer": "0",
+          "explanation": "Zero for the operator. Plenty of people still remember that long spin back around the dial.",
+          "media_url": null
+        },
+        {
+          "value": 800,
+          "question": "Which powdered orange drink got famous after NASA astronauts took it to space in the 1960s?",
+          "choices": [
+            "Kool-Aid",
+            "Ovaltine",
+            "Hi-C",
+            "Tang"
+          ],
+          "answer": "Tang",
+          "explanation": "Tang flew on NASA missions in the 1960s, and the commercials never let anyone forget it.",
+          "media_url": null
+        },
+        {
+          "value": 1000,
+          "question": "Which 1977 home video game console brought games like Combat and, later, Space Invaders into living rooms?",
+          "choices": [
+            "Atari 2600",
+            "Intellivision",
+            "ColecoVision",
+            "Nintendo Entertainment System"
+          ],
+          "answer": "Atari 2600",
+          "explanation": "The Atari 2600 came out in 1977, years before Nintendo reached American homes.",
+          "media_url": null
+        }
+      ]
+    },
+    {
+      "slug": "scam-awareness",
+      "title": "Scam Awareness",
+      "position": 6,
+      "is_scam_column": true,
+      "clues": [
+        {
+          "value": 200,
+          "trivia_code": "VER-05"
+        },
+        {
+          "value": 400,
+          "trivia_code": "IMP-03"
+        },
+        {
+          "value": 600,
+          "trivia_code": "URG-04"
+        },
+        {
+          "value": 800,
+          "trivia_code": "VER-02"
+        },
+        {
+          "value": 1000,
+          "trivia_code": "URG-07"
+        }
+      ]
+    }
+  ]
+}
