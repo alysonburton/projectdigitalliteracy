@@ -8,10 +8,10 @@ Purpose: keep coursework, implementation, testing, and repository evidence synch
 | Confirm requirements and success measures | `docs/product/MVP_SPEC.md`, later SRS | MVP specification created |
 | Architecture, API and data design | `design/architecture/`, `docs/capstone/api-and-schema.md` | Drafted Nov 23 |
 | Evidence-based scam lesson | lesson content + source register + review dates | Planned |
-| Scam Trivia Showdown look and layout | design spec + UI implementation | Planned |
+| Trivia game look and layout | design spec + UI implementation | Planned |
 | Core navigation and settings | application code + tests | Planned |
 | Lesson interaction | application code + content schema + tests | Planned |
-| Scam Trivia Showdown game | game logic + UI + tests | Planned |
+| Trivia game | game logic + UI + tests | Planned |
 | Question/scenario bank | versioned content data + source/verification metadata | Planned |
 | Clear Focus theme | theme implementation + accessibility checks | Planned |
 | Night Mode theme | theme implementation + contrast checks | Planned |
@@ -36,7 +36,7 @@ Every requirement has an ID, a source in the approved Unit 2 proposal, and the t
 | FR-01 | The app serves three lessons: impersonation, urgency and payment pressure, independent verification | Proposal §2 | T-API-01, T-API-02, T-DB-01 | 4 (one), 6 (all three) |
 | FR-02 | Each lesson includes practice scenarios with a rationale for the safer choice | §2 | T-API-03, T-UI-02 | 6 |
 | FR-03 | A lesson is stored in SQLite, returned by FastAPI and rendered in React | §2 Unit 4 objective | T-API-01, T-DB-01, T-UI-01 | 4 |
-| FR-04 | Scam Trivia Showdown has at least 30 original fictional questions, each with an explanation | §2 | T-DB-02 | 3 (data), 5 |
+| FR-04 | The trivia game has a board of five nostalgia categories and one scam awareness column, backed by at least 30 original fictional scam questions, each with an explanation | §2 | T-DB-02 | 3 (data), 5 |
 | FR-05 | Trivia scoring is deterministic: the same answers always give the same score | §2 Unit 5 objective | T-TRV-01 to T-TRV-10 | 5 |
 | FR-06 | Every trivia answer shows why it's right or wrong | §2 | T-API-05, T-UI-04 | 5 |
 | FR-07 | The chat helper answers only from reviewed lesson content | §3 | T-CHAT-01, T-CHAT-SET | 6 |
@@ -46,6 +46,7 @@ Every requirement has an ID, a source in the approved Unit 2 proposal, and the t
 | FR-11 | Progress is saved against an anonymous session ID only | §2 | T-API-06, T-SEC-03 | 6 |
 | FR-12 | Lessons, game, chat helper, API and database work together end to end | §2 Unit 6 objective | T-UI-06 | 6 |
 | FR-13 | A `/health` check confirms the database connection | Unit 4 demo requirement | T-API-07 | 4 |
+| FR-14 | Surprise scam texts hidden in the board count blocking, deleting or reporting as a win and tapping the link or replying as a loss, then explain the red flags | §2 | T-TRV-11, T-DB-03, T-UI-04 | 3 (data), 5 |
 
 ### Security and privacy
 
