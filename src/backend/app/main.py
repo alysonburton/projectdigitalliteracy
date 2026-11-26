@@ -10,7 +10,7 @@ from app.routes import health, lessons
 
 app = FastAPI(
     title="Project Digital Literacy API",
-    description="Lessons, Scam Trivia Showdown and the chat helper for PDL.",
+    description="Lessons, the trivia game and the chat helper for PDL.",
     version="0.1.0",
 )
 

@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 
 from app import config
 from app.database import Base, SessionLocal, engine
-from app.models import Lesson, Scenario, TriviaQuestion
+from app.models import BoardCategory, BoardClue, Lesson, ScamText, Scenario, TriviaQuestion
 
 # Each lesson in the capstone, in course order. Lessons 2 and 3 get added here as they're written.
 LESSONS = [
@@ -104,6 +104,26 @@ def seed(session: Session, curriculum_dir: Path = config.CURRICULUM_DIR, seed_di
                 answer=q["answer"], explanation=q["explanation"], points=q["points"],
             )
         )
+
+    texts = json.loads((seed_dir / "scam_texts.json").read_text(encoding="utf-8"))
+    for t in texts["texts"]:
+        session.add(ScamText(**{k: t[k] for k in (
+            "code", "sender", "body", "win_actions", "lose_actions", "explanation", "media_url")}))
+
+    board = json.loads((seed_dir / "game_board.json").read_text(encoding="utf-8"))
+    for cat in board["categories"]:
+        column = BoardCategory(slug=cat["slug"], title=cat["title"], position=cat["position"],
+                               is_scam_column=cat["is_scam_column"])
+        column.clues = [
+            BoardClue(
+                value=c["value"], question=c.get("question"), choices=c.get("choices"),
+                answer=c.get("answer"), explanation=c.get("explanation"),
+                trivia_code=c.get("trivia_code"), surprise_code=c.get("surprise_code"),
+                media_url=c.get("media_url"),
+            )
+            for c in cat["clues"]
+        ]
+        session.add(column)
     session.commit()
 
 
@@ -111,4 +131,5 @@ if __name__ == "__main__":
     with SessionLocal() as s:
         seed(s)
         print(f"Seeded {s.query(Lesson).count()} lesson(s), {s.query(Scenario).count()} scenarios, "
-              f"{s.query(TriviaQuestion).count()} trivia questions into {config.DATABASE_URL}")
+              f"{s.query(TriviaQuestion).count()} trivia questions, {s.query(BoardClue).count()} board squares "
+              f"and {s.query(ScamText).count()} scam texts into {config.DATABASE_URL}")

@@ -2,11 +2,7 @@
 
 FastAPI + SQLite. This is where lessons, trivia questions and anonymous progress get stored and served.
 
-Planned pieces:
-- `lesson_service`: reads lessons and their practice scenarios from the database
-- `trivia_game`: the trivia board, the surprise scam texts and the scoring rules
-- `chat_helper`: the bounded chatbot, which only answers from reviewed lesson content
-- `seed/`: fictional seed data. No real people, numbers or accounts, ever.
+## Run it
 
 From the repo root, with Python 3.11 or newer:
 
@@ -35,11 +31,11 @@ From the repo root: `python -m pytest tests/backend`
 | `app/main.py` | Creates the app and plugs in the routes |
 | `app/config.py` | Reads settings from `.env` |
 | `app/database.py` | The SQLite connection and a session per request |
-| `app/models.py` | The five tables |
+| `app/models.py` | The tables: lessons, scenarios, the trivia board, scam texts, the question bank, sessions and progress |
 | `app/schemas.py` | The exact shape of every response (no answers in lesson responses) |
 | `app/lesson_service.py` | Lesson lookups |
 | `app/routes/` | The URLs: `/health`, `/lessons`, `/lessons/{id}` |
 | `app/seed.py` | Rebuilds the database from `curriculum/` and `seed/` |
-| `seed/` | Fictional seed data, starting with the trivia bank |
+| `seed/` | Fictional seed data for the trivia game: the board, the scam texts and the question bank |
 
-Still to come: trivia scoring (`scam_trivia`), anonymous progress, the chat helper and the admin routes.
+Still to come: the trivia game routes and scoring (`trivia_game`), anonymous progress, the chat helper and the admin routes.

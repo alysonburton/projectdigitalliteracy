@@ -100,3 +100,27 @@ def test_db_01_seed_loads_lesson_and_trivia(client):  # client makes sure the te
         assert session.query(TriviaQuestion).count() >= 30
         for s in session.query(Scenario):
             assert s.correct_choice in s.choices
+
+
+def test_db_03_seed_loads_the_trivia_board(client):
+    from sqlalchemy import select
+
+    from app.database import SessionLocal
+    from app.models import BoardCategory, BoardClue, ScamText, TriviaQuestion
+
+    with SessionLocal() as session:
+        columns = session.scalars(select(BoardCategory).order_by(BoardCategory.position)).all()
+        assert len(columns) == 6
+        assert [c.is_scam_column for c in columns].count(True) == 1
+        assert all(len(c.clues) == 5 for c in columns)
+        assert session.query(ScamText).count() >= 2
+
+        bank = {q.code for q in session.scalars(select(TriviaQuestion))}
+        texts = {t.code for t in session.scalars(select(ScamText))}
+        for clue in session.scalars(select(BoardClue)):
+            if clue.category.is_scam_column:
+                assert clue.trivia_code in bank and clue.question is None
+            else:
+                assert clue.answer in clue.choices
+            if clue.surprise_code:
+                assert clue.surprise_code in texts
