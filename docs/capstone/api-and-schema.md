@@ -15,6 +15,9 @@ This is the contract between the React app and the FastAPI server, and the shape
 ```mermaid
 erDiagram
     lessons ||--o{ scenarios : "has practice"
+    board_categories ||--|{ board_clues : "has five"
+    trivia_questions |o--o{ board_clues : "fills scam column"
+    scam_texts |o--o{ board_clues : "hides behind"
     sessions ||--o{ progress : "records"
     lessons {
         int id PK
@@ -31,6 +34,35 @@ erDiagram
         json choices "3 or 4 options"
         text correct_choice
         text rationale "why it's the safer move"
+    }
+    board_categories {
+        int id PK
+        text slug "e.g. tv-60s"
+        text title "e.g. TV of the '60s"
+        int position "column order on the board"
+        bool is_scam_column
+    }
+    board_clues {
+        int id PK
+        int category_id FK
+        int value "200 to 1000"
+        text question
+        json choices "4 options"
+        text answer
+        text explanation
+        text trivia_code "set for scam column clues"
+        text surprise_code "set if a scam text hides here"
+        text media_url "optional, for licensed GIFs later"
+    }
+    scam_texts {
+        int id PK
+        text code "e.g. TXT-01"
+        text sender "fictional 555 number"
+        text body "the text message itself"
+        json win_actions "Block sender, Delete, Report junk"
+        json lose_actions "Tap the link, Reply"
+        text explanation
+        text media_url "optional"
     }
     trivia_questions {
         int id PK
@@ -49,7 +81,7 @@ erDiagram
     progress {
         int id PK
         text session_id FK
-        text item_type "scenario or trivia"
+        text item_type "scenario or clue"
         int item_id
         text result "correct, incorrect or skipped"
         datetime created_at
@@ -60,7 +92,10 @@ erDiagram
 | --- | --- | --- |
 | `lessons` | The three lessons: impersonation, urgency and payment pressure, independent verification | Seeded from `curriculum/` |
 | `scenarios` | Practice moments inside each lesson | Every scenario is fictional |
-| `trivia_questions` | The Scam Trivia Showdown question bank, 30+ questions | `answer` must be one of `choices` |
+| `board_categories` | The six columns on the trivia board: five nostalgia categories plus the scam awareness column | Exactly one has `is_scam_column` set |
+| `board_clues` | The 30 squares on the board, five per column, worth 200 to 1000 | Scam column clues point at a `trivia_questions` row through `trivia_code` |
+| `scam_texts` | The surprise scam text messages hidden behind some nostalgia squares | Fictional 555-01xx senders and `.example` links only |
+| `trivia_questions` | The scam question bank, 30 questions. The scam column draws from it, and later units can rotate in new ones | `answer` must be one of `choices` |
 | `sessions` | One row per anonymous visitor | Created on first visit, no cookies beyond the ID |
 | `progress` | What a session answered and whether it was right | Used for the score and "pick up where you left off" |
 
@@ -80,15 +115,20 @@ All responses are JSON. Errors use FastAPI's standard shape: `{"detail": "..."}`
 | `GET` | `/lessons/{id}` | One lesson with `body_md` and its `scenarios` (without `correct_choice`, so the answer isn't sitting in the page source) |
 | `POST` | `/lessons/{id}/scenarios/{scenario_id}/check` | Body `{ "session_id", "choice" }`. Returns `{ "correct": bool, "rationale": "..." }` and saves progress |
 
-### Scam Trivia Showdown
+### Trivia game
+
+The game is a classic trivia board. Five columns are nostalgia categories people already know and love ('60s TV, '70s stars, the hits, the movies, things from around the house) and one column is scam awareness. A few of the nostalgia squares hide a surprise: instead of a trivia question, a realistic scam text pops up like it just landed on your phone. Blocking it, deleting it or reporting it as junk is a win. Tapping the link or replying is a loss. Either way, the game explains what gave the text away.
+
+The fun questions are the point, not filler. They're what keep people playing, and they make the scam texts feel like real life: you're relaxed, enjoying yourself, and then a text shows up.
 
 | Method | Path | Returns |
 | --- | --- | --- |
-| `GET` | `/trivia/questions?category=` | Questions without answers, grouped by category |
-| `POST` | `/trivia/answer` | Body `{ "session_id", "question_id", "choice" }`. Returns `{ "correct", "explanation", "points_awarded" }` |
-| `GET` | `/trivia/score/{session_id}` | `{ "score", "answered", "correct" }`, worked out by `scam_trivia` from the `progress` table |
+| `GET` | `/trivia/board` | The six columns and their squares: `id`, `value`, `category`. No questions, answers or surprise flags, so nobody can spot the scam squares in the page source |
+| `GET` | `/trivia/clues/{id}` | Opens a square. Returns `{ "kind": "question", "question", "choices", "media_url" }` or `{ "kind": "scam_text", "sender", "body", "actions" }` with all actions in a fixed order |
+| `POST` | `/trivia/clues/{id}/answer` | Body `{ "session_id", "choice" }` for a question or `{ "session_id", "action" }` for a scam text. Returns `{ "correct", "explanation", "points_awarded" }` |
+| `GET` | `/trivia/score/{session_id}` | `{ "score", "answered", "correct" }`, worked out by `trivia_game` from the `progress` table |
 
-Scoring is deterministic: the same answers always give the same score. That's what makes it testable.
+Scoring is deterministic: the same answers always give the same score. A right answer earns the square's value. A wrong answer earns nothing and never takes points away, because losing points for trying is a fast way to make someone quit. A scam text is worth the value of the square it was hiding behind. That's what makes it testable.
 
 ### Progress
 
@@ -111,6 +151,7 @@ Rate limited per session. The helper only answers from lesson content. If a mess
 | --- | --- | --- |
 | `PUT` | `/admin/lessons/{id}` | Update a lesson's text |
 | `PUT` | `/admin/trivia/{id}` | Update a trivia question |
+| `PUT` | `/admin/board/clues/{id}` | Update a board square, including its optional media link |
 
 Without a valid token these return `401`. There's no admin screen in the capstone; I edit content through these routes or the seed files.
 
