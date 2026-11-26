@@ -112,8 +112,8 @@ All responses are JSON. Errors use FastAPI's standard shape: `{"detail": "..."}`
 | Method | Path | Returns |
 | --- | --- | --- |
 | `GET` | `/lessons` | List of lessons: `id`, `slug`, `title`, `summary`, `position` |
-| `GET` | `/lessons/{id}` | One lesson with `body_md` and its `scenarios` (without `correct_choice`, so the answer isn't sitting in the page source) |
-| `POST` | `/lessons/{id}/scenarios/{scenario_id}/check` | Body `{ "session_id", "choice" }`. Returns `{ "correct": bool, "rationale": "..." }` and saves progress |
+| `GET` | `/lessons/{id}` | One lesson with `body_md` and its `scenarios` (without `correct_choice`, so the answer isn't sitting in the page source). `body_md` holds two kinds of markers: `<!-- practice:N -->` where scenario N goes, and `<!-- illustration: alt text -->` where a picture goes |
+| `POST` | `/lessons/{id}/scenarios/{scenario_id}/check` | Body `{ "choice" }`. Returns `{ "correct": bool, "correct_choice", "rationale" }`. The answer and the reason only leave the server after a pick. Saving progress with a `session_id` comes with the progress routes in Unit 5 |
 
 ### Trivia game
 

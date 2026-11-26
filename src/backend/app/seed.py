@@ -38,7 +38,26 @@ def parse_lesson(markdown: str) -> tuple[str, str, list[dict]]:
     # (and the "Correct answer" lines) out of body_md, which does go to the browser.
     for number, (start, end) in reversed(list(enumerate(spans, start=1))):
         body = body[:start] + f"<!-- practice:{number} -->" + body[end:]
-    return title, body, scenarios
+    return title, _mark_illustrations(body), scenarios
+
+
+def _mark_illustrations(body: str) -> str:
+    """Swaps the art notes in a script for a marker that keeps only the alt text.
+
+    The scripts describe each planned illustration with a "Visual direction" note for
+    the illustrator and an "Alt-text" line. Learners don't need the art direction, but
+    the page needs to know where a picture goes and what it shows, so it can hold the
+    spot and screen readers still get the description.
+    """
+    def marker(alt: str) -> str:
+        return f"<!-- illustration: {alt.strip().replace('-->', '->')} -->"
+
+    body = re.sub(
+        r"### Original [^\n]*\n\n\*\*Visual direction:\*\* [^\n]+\n\n\*\*Alt-text:\*\* ([^\n]+)",
+        lambda m: marker(m[1]),
+        body,
+    )
+    return re.sub(r"^\*\*Alt-text:\*\* ([^\n]+)", lambda m: marker(m[1]), body, flags=re.M)
 
 
 def _balance(choices: list[str], correct: str, number: int) -> list[str]:
