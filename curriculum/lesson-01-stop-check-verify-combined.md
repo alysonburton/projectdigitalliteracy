@@ -454,6 +454,9 @@ The scam advice in this lesson follows guidance from these U.S. government agenc
 - Federal Trade Commission, [What To Do if You Were Scammed](https://consumer.ftc.gov/articles/what-do-if-you-were-scammed)
 - Federal Trade Commission, [How To Block Unwanted Calls](https://consumer.ftc.gov/articles/how-block-unwanted-calls)
 - Federal Trade Commission, [How To Spot, Avoid, and Report Tech Support Scams](https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams)
+- Federal Trade Commission, [Refund and Recovery Scams](https://consumer.ftc.gov/articles/refund-and-recovery-scams)
+- Federal Trade Commission, [Scammers Use Fake Emergencies To Steal Your Money](https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money)
+- FBI Internet Crime Complaint Center, [Cyber Actors Exploit 'Secure' Websites in Phishing Campaigns](https://www.ic3.gov/PSA/2019/PSA190610)
 - Federal Bureau of Investigation, [Business Email Compromise](https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams/business-email-compromise)
 - Cybersecurity and Infrastructure Security Agency, [Recognize and Report Phishing](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing)
 
@@ -520,11 +523,13 @@ Supported, with the page that says it:
 - Forward scam texts to 7726 (SPAM): FTC phishing page.
 - Tech support scammers ask for remote access; real pop-ups never ask you to call a number: FTC tech support page.
 
+- A padlock or https doesn't make a site trustworthy: FBI IC3, [Cyber Actors Exploit 'Secure' Websites in Phishing Campaigns](https://www.ic3.gov/PSA/2019/PSA190610) (June 10, 2019): "Do not trust a website just because it has a lock icon or "https" in the browser address bar."
+- Never pay a fee to get money back: FTC, [Refund and Recovery Scams](https://consumer.ftc.gov/articles/refund-and-recovery-scams): "Never pay upfront for a refund or help with a refund."
+- Scammers tell you to keep it secret (red flag 10): FTC, [Scammers Use Fake Emergencies To Steal Your Money](https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money): "The scammer might tell you it's important to keep it secret."
+
 Still needs a source before approval:
 
-- **The padlock/https point.** None of the pages read say scam sites can use https (they only say https means an encrypted connection). The point is true and widely reported, but it needs an official source, or should be cut.
-- **"Never pay a fee to recover your money."** Not on the FTC "What To Do" page. Likely source: the FTC's refund and recovery scams article, which hasn't been read yet.
-- **"Keep this between us" (red flag 10) and the changed-payment example (red flag 12).** The FBI Business Email Compromise page didn't load for the checker. Neither claim is on the FTC pages read.
+- **Red flag 12 and Practice B (a familiar sender suddenly changes payment details).** The FBI's Business Email Compromise and Spoofing and Phishing pages wouldn't load for the checker. Find another official page or confirm the FBI one by hand.
 
 ### Teaching-method references (bibliographic details not re-checked in this pass)
 
