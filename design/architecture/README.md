@@ -8,6 +8,8 @@ Colors come from the PDL Felt Board palette (mustard, pigeon slate, beak peach, 
 To re-export after an edit, paste the `.mmd` into https://mermaid.live and download PNG and SVG, or use the Mermaid CLI: `npx @mermaid-js/mermaid-cli -i pdl-architecture.mmd -o pdl-architecture.png -s 2`.
 
 ```mermaid
+%% Project Digital Literacy: system architecture (capstone version)
+%% Edit this file, then re-export the PNG and SVG. See design/architecture/README.md.
 flowchart TB
     learner(["Learner in a web browser<br/>keyboard, mouse or touch"])
     admin(["Content admin<br/>signs in to edit lessons"])
@@ -15,7 +17,7 @@ flowchart TB
     subgraph browser["Browser: React + Vite app"]
         direction LR
         lessonsUI["Lesson pages<br/>Stop, Check, Verify"]
-        triviaUI["Scam Trivia Showdown"]
+        triviaUI["Trivia game<br/>nostalgia board + surprise scam texts"]
         chatUI["Chat helper<br/>AI notice shown first"]
     end
 
@@ -25,7 +27,7 @@ flowchart TB
         subgraph services["Services"]
             direction LR
             lessonSvc["lesson_service"]
-            triviaSvc["scam_trivia<br/>scoring rules"]
+            triviaSvc["trivia_game<br/>board, scam texts, scoring"]
             progressSvc["progress_service<br/>anonymous only"]
             chatSvc["chat_helper<br/>answers from lesson content only<br/>rate limited"]
         end
@@ -33,7 +35,7 @@ flowchart TB
         fallback["Prewritten safety answers<br/>used if the AI is down or out of credit"]
     end
 
-    db[("SQLite database<br/>lessons · scenarios · trivia_questions<br/>sessions · progress")]
+    db[("SQLite database<br/>lessons · scenarios<br/>board · scam texts · questions<br/>sessions · progress")]
     openai["OpenAI API<br/>the only outside service<br/>hard spend limit"]
     env["Secrets in .env<br/>never committed"]
 

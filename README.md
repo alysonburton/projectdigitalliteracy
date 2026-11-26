@@ -7,7 +7,7 @@ This repo is also my MSIT 5910 capstone at the University of the People. The ful
 ## What's in the capstone version
 
 - **Three short lessons:** impersonation, urgency and payment pressure, and independent verification. Each one has practice scenarios with explanations, because getting the answer right matters less than knowing *why* it's right.
-- **Scam Trivia Showdown:** an original trivia game with 30+ fictional questions. Untimed, keyboard friendly, and it always explains the answer.
+- **A trivia game:** a classic trivia board full of things people already love, like '60s TV, '70s stars, the music and the movies, plus one column on scams. Hidden in the fun categories are surprise squares that suddenly turn into a realistic scam text on a phone screen. Block it and you win; tap the link and you lose. Untimed, keyboard friendly, and it always explains the answer.
 - **A bounded chat helper:** it answers questions using only the reviewed lesson content. It won't touch anything about real passwords, money transfers or account access, and it tells you up front that it's an AI and can be wrong.
 - **A small backend:** FastAPI and SQLite hold the lessons, the questions and anonymous progress.
 
