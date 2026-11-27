@@ -97,11 +97,11 @@ The prototype may use these measures to vary hints/support. More sophisticated l
 - Preferences persist across prototype screens where technically reasonable.
 
 ### Evaluation
-- Short pre/post scenario-based check emphasizing transfer, not memorization.
+- Short before-and-after practice scenarios inside the app, emphasizing transfer, not memorization. These are a learning feature, not a research study.
 - Functional test checklist.
 - Accessibility test checklist including cognitive accessibility observations.
-- Usability observation plan for adults 55+.
-- Capture task completion, confusion points, errors, explanations, help requests, hints required, signs of overload, successful self-correction, verification choices, and accessibility barriers rather than relying only on self-reported confidence.
+- No human-participant testing in the capstone. Usability is checked against WCAG 2.2 AA, keyboard-only walkthroughs and heuristic review instead. Real sessions with adults 55+ come after the capstone, with proper consent.
+- Design the app so it could capture task completion, confusion points, errors, explanations, help requests, hints required, signs of overload, successful self-correction, verification choices, and accessibility barriers rather than relying only on self-reported confidence.
 - Evaluate whether learners can explain or demonstrate a safe reasoning process, not merely choose the correct classification.
 
 ## Content scope for the first lesson
@@ -139,7 +139,7 @@ A scam-analysis feature may be explored later only after the core educational pr
 - Prefer static/local prototype data where possible.
 - Do not request real financial credentials or authentication codes.
 - Use fictional or synthetic scam examples for testing and demonstrations unless a safely redacted public example is deliberately selected.
-- Collect the minimum usability/learner data necessary.
+- Collect the minimum learner data necessary. In the capstone that means anonymous progress only.
 - Do not present heuristic warning signs or model outputs as certainty.
 - Avoid shame, ageist framing, infantilization, and messaging that implies victims are foolish.
 - Do not use learner difficulty to infer medical diagnoses or cognitive worth.
@@ -154,8 +154,8 @@ The prototype is successful for capstone purposes when:
 2. A learner can reach and use the practice game.
 3. Core navigation, scoring, answer feedback, settings, and preference persistence work reliably.
 4. Required accessibility checks pass or failures are documented and prioritized for revision.
-5. Pre/post scenario results allow comparison of reasoning, warning-sign recognition, safer-action selection, and transfer.
-6. Usability observation produces actionable findings and at least the highest-impact issues are addressed in a revision cycle.
+5. The before-and-after practice scenarios record reasoning, warning-sign recognition, safer-action selection, and transfer for the anonymous session.
+6. Accessibility and heuristic review produce actionable findings, and at least the highest-impact issues are fixed in a revision cycle.
 7. Every substantive scam rule/explanation used in the learning content has a recorded source and review date.
 8. Feedback can identify and reinforce specific successful learner behaviors rather than only reporting right/wrong.
 9. The prototype can distinguish, at least at a basic observable level, between independent success and success achieved with hints/support.
@@ -171,17 +171,17 @@ The desired question is not "How smart is this person?" or "Does this person hav
 A successful future PDL may graduate some users from needing assistance while serving as a durable cognitive scaffold for others.
 
 ## Capstone traceability
-This specification converts the existing project plan into implementation-level acceptance criteria. It corresponds to the planned work for requirements/success measures, information architecture, lesson content, game design, core navigation/settings, lesson interaction, question bank, accessibility themes, integration, testing, usability evaluation, revision, and final documentation.
+This specification converts the existing project plan into implementation-level acceptance criteria. It corresponds to the planned work for requirements/success measures, information architecture, lesson content, game design, core navigation/settings, lesson interaction, question bank, accessibility themes, integration, testing, accessibility review, revision, and final documentation.
 
 ## Class-view repository artifacts
 When preparing the repository view used for the capstone course, the implementation described in assignments should be supported by corresponding artifacts. Expected items include:
 - `README.md` — project overview, setup, scope, and demonstration path.
-- `docs/requirements/` — functional/non-functional requirements and SRS material.
-- `docs/design/` — architecture, module design, information architecture, and user flow.
-- `docs/content/` — lesson source register, content rules, and scenario/question documentation.
-- `docs/testing/` — functional/accessibility test plans and results.
-- `docs/evaluation/` — usability protocol, anonymized results, analysis, and revision priorities.
-- application source directories — actual implementation corresponding to the architecture described in the coursework.
-- automated tests/configuration where used — evidence for claims made in testing and implementation reports.
+- `docs/capstone/`: requirements matrix, API and database schema, test reports and metrics.
+- `docs/product/`: this spec and the learning philosophy.
+- `docs/process/`: project decisions and the branching guide.
+- `docs/explainers/`: one plain-English note per module.
+- `design/`: architecture diagram, wireframes and prototypes.
+- `curriculum/`: lesson scripts with their sources.
+- `src/` and `tests/`: the actual app and the automated tests that back up what the reports claim.
 
 The class-view repository should contain the artifacts relevant to what the coursework describes; the full private development repository may contain broader process material and future-product exploration.
