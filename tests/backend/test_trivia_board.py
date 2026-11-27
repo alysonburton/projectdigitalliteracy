@@ -1,7 +1,7 @@
 """Checks the trivia board and the surprise scam texts before they reach the database.
 
-Test IDs: T-DB-03 (board shape and surprise squares), T-TRV-11 (scam text win and
-lose actions), T-SEC-02 (fictional data only).
+Test IDs: T-DB-02 (30 complete questions), T-DB-03 (board shape and surprise
+squares), T-TRV-11 (scam text win and lose actions), T-SEC-02 (fictional data only).
 """
 import json
 import re
@@ -29,9 +29,8 @@ def texts():
     return {t["code"]: t for t in load("scam_texts.json")["texts"]}
 
 
-@pytest.fixture(scope="module")
-def bank_ids():
-    return {q["id"] for q in load("trivia_questions.json")["questions"]}
+def all_clues(board):
+    return [c for cat in board for c in cat["clues"]]
 
 
 def fun_clues(board):
@@ -50,15 +49,13 @@ def test_every_column_runs_200_to_1000(board):
         assert [c["value"] for c in cat["clues"]] == VALUES, cat["slug"]
 
 
-def test_scam_column_points_at_real_bank_questions(board, bank_ids):
-    scam = next(cat for cat in board if cat["is_scam_column"])
-    codes = [c["trivia_code"] for c in scam["clues"]]
-    assert len(set(codes)) == 5
-    assert set(codes) <= bank_ids
+def test_board_holds_30_questions_and_most_are_just_for_fun(board):
+    assert len(all_clues(board)) == 30
+    assert len(fun_clues(board)) == 25
 
 
-def test_fun_clues_are_complete(board):
-    for c in fun_clues(board):
+def test_every_square_is_complete(board):
+    for c in all_clues(board):
         assert len(c["choices"]) == 4
         assert len(set(c["choices"])) == 4
         assert c["answer"] in c["choices"]
@@ -66,13 +63,24 @@ def test_fun_clues_are_complete(board):
         assert "media_url" in c
 
 
-def test_fun_answers_are_spread_across_positions(board):
-    positions = Counter(c["choices"].index(c["answer"]) for c in fun_clues(board))
+def test_questions_are_not_repeated(board):
+    questions = [c["question"] for c in all_clues(board)]
+    assert len(questions) == len(set(questions))
+
+
+def test_every_answer_comes_with_a_real_explanation(board):
+    for c in all_clues(board):
+        assert len(c["explanation"].split()) >= 8, c["question"]
+
+
+def test_answers_are_spread_across_positions(board):
+    # If most answers sat in the same spot, "always pick B" would win the game.
+    positions = Counter(c["choices"].index(c["answer"]) for c in all_clues(board))
     assert max(positions.values()) / sum(positions.values()) <= 0.4, positions
 
 
 def test_longest_choice_does_not_give_answers_away(board):
-    clues = fun_clues(board)
+    clues = all_clues(board)
     longest = sum(max(c["choices"], key=len) == c["answer"] for c in clues)
     assert longest <= len(clues) / 3
 
@@ -116,3 +124,18 @@ def test_scam_texts_with_a_link_lose_on_tapping_it(texts):
             assert "Tap the link" in t["lose_actions"]
         else:
             assert "Tap the link" not in t["win_actions"] + t["lose_actions"]
+
+
+def test_no_real_contact_details_slip_into_questions(board):
+    # Phone numbers and email addresses in seed data could belong to a real person.
+    phone = re.compile(r"\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}")
+    email = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+    for c in all_clues(board):
+        text = " ".join([c["question"], c["explanation"], *c["choices"]])
+        assert not phone.search(text), c["question"]
+        assert not email.search(text), c["question"]
+
+
+def test_the_game_is_never_named_after_a_tv_show():
+    for name in ("game_board.json", "scam_texts.json"):
+        assert "jeopardy" not in (SEED_DIR / name).read_text(encoding="utf-8").lower()

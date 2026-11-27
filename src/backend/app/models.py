@@ -44,19 +44,6 @@ class Scenario(Base):
     lesson: Mapped[Lesson] = relationship(back_populates="scenarios")
 
 
-class TriviaQuestion(Base):
-    __tablename__ = "trivia_questions"
-
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    code: Mapped[str] = mapped_column(String(20), unique=True)  # e.g. IMP-01, from the seed file
-    category: Mapped[str] = mapped_column(String(40))
-    question: Mapped[str] = mapped_column(Text)
-    choices: Mapped[list[str]] = mapped_column(JSON)
-    answer: Mapped[str] = mapped_column(Text)
-    explanation: Mapped[str] = mapped_column(Text)
-    points: Mapped[int] = mapped_column(Integer)
-
-
 class ScamText(Base):
     """A surprise scam text that hides behind a fun square on the trivia board."""
 
@@ -91,9 +78,8 @@ class BoardCategory(Base):
 class BoardClue(Base):
     """One square on the board.
 
-    A fun square has its own question. A scam awareness square leaves those empty and
-    points at the question bank through trivia_code. If surprise_code is set, opening
-    the square shows that scam text instead of the question.
+    Every square has its own question, four choices, the answer and an explanation.
+    If surprise_code is set, opening the square shows that scam text instead.
     """
 
     __tablename__ = "board_clues"
@@ -101,11 +87,10 @@ class BoardClue(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     category_id: Mapped[int] = mapped_column(ForeignKey("board_categories.id"))
     value: Mapped[int] = mapped_column(Integer)
-    question: Mapped[str | None] = mapped_column(Text, nullable=True)
-    choices: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
-    answer: Mapped[str | None] = mapped_column(Text, nullable=True)
-    explanation: Mapped[str | None] = mapped_column(Text, nullable=True)
-    trivia_code: Mapped[str | None] = mapped_column(ForeignKey("trivia_questions.code"), nullable=True)
+    question: Mapped[str] = mapped_column(Text)
+    choices: Mapped[list[str]] = mapped_column(JSON)
+    answer: Mapped[str] = mapped_column(Text)
+    explanation: Mapped[str] = mapped_column(Text)
     surprise_code: Mapped[str | None] = mapped_column(ForeignKey("scam_texts.code"), nullable=True)
     media_url: Mapped[str | None] = mapped_column(Text, nullable=True)  # for licensed clips later
 

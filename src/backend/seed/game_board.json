@@ -377,23 +377,68 @@
       "clues": [
         {
           "value": 200,
-          "trivia_code": "VER-05"
+          "question": "What does \"Stop, Check, Verify\" ask you to do first when a message makes you nervous?",
+          "choices": [
+            "Reply quickly so the message stops bothering you",
+            "Call the phone number given in the message to sort it out",
+            "Delete your account so nobody can reach you there again",
+            "Pause before you click, pay or share"
+          ],
+          "answer": "Pause before you click, pay or share",
+          "explanation": "Stopping comes first because scams depend on fast reactions. Pausing gives you room to think. You don't have to solve everything right away.",
+          "media_url": null
         },
         {
           "value": 400,
-          "trivia_code": "IMP-03"
+          "question": "Your caller ID shows your bank's real name and phone number. Does that prove the call is really from your bank?",
+          "choices": [
+            "Yes, phone companies check caller ID so it can't be faked",
+            "No. Caller ID can be faked",
+            "Yes, as long as the number matches the one on the back of your card",
+            "Only if the call comes in during the bank's normal business hours"
+          ],
+          "answer": "No. Caller ID can be faked",
+          "explanation": "Faking caller ID is called spoofing, and it's cheap and common. If the call worries you, hang up and dial the number on the back of your card yourself.",
+          "media_url": null
         },
         {
           "value": 600,
-          "trivia_code": "URG-04"
+          "question": "Which payment methods do scammers ask for most because the money is hard to get back?",
+          "choices": [
+            "Credit cards, because charges are easy to make",
+            "Checks mailed to a company's business address",
+            "Paying in person at a store you already know",
+            "Gift cards, wires, payment apps and crypto"
+          ],
+          "answer": "Gift cards, wires, payment apps and crypto",
+          "explanation": "Once money goes out by gift card, wire, payment app or crypto, it's very hard to recover. Credit cards come with fraud protections. Anyone who insists on one of the hard-to-trace methods is waving a red flag.",
+          "media_url": null
         },
         {
           "value": 800,
-          "trivia_code": "VER-02"
+          "question": "Your bank texts you a six-digit code you didn't ask for, then someone calls saying they're from the bank and need that code. What should you do?",
+          "choices": [
+            "Never share it. Call your bank yourself",
+            "Read it to them so they can confirm it's really you",
+            "Share only the first three digits to be on the safe side",
+            "Text the code to them instead of saying it out loud"
+          ],
+          "answer": "Never share it. Call your bank yourself",
+          "explanation": "That code is a key to your account. Real banks don't call to ask for it. If someone wants it, they're probably trying to sign in as you right now.",
+          "media_url": null
         },
         {
           "value": 1000,
-          "trivia_code": "URG-07"
+          "question": "You get a letter saying you won a lottery you never entered. You just need to pay taxes and fees first. What's true?",
+          "choices": [
+            "Lottery winners always have to pay taxes and fees up front",
+            "Real prizes don't make you pay to collect",
+            "It's real as long as the letter has an official-looking logo and seal",
+            "It's probably fine if the fee is small compared to the prize amount"
+          ],
+          "answer": "Real prizes don't make you pay to collect",
+          "explanation": "Paying to receive a prize is the scam itself. Legitimate prizes don't require a fee, and you can't win a contest you never entered.",
+          "media_url": null
         }
       ]
     }

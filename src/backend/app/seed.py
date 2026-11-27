@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 
 from app import config
 from app.database import Base, SessionLocal, engine
-from app.models import BoardCategory, BoardClue, Lesson, ScamText, Scenario, TriviaQuestion
+from app.models import BoardCategory, BoardClue, Lesson, ScamText, Scenario
 
 # Each lesson in the capstone, in course order. Lessons 2 and 3 get added here as they're written.
 LESSONS = [
@@ -96,15 +96,6 @@ def seed(session: Session, curriculum_dir: Path = config.CURRICULUM_DIR, seed_di
         lesson.scenarios = [Scenario(**s) for s in scenarios]
         session.add(lesson)
 
-    bank = json.loads((seed_dir / "trivia_questions.json").read_text(encoding="utf-8"))
-    for q in bank["questions"]:
-        session.add(
-            TriviaQuestion(
-                code=q["id"], category=q["category"], question=q["question"], choices=q["choices"],
-                answer=q["answer"], explanation=q["explanation"], points=q["points"],
-            )
-        )
-
     texts = json.loads((seed_dir / "scam_texts.json").read_text(encoding="utf-8"))
     for t in texts["texts"]:
         session.add(ScamText(**{k: t[k] for k in (
@@ -116,10 +107,9 @@ def seed(session: Session, curriculum_dir: Path = config.CURRICULUM_DIR, seed_di
                                is_scam_column=cat["is_scam_column"])
         column.clues = [
             BoardClue(
-                value=c["value"], question=c.get("question"), choices=c.get("choices"),
-                answer=c.get("answer"), explanation=c.get("explanation"),
-                trivia_code=c.get("trivia_code"), surprise_code=c.get("surprise_code"),
-                media_url=c.get("media_url"),
+                value=c["value"], question=c["question"], choices=c["choices"],
+                answer=c["answer"], explanation=c["explanation"],
+                surprise_code=c.get("surprise_code"), media_url=c.get("media_url"),
             )
             for c in cat["clues"]
         ]
@@ -131,5 +121,5 @@ if __name__ == "__main__":
     with SessionLocal() as s:
         seed(s)
         print(f"Seeded {s.query(Lesson).count()} lesson(s), {s.query(Scenario).count()} scenarios, "
-              f"{s.query(TriviaQuestion).count()} trivia questions, {s.query(BoardClue).count()} board squares "
+              f"{s.query(BoardClue).count()} trivia board squares "
               f"and {s.query(ScamText).count()} scam texts into {config.DATABASE_URL}")

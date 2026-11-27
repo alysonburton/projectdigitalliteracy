@@ -16,7 +16,6 @@ This is the contract between the React app and the FastAPI server, and the shape
 erDiagram
     lessons ||--o{ scenarios : "has practice"
     board_categories ||--|{ board_clues : "has five"
-    trivia_questions |o--o{ board_clues : "fills scam column"
     scam_texts |o--o{ board_clues : "hides behind"
     sessions ||--o{ progress : "records"
     lessons {
@@ -50,7 +49,6 @@ erDiagram
         json choices "4 options"
         text answer
         text explanation
-        text trivia_code "set for scam column clues"
         text surprise_code "set if a scam text hides here"
         text media_url "optional, for licensed GIFs later"
     }
@@ -63,16 +61,6 @@ erDiagram
         json lose_actions "Tap the link, Reply"
         text explanation
         text media_url "optional"
-    }
-    trivia_questions {
-        int id PK
-        text code "e.g. IMP-01, from the seed file"
-        text category "impersonation, urgency, verification"
-        text question
-        json choices
-        text answer
-        text explanation
-        int points
     }
     sessions {
         text id PK "random UUID, no personal data"
@@ -93,13 +81,12 @@ erDiagram
 | `lessons` | The three lessons: impersonation, urgency and payment pressure, independent verification | Seeded from `curriculum/` |
 | `scenarios` | Practice moments inside each lesson | Every scenario is fictional |
 | `board_categories` | The six columns on the trivia board: five nostalgia categories plus the scam awareness column | Exactly one has `is_scam_column` set |
-| `board_clues` | The 30 squares on the board, five per column, worth 200 to 1000 | Scam column clues point at a `trivia_questions` row through `trivia_code` |
+| `board_clues` | The 30 squares on the board, five per column, worth 200 to 1000. Each one is a full question with four choices, the answer and an explanation | 25 are just for fun, 5 are in the scam awareness column |
 | `scam_texts` | The surprise scam text messages hidden behind some nostalgia squares | Fictional 555-01xx senders and `.example` links only |
-| `trivia_questions` | The scam question bank, 30 questions. The scam column draws from it, and later units can rotate in new ones | `answer` must be one of `choices` |
 | `sessions` | One row per anonymous visitor | Created on first visit, no cookies beyond the ID |
 | `progress` | What a session answered and whether it was right | Used for the score and "pick up where you left off" |
 
-`progress.item_id` points at a scenario or a trivia question depending on `item_type`. I kept it as one table instead of two because it's simpler to query and nothing else depends on the split.
+`progress.item_id` points at a scenario or a board square depending on `item_type`. I kept it as one table instead of two because it's simpler to query and nothing else depends on the split.
 
 There's deliberately no table for chat messages. The chat helper doesn't store what people type.
 
@@ -150,7 +137,6 @@ Rate limited per session. The helper only answers from lesson content. If a mess
 | Method | Path | Does |
 | --- | --- | --- |
 | `PUT` | `/admin/lessons/{id}` | Update a lesson's text |
-| `PUT` | `/admin/trivia/{id}` | Update a trivia question |
 | `PUT` | `/admin/board/clues/{id}` | Update a board square, including its optional media link |
 
 Without a valid token these return `401`. There's no admin screen in the capstone; I edit content through these routes or the seed files.
