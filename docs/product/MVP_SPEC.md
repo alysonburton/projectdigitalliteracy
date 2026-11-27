@@ -40,8 +40,8 @@ This model is a transferable problem-solving procedure, not a promise that every
 2. Learner can immediately adjust accessibility/display preferences.
 3. Learner completes the scam-resistance lesson using Stop → Check → Verify.
 4. Learner practices identifying the claim/request and choosing a safe next step with explanatory, process-focused feedback.
-5. Learner enters a game-show-style practice experience.
-6. Learner chooses concealed-value questions/scenarios from categories.
+5. Learner enters a game-show-style trivia board that's mostly fun nostalgia categories plus one scam awareness category.
+6. Learner chooses concealed-value squares, and some fun squares turn into a surprise scam text.
 7. Learner reasons through warning signs, uncertainty, and/or a safer next action.
 8. System gives an explanation tied back to Stop → Check → Verify and celebrates demonstrated successful behaviors.
 9. Scaffolding is reduced or increased based on demonstrated task performance and learner requests where technically feasible within MVP scope.
@@ -61,8 +61,10 @@ This model is a transferable problem-solving procedure, not a promise that every
 
 ### Practice game
 - Game-show-style board with categories and concealed point values.
-- Small verified question/scenario bank.
-- Questions include recognition, reasoning, and action selection.
+- Most categories are fun, nostalgic trivia people already know (TV, stars, music, movies, everyday things). That familiarity is what keeps people playing.
+- One category is scam awareness.
+- A few squares in the fun categories hide a surprise scam text that appears like a real text message. Blocking, deleting or reporting it wins; tapping the link or replying loses.
+- Scam questions and texts include recognition, reasoning, and action selection.
 - Include novel/transfer scenarios rather than only rehearsed examples.
 - Include legitimate or ambiguous situations where appropriate so learners do not learn that every PDL example is automatically a scam.
 - Score is motivational feedback, not a risk or cognitive assessment.
