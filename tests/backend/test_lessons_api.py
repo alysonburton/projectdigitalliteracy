@@ -91,14 +91,13 @@ def test_api_08_sql_in_the_path_goes_nowhere(client):
     assert client.get("/lessons").status_code == 200
 
 
-def test_db_01_seed_loads_lesson_and_trivia(client):  # client makes sure the test database is seeded
+def test_db_01_seed_loads_lesson_and_scenarios(client):  # client makes sure the test database is seeded
     from app.database import SessionLocal
-    from app.models import Lesson, Scenario, TriviaQuestion
+    from app.models import Lesson, Scenario
 
     with SessionLocal() as session:
         assert session.query(Lesson).count() >= 1
         assert session.query(Scenario).count() >= 5
-        assert session.query(TriviaQuestion).count() >= 30
         for s in session.query(Scenario):
             assert s.correct_choice in s.choices
 
@@ -107,7 +106,7 @@ def test_db_03_seed_loads_the_trivia_board(client):
     from sqlalchemy import select
 
     from app.database import SessionLocal
-    from app.models import BoardCategory, BoardClue, ScamText, TriviaQuestion
+    from app.models import BoardCategory, BoardClue, ScamText
 
     with SessionLocal() as session:
         columns = session.scalars(select(BoardCategory).order_by(BoardCategory.position)).all()
@@ -116,13 +115,10 @@ def test_db_03_seed_loads_the_trivia_board(client):
         assert all(len(c.clues) == 5 for c in columns)
         assert session.query(ScamText).count() >= 2
 
-        bank = {q.code for q in session.scalars(select(TriviaQuestion))}
+        assert session.query(BoardClue).count() == 30
         texts = {t.code for t in session.scalars(select(ScamText))}
         for clue in session.scalars(select(BoardClue)):
-            if clue.category.is_scam_column:
-                assert clue.trivia_code in bank and clue.question is None
-            else:
-                assert clue.answer in clue.choices
+            assert clue.answer in clue.choices
             if clue.surprise_code:
                 assert clue.surprise_code in texts
 

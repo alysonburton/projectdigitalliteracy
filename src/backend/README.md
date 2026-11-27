@@ -1,6 +1,6 @@
 # Backend
 
-FastAPI + SQLite. This is where lessons, trivia questions and anonymous progress get stored and served.
+FastAPI + SQLite. This is where lessons, the trivia board and anonymous progress get stored and served.
 
 ## Run it
 
@@ -31,11 +31,11 @@ From the repo root: `python -m pytest tests/backend`
 | `app/main.py` | Creates the app and plugs in the routes |
 | `app/config.py` | Reads settings from `.env` |
 | `app/database.py` | The SQLite connection and a session per request |
-| `app/models.py` | The tables: lessons, scenarios, the trivia board, scam texts, the question bank, sessions and progress |
+| `app/models.py` | The tables: lessons, scenarios, the trivia board, scam texts, sessions and progress |
 | `app/schemas.py` | The exact shape of every response (no answers in lesson responses) |
 | `app/lesson_service.py` | Lesson lookups |
 | `app/routes/` | The URLs: `/health`, `/lessons`, `/lessons/{id}` |
 | `app/seed.py` | Rebuilds the database from `curriculum/` and `seed/` |
-| `seed/` | Fictional seed data for the trivia game: the board, the scam texts and the question bank |
+| `seed/` | Fictional seed data for the trivia game: the board and the scam texts |
 
 Still to come: the trivia game routes and scoring (`trivia_game`), anonymous progress, the chat helper and the admin routes.
