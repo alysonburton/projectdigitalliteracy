@@ -3,6 +3,7 @@
 Test IDs from docs/capstone/TRACEABILITY.md:
   T-API-01  GET /lessons lists lessons from the database
   T-API-02  GET /lessons/{id} returns one lesson with its scenarios, without answers
+  T-API-03  checking a practice answer returns right or wrong plus the reason
   T-API-07  GET /health confirms the database connection
   T-API-08  bad input is rejected with 422
   T-DB-01   the seed loads Lesson 1 and its practice scenarios
@@ -120,3 +121,52 @@ def test_db_03_seed_loads_the_trivia_board(client):
             assert clue.answer in clue.choices
             if clue.surprise_code:
                 assert clue.surprise_code in texts
+
+
+def test_api_02_swaps_art_notes_for_illustration_markers(client):
+    body = client.get("/lessons/1").json()["body_md"]
+    assert "Visual direction" not in body
+    assert "Alt-text" not in body
+    assert "### Original" not in body
+    assert body.count("<!-- illustration: ") >= 5
+
+
+def _scenario(client):
+    return client.get("/lessons/1").json()["scenarios"][0]
+
+
+def test_api_03_right_answer_comes_back_correct_with_the_reason(client):
+    from app.database import SessionLocal
+    from app.models import Scenario
+
+    s = _scenario(client)
+    with SessionLocal() as session:
+        stored = session.get(Scenario, s["id"])
+        right, reason = stored.correct_choice, stored.rationale
+    result = client.post(f"/lessons/1/scenarios/{s['id']}/check", json={"choice": right}).json()
+    assert result == {"correct": True, "correct_choice": right, "rationale": reason}
+
+
+def test_api_03_wrong_answer_still_explains(client):
+    s = _scenario(client)
+    for choice in s["choices"]:
+        result = client.post(f"/lessons/1/scenarios/{s['id']}/check", json={"choice": choice}).json()
+        if not result["correct"]:
+            assert result["rationale"] and result["correct_choice"] != choice
+            return
+    raise AssertionError("expected at least one wrong choice")
+
+
+def test_api_03_rejects_choices_and_questions_that_dont_exist(client):
+    s = _scenario(client)
+    assert client.post(f"/lessons/1/scenarios/{s['id']}/check", json={"choice": "made up"}).status_code == 404
+    assert client.post("/lessons/1/scenarios/999/check", json={"choice": s["choices"][0]}).status_code == 404
+
+
+def test_api_08_check_rejects_bad_bodies(client):
+    s = _scenario(client)
+    url = f"/lessons/1/scenarios/{s['id']}/check"
+    assert client.post(url, json={}).status_code == 422
+    assert client.post(url, json={"choice": ""}).status_code == 422
+    assert client.post(url, json={"choice": "x" * 501}).status_code == 422
+    assert client.post(url, json={"choice": s["choices"][0], "extra": 1}).status_code == 422

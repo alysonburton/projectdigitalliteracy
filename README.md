@@ -42,11 +42,32 @@ curriculum/      lesson scripts
 
 ## Running it
 
-Setup steps land here with the first working build (Unit 4). The goal is five commands or fewer from a fresh clone.
+You need Python 3.11 or newer and Node 20 or newer. Use two terminals.
+
+**1. The backend** (from the repo root):
+
+```bash
+cp .env.example .env          # then set ADMIN_TOKEN to something long
+cd src/backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m app.seed            # builds the database from curriculum/ and seed/
+uvicorn app.main:app --reload
+```
+
+**2. The frontend** (from the repo root):
+
+```bash
+cd src/frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 for the app, or http://localhost:8000/docs to try the API by itself.
 
 ## Running the tests
 
-Coming with the first build, along with the CI pipeline.
+From the repo root: `python -m pytest tests/backend`. The browser and accessibility tests come later, along with the CI pipeline.
 
 ## Accessibility promise
 
