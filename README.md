@@ -67,7 +67,9 @@ Open http://localhost:5173 for the app, or http://localhost:8000/docs to try the
 
 ## Running the tests
 
-From the repo root: `python -m pytest tests/backend`. The browser and accessibility tests come later, along with the CI pipeline.
+From the repo root: `python -m pytest tests/backend`.
+
+GitHub Actions runs the same tests, plus a frontend build, on every pull request into `develop` or `main` (see `.github/workflows/ci.yml`). The browser and accessibility tests join it in a later milestone.
 
 ## Accessibility promise
 
