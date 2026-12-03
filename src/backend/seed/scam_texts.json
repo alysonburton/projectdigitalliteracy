@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "actions": ["Tap the link", "Reply", "Block sender", "Delete", "Report junk"],
+  "texts": [
+    {
+      "code": "TXT-01",
+      "sender": "(555) 010-0147",
+      "body": "Delivery notice: your package is on hold because of an incomplete address. Update it within 12 hours or it goes back to the sender: https://parcel-redelivery.example/track",
+      "win_actions": ["Block sender", "Delete", "Report junk"],
+      "lose_actions": ["Tap the link", "Reply"],
+      "explanation": "A random number, a package you weren't expecting, a tight deadline and a link to click. That's the whole recipe. If you really are waiting on something, check the tracking number from the store's own email or app, not a link in a text.",
+      "media_url": null
+    },
+    {
+      "code": "TXT-02",
+      "sender": "(555) 010-0163",
+      "body": "Hi Mom, it's me. I dropped my phone in the sink so this is my new number. Can you text me back? I need help paying a bill today and I'm kind of embarrassed",
+      "win_actions": ["Block sender", "Delete", "Report junk"],
+      "lose_actions": ["Reply"],
+      "explanation": "There's no link here on purpose. This one wants a conversation, and the money ask comes next. If you're worried, call your kid at the number you already have for them. If it's really them, they'll pick up or call you back.",
+      "media_url": null
+    },
+    {
+      "code": "TXT-03",
+      "sender": "(555) 010-0188",
+      "body": "FINAL NOTICE: You have an unpaid toll balance of $6.85. Pay by 11:59 PM tonight to avoid a $50 late fee and a hold on your license: https://toll-pay-now.example",
+      "win_actions": ["Block sender", "Delete", "Report junk"],
+      "lose_actions": ["Tap the link", "Reply"],
+      "explanation": "Fake toll texts are everywhere right now. The amount is small so paying feels harmless, but the link is after your card number. The tonight deadline and the threat are there to rush you. If you think you might owe a toll, go to your toll agency's website yourself instead of using the link.",
+      "media_url": null
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Secrets never get committed. Copy .env.example to .env instead.
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Local database files are rebuilt from seed data
+*.sqlite3
+*.db
+
+# Node
+node_modules/
+dist/
+
+# Test output
+playwright-report/
+test-results/
+
+.DS_Store
