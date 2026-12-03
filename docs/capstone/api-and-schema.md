@@ -110,7 +110,7 @@ The fun questions are the point, not filler. They're what keep people playing, a
 
 | Method | Path | Returns |
 | --- | --- | --- |
-| `GET` | `/trivia/board` | The six columns and their squares: `id`, `value`, `category`. No questions, answers or surprise flags, so nobody can spot the scam squares in the page source |
+| `GET` | `/trivia/board` | The six columns in order, each with `id`, `slug`, `title`, `position` and its `squares` (`id` and `value` only). No questions, answers or surprise flags, so nobody can spot the scam squares in the page source |
 | `GET` | `/trivia/clues/{id}` | Opens a square. Returns `{ "kind": "question", "question", "choices", "media_url" }` or `{ "kind": "scam_text", "sender", "body", "actions" }` with all actions in a fixed order |
 | `POST` | `/trivia/clues/{id}/answer` | Body `{ "session_id", "choice" }` for a question or `{ "session_id", "action" }` for a scam text. Returns `{ "correct", "explanation", "points_awarded" }` |
 | `GET` | `/trivia/score/{session_id}` | `{ "score", "answered", "correct" }`, worked out by `trivia_game` from the `progress` table |

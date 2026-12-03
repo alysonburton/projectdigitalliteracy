@@ -1,6 +1,6 @@
 # Explainer: the lesson page
 
-**What it is:** the part of PDL people actually see. It's a React app, built with Vite, that asks the FastAPI backend for lessons and shows them. Right now it has two screens: the list of lessons, and one lesson with its practice questions.
+**What it is:** the part of PDL people actually see. It's a React app, built with Vite, that asks the FastAPI backend for lessons and shows them. Right now it has three screens: the list of lessons, one lesson with its practice questions, and the trivia board.
 
 **How one lesson gets on screen:**
 1. Someone clicks "Lesson 1" on the list. The address changes to `#/lessons/1`.
@@ -26,3 +26,5 @@
 **Where the address of the API comes from:** `VITE_API_URL` in `src/frontend/.env`, which defaults to `http://localhost:8000`. The backend only accepts browser requests from `http://localhost:5173`, the dev server.
 
 **If the instructor asks** "how do you stop people from just reading the answers in the page source?": the answers aren't in the page at all. The server only sends the answer and the reason after a choice has been made, and the tests in `tests/backend/test_lessons_api.py` check that the lesson response never contains them.
+
+**The trivia board (read-only for now):** `TriviaBoard.jsx` calls `GET /trivia/board` and lays out the six columns and what each square is worth. The server only sends column names and values. The questions, the answers and which squares hide a scam text never reach the browser, so nobody can find them by looking at the page. On a full-size screen the six columns sit side by side, and on a small screen or at 200% zoom they wrap into rows of two or three. Picking squares and keeping score come with the game in the next milestone.
