@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 
-// Two screens don't need a routing library. The part of the address after #
+// A few screens don't need a routing library. The part of the address after #
 // says which screen to show, and the browser's back button just works.
 export function parseRoute(hash) {
   const match = hash.match(/^#\/lessons\/(\d+)$/);
-  return match ? { page: "lesson", id: Number(match[1]) } : { page: "home" };
+  if (match) return { page: "lesson", id: Number(match[1]) };
+  if (hash === "#/trivia") return { page: "trivia" };
+  return { page: "home" };
 }
 
 export function useHashRoute() {

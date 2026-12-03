@@ -9,7 +9,7 @@ From the repo root, with Python 3.11 or newer:
 ```bash
 cp .env.example .env                      # then set ADMIN_TOKEN to something long
 cd src/backend
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m app.seed                        # builds pdl.sqlite3 from curriculum/ and seed/
 uvicorn app.main:app --reload

@@ -107,6 +107,34 @@ main:focus {
   background: var(--slate);
   border-bottom: 3px dashed rgba(239, 207, 126, 0.7);
   padding: 0.9rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.site-header nav a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.3rem 0;
+  border-bottom: 3px solid transparent;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  border-bottom-color: var(--mustard);
+}
+
+.site-header nav a:focus-visible {
+  outline-color: var(--mustard);
 }
 
 .wordmark {
@@ -243,6 +271,78 @@ main:focus {
 
 .lesson-card p {
   margin: 0;
+}
+
+/* Trivia board: slate felt column labels over peach felt squares. */
+.page-wide {
+  max-width: 72rem;
+}
+
+.board {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+/* On a full-size screen all six columns sit side by side, like a real board. */
+@media (min-width: 60em) {
+  .board {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+}
+
+.board-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.board-title {
+  margin: 0;
+  min-height: 4.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.25;
+  padding: 0.6rem 0.5rem;
+  background: var(--slate);
+  color: #fff;
+  border-radius: 6px;
+  outline: 2px dashed rgba(255, 255, 255, 0.45);
+  outline-offset: -6px;
+}
+
+.board-squares {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.board-square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.4rem;
+  font-family: "Chango", "Atkinson Hyperlegible", sans-serif;
+  font-size: 1.2rem;
+  color: var(--espresso);
+  background: var(--peach);
+  border-radius: 6px;
+  outline: 2px dashed rgba(43, 27, 20, 0.35);
+  outline-offset: -6px;
+}
+
+.board-note {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
 }
 
 /* Picture placeholder */

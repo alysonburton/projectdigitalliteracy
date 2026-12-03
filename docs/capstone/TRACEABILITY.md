@@ -36,7 +36,7 @@ Every requirement has an ID, a source in the approved Unit 2 proposal, and the t
 | FR-01 | The app serves three lessons: impersonation, urgency and payment pressure, independent verification | Proposal §2 | T-API-01, T-API-02, T-DB-01 | 4 (one), 6 (all three) |
 | FR-02 | Each lesson includes practice scenarios with a rationale for the safer choice | §2 | T-API-03, T-UI-02 | 6 |
 | FR-03 | A lesson is stored in SQLite, returned by FastAPI and rendered in React | §2 Unit 4 objective | T-API-01, T-DB-01, T-UI-01 | 4 |
-| FR-04 | The trivia game is a board of 30 original questions: five fun nostalgia categories and one scam awareness column, each question with an explanation | §2 | T-DB-02 | 3 (data), 5 |
+| FR-04 | The trivia game is a board of 30 original questions: five fun nostalgia categories and one scam awareness column, each question with an explanation | §2 | T-DB-02, T-API-04 | 3 (data), 4 (board), 5 |
 | FR-05 | Trivia scoring is deterministic: the same answers always give the same score | §2 Unit 5 objective | T-TRV-01 to T-TRV-10 | 5 |
 | FR-06 | Every trivia answer shows why it's right or wrong | §2 | T-API-05, T-UI-04 | 5 |
 | FR-07 | The chat helper answers only from reviewed lesson content | §3 | T-CHAT-01, T-CHAT-SET | 6 |

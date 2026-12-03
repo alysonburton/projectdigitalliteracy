@@ -19,6 +19,7 @@ async function request(path, options = {}) {
 
 export const getLessons = () => request("/lessons");
 export const getLesson = (id) => request(`/lessons/${id}`);
+export const getBoard = () => request("/trivia/board");
 export const checkAnswer = (lessonId, scenarioId, choice) =>
   request(`/lessons/${lessonId}/scenarios/${scenarioId}/check`, {
     method: "POST",

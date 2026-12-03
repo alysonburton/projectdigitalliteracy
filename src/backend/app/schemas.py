@@ -46,3 +46,22 @@ class ScenarioResult(BaseModel):
     correct: bool
     correct_choice: str
     rationale: str
+
+
+class BoardSquare(BaseModel):
+    """One square as the board shows it before it's picked: just its value."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    value: int
+
+
+class BoardColumn(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    slug: str
+    title: str
+    position: int
+    squares: list[BoardSquare] = Field(validation_alias="clues")
