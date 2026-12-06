@@ -42,14 +42,14 @@ curriculum/      lesson scripts
 
 ## Running it
 
-You need Python 3.11 or newer and Node 20 or newer. Use two terminals.
+You need Python 3.11 or newer and Node 20 or newer. On a Mac, check with `python3 --version` first, because the one that comes with macOS is often older. Use two terminals.
 
 **1. The backend** (from the repo root):
 
 ```bash
 cp .env.example .env          # then set ADMIN_TOKEN to something long
 cd src/backend
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m app.seed            # builds the database from curriculum/ and seed/
 uvicorn app.main:app --reload
@@ -63,7 +63,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173 for the app, or http://localhost:8000/docs to try the API by itself.
+Open http://localhost:5173 for the app (use `localhost`, not `127.0.0.1`, because the API only accepts requests from that address), or http://localhost:8000/docs to try the API by itself.
 
 ## Running the tests
 

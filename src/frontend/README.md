@@ -29,6 +29,7 @@ Then open http://localhost:5173. `npm run build` makes the production files in `
 | `src/components/splitLesson.js` | Cuts the lesson text at each practice and picture marker |
 | `src/components/Practice.jsx` | One practice question and its feedback |
 | `src/components/Illustration.jsx` | Holds a picture's spot until the art is ready |
+| `src/components/TriviaBoard.jsx` | The trivia board, read-only until the game itself lands |
 | `src/styles.css` | The Felt Board look, including night mode |
 
 ## Dependencies, and why each one is here

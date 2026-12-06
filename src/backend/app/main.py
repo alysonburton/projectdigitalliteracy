@@ -6,7 +6,7 @@ Then open http://localhost:8000/docs to try every endpoint in the browser.
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routes import health, lessons
+from app.routes import health, lessons, trivia
 
 app = FastAPI(
     title="Project Digital Literacy API",
@@ -24,3 +24,4 @@ app.add_middleware(
 
 app.include_router(health.router)
 app.include_router(lessons.router)
+app.include_router(trivia.router)
