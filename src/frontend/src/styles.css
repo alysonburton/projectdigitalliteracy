@@ -1,0 +1,554 @@
+/*
+  PDL "Felt Board" look: cut felt pinned to a board, warm and handmade, made for
+  adults. Atkinson Hyperlegible for reading, Chango only for short headings.
+  Tomato is for buttons only. Night mode follows the device setting.
+*/
+
+:root {
+  --mustard: #efcf7e;
+  --slate: #4e7f9e;
+  --slate-deep: #2f5f7d;
+  --peach: #f3b28c;
+  --tomato: #c8402a;
+  --espresso: #2b1b14;
+
+  --board: #d6e2ea;
+  --panel: #fffdf9;
+  --ink: var(--espresso);
+  --ink-soft: #5a4a40;
+  --link: var(--slate-deep);
+  --patch: var(--mustard);
+  --patch-ink: var(--espresso);
+  --stitch: rgba(43, 27, 20, 0.45);
+  --practice: #fdeee4;
+  --choice: #ffffff;
+  --right: #e3eef5;
+  --wrong: #fbe3d6;
+  --focus: var(--espresso);
+
+  --read: 36rem;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --board: #1f2152;
+    --panel: #282b5c;
+    --ink: #f4ecdf;
+    --ink-soft: #cfc4d8;
+    --link: var(--mustard);
+    --stitch: rgba(239, 207, 126, 0.5);
+    --practice: #33315f;
+    --choice: #22244f;
+    --right: #23395a;
+    --wrong: #4a2c3a;
+    --focus: var(--mustard);
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 125%; /* 20px body text by default, and it still scales with the browser setting */
+}
+
+body {
+  margin: 0;
+  background-color: var(--board);
+  /* A faint fiber texture so the board reads as felt, not a flat color. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)' opacity='0.07'/%3E%3C/svg%3E");
+  color: var(--ink);
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.18em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  z-index: 10;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Header: a strip of slate felt with a stitched edge. */
+.site-header {
+  background: var(--slate);
+  border-bottom: 3px dashed rgba(239, 207, 126, 0.7);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.site-header nav a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.3rem 0;
+  border-bottom: 3px solid transparent;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  border-bottom-color: var(--mustard);
+}
+
+.site-header nav a:focus-visible {
+  outline-color: var(--mustard);
+}
+
+.wordmark {
+  font-family: "Chango", "Atkinson Hyperlegible", sans-serif;
+  color: var(--mustard);
+  text-decoration: none;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+}
+
+.wordmark:hover {
+  text-decoration: underline;
+}
+
+.site-header .wordmark:focus-visible {
+  outline-color: var(--mustard);
+}
+
+/* The reading panel: one sheet pinned to the board. */
+.page {
+  max-width: calc(var(--read) + 4rem);
+  margin: 2rem auto 3rem;
+  padding: 2rem clamp(1rem, 5vw, 2rem) 2.5rem;
+  background: var(--panel);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(43, 27, 20, 0.12), 0 10px 28px -14px rgba(43, 27, 20, 0.35);
+}
+
+@media (max-width: 40rem) {
+  .page {
+    margin: 1rem 0.5rem 2rem;
+  }
+}
+
+.display {
+  font-family: "Chango", "Atkinson Hyperlegible", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  line-height: 1.2;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.lede {
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  margin-top: 0;
+}
+
+.crumb {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.lesson h2 {
+  /* Section names sit on a cut mustard patch with a stitched edge. */
+  display: inline-block;
+  font-family: "Chango", "Atkinson Hyperlegible", sans-serif;
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  background: var(--patch);
+  color: var(--patch-ink);
+  padding: 0.35rem 0.9rem;
+  margin: 2.2rem 0 0.6rem;
+  border-radius: 4px 10px 6px 8px;
+  outline: 2px dashed rgba(43, 27, 20, 0.35);
+  outline-offset: -6px;
+}
+
+.lesson h3 {
+  font-size: 1.1rem;
+  margin: 1.6rem 0 0.4rem;
+}
+
+.lesson p,
+.lesson li {
+  max-width: var(--read);
+}
+
+.lesson ul,
+.lesson ol {
+  padding-left: 1.4rem;
+}
+
+.lesson li + li {
+  margin-top: 0.2rem;
+}
+
+.lesson blockquote {
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+  border-left: 0.5rem solid var(--mustard);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.lesson blockquote p {
+  margin: 0;
+}
+
+.lesson hr {
+  border: 0;
+  border-top: 3px dashed var(--stitch);
+  margin: 2.5rem 0 1rem;
+}
+
+.lesson-end {
+  margin-top: 2.5rem;
+}
+
+/* Lesson list */
+.lesson-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.lesson-card {
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  background: var(--choice);
+  box-shadow: 4px 4px 0 var(--mustard);
+}
+
+.lesson-card + .lesson-card {
+  margin-top: 1rem;
+}
+
+.lesson-card h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.3rem;
+}
+
+.lesson-card p {
+  margin: 0;
+}
+
+/* Trivia board: slate felt column labels over peach felt squares. */
+.page-wide {
+  max-width: 72rem;
+}
+
+.board {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+/* On a full-size screen all six columns sit side by side, like a real board. */
+@media (min-width: 60em) {
+  .board {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+}
+
+.board-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.board-title {
+  margin: 0;
+  min-height: 4.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.25;
+  padding: 0.6rem 0.5rem;
+  background: var(--slate);
+  color: #fff;
+  border-radius: 6px;
+  outline: 2px dashed rgba(255, 255, 255, 0.45);
+  outline-offset: -6px;
+}
+
+.board-squares {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.board-square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.4rem;
+  font-family: "Chango", "Atkinson Hyperlegible", sans-serif;
+  font-size: 1.2rem;
+  color: var(--espresso);
+  background: var(--peach);
+  border-radius: 6px;
+  outline: 2px dashed rgba(43, 27, 20, 0.35);
+  outline-offset: -6px;
+}
+
+.board-note {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+}
+
+/* Picture placeholder */
+.illustration {
+  margin: 1.5rem 0;
+}
+
+.illustration-frame {
+  aspect-ratio: 16 / 5;
+  min-height: 5rem;
+  border-radius: 8px;
+  background: repeating-linear-gradient(
+      -45deg,
+      transparent 0 14px,
+      rgba(78, 127, 158, 0.12) 14px 28px
+    ),
+    var(--right);
+  outline: 2px dashed var(--stitch);
+  outline-offset: -8px;
+}
+
+.illustration figcaption {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin-top: 0.5rem;
+  max-width: var(--read);
+}
+
+.illustration-tag {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Practice question: a peach felt card with stitching. */
+.practice {
+  margin: 1.5rem 0;
+  padding: 1.2rem clamp(0.9rem, 3vw, 1.4rem) 1.3rem;
+  background: var(--practice);
+  border: 3px solid var(--peach);
+  border-radius: 10px;
+  outline: 2px dashed var(--stitch);
+  outline-offset: -9px;
+}
+
+.practice-tag {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.practice fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.practice-prompt {
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0;
+  margin-bottom: 0.8rem;
+}
+
+.choices {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.choice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--choice);
+  cursor: pointer;
+}
+
+.choice input {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0.15rem 0 0;
+  flex: none;
+  accent-color: var(--slate);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.choice input:focus-visible {
+  outline: none;
+}
+
+.choice.is-picked {
+  border-width: 3px;
+  padding: calc(0.7rem - 1px) calc(0.9rem - 1px);
+}
+
+.choice.is-right {
+  background: var(--right);
+  border-color: var(--slate);
+}
+
+.choice.is-wrong {
+  background: var(--wrong);
+}
+
+.choice.is-right span::after {
+  content: "  ✓ safer move";
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+fieldset:disabled .choice {
+  cursor: default;
+}
+
+.button {
+  font: inherit;
+  font-weight: 700;
+  margin-top: 1rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.3rem;
+  border: 2px solid var(--espresso);
+  border-radius: 999px;
+  background: var(--tomato);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--espresso);
+}
+
+.button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--espresso);
+}
+
+.button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.button-quiet {
+  background: var(--choice);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
+}
+
+.feedback {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border-left: 0.5rem solid var(--slate);
+  background: var(--choice);
+}
+
+.feedback-wrong {
+  border-left-color: var(--peach);
+}
+
+.feedback p {
+  margin: 0 0 0.5rem;
+}
+
+.feedback-head {
+  font-weight: 700;
+}
+
+.feedback .button {
+  margin-top: 0.4rem;
+}
+
+.feedback-error {
+  margin: 0.8rem 0 0;
+  font-weight: 700;
+}
+
+.status {
+  font-size: 1.1rem;
+}
+
+.status-error p {
+  margin-top: 0;
+}
+
+.site-footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  padding: 0 1rem 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .button:active {
+    transform: none;
+  }
+}
