@@ -33,7 +33,7 @@ Every requirement has an ID, a source in the approved Unit 2 proposal, and the t
 
 | ID | Requirement | Source | Verified by | Unit |
 | --- | --- | --- | --- | --- |
-| FR-01 | The app serves three lessons: impersonation, urgency and payment pressure, independent verification | Proposal §2 | T-API-01, T-API-02, T-DB-01 | 4 (one), 6 (all three) |
+| FR-01 | The app serves three lessons: Stop, Check, Verify; twelve red flags; and the psychology of scams | Proposal §2 | T-API-01, T-API-02, T-DB-01 | 4 (one), 6 (all three) |
 | FR-02 | Each lesson includes practice scenarios with a rationale for the safer choice | §2 | T-API-03, T-UI-02 | 6 |
 | FR-03 | A lesson is stored in SQLite, returned by FastAPI and rendered in React | §2 Unit 4 objective | T-API-01, T-DB-01, T-UI-01 | 4 |
 | FR-04 | The trivia game is a board of 30 original questions: five fun nostalgia categories and one scam awareness column, each question with an explanation | §2 | T-DB-02, T-API-04 | 3 (data), 4 (board), 5 |

@@ -15,12 +15,22 @@ from app import config
 from app.database import Base, SessionLocal, engine
 from app.models import BoardCategory, BoardClue, Lesson, ScamText, Scenario
 
-# Each lesson in the capstone, in course order. Lessons 2 and 3 get added here as they're written.
+# Each lesson in the capstone, in course order.
 LESSONS = [
     {
         "slug": "stop-check-verify",
         "file": "lesson-01-stop-check-verify.md",
         "summary": "A simple way to handle a message that feels urgent or off: stop, check, then verify somewhere else.",
+    },
+    {
+        "slug": "red-flags",
+        "file": "lesson-02-red-flags.md",
+        "summary": "Twelve clues scams use again and again, in four families: pressure, pretending, asking and isolating.",
+    },
+    {
+        "slug": "psychology-of-scams",
+        "file": "lesson-03-psychology-of-scams.md",
+        "summary": "Why a scary message makes it hard to think, why technology can make it worse, and how to get your footing back.",
     },
 ]
 

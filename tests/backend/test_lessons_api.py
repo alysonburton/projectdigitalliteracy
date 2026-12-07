@@ -170,3 +170,30 @@ def test_api_08_check_rejects_bad_bodies(client):
     assert client.post(url, json={"choice": ""}).status_code == 422
     assert client.post(url, json={"choice": "x" * 501}).status_code == 422
     assert client.post(url, json={"choice": s["choices"][0], "extra": 1}).status_code == 422
+
+
+def test_api_01_serves_all_three_lessons_in_order(client):
+    lessons = client.get("/lessons").json()
+    assert [l["slug"] for l in lessons] == ["stop-check-verify", "red-flags", "psychology-of-scams"]
+    assert [l["title"] for l in lessons] == [
+        "Lesson 1: Stop, Check, Verify",
+        "Lesson 2: Twelve Red Flags",
+        "Lesson 3: Why Scams Make Smart People Panic",
+    ]
+
+
+def test_api_02_every_lesson_has_practice_and_hides_answers(client):
+    for lesson in client.get("/lessons").json():
+        full = client.get(f"/lessons/{lesson['id']}")
+        body = full.json()
+        assert len(body["scenarios"]) >= 3
+        for number in range(1, len(body["scenarios"]) + 1):
+            assert f"<!-- practice:{number} -->" in body["body_md"]
+        assert "Best move" not in full.text and "Correct answer" not in full.text
+        assert "Illustration and animation direction" not in body["body_md"]
+
+
+def test_api_02_lesson_2_has_all_twelve_red_flags(client):
+    body = client.get("/lessons/2").json()["body_md"]
+    for n in range(1, 13):
+        assert f"### Red flag {n}:" in body
