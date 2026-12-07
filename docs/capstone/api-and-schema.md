@@ -78,7 +78,7 @@ erDiagram
 
 | Table | What it holds | Notes |
 | --- | --- | --- |
-| `lessons` | The three lessons: impersonation, urgency and payment pressure, independent verification | Seeded from `curriculum/` |
+| `lessons` | The three lessons: Stop, Check, Verify; twelve red flags; the psychology of scams | Seeded from `curriculum/` |
 | `scenarios` | Practice moments inside each lesson | Every scenario is fictional |
 | `board_categories` | The six columns on the trivia board: five nostalgia categories plus the scam awareness column | Exactly one has `is_scam_column` set |
 | `board_clues` | The 30 squares on the board, five per column, worth 200 to 1000. Each one is a full question with four choices, the answer and an explanation | 25 are just for fun, 5 are in the scam awareness column |
