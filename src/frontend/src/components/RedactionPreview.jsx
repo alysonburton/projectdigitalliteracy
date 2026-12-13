@@ -34,6 +34,14 @@ function drawScreenshot(canvas, shot) {
   return layoutWords(shot.lines, { left: MARGIN, top: MARGIN, charWidth, lineHeight: LINE });
 }
 
+// Wipes the preview and shrinks it to nothing, so no old pixels linger.
+function clearPreview(canvas) {
+  if (!canvas) return;
+  canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+  canvas.width = 0;
+  canvas.height = 0;
+}
+
 const toBytes = (canvas) =>
   new Promise((resolve, reject) =>
     canvas.toBlob((blob) => (blob ? blob.arrayBuffer().then((b) => resolve(new Uint8Array(b))) : reject(new Error("export"))), "image/png"),
@@ -54,6 +62,7 @@ export default function RedactionPreview() {
   // A new screenshot: draw it, read it, suggest covers.
   useEffect(() => {
     const shot = SAMPLE_SCREENSHOTS.find((s) => s.id === shotId);
+    clearPreview(preview.current); // don't leave the last screenshot's covered copy on screen
     words.current = drawScreenshot(original.current, shot);
     const ctx = original.current.getContext("2d");
     pixels.current = ctx.getImageData(0, 0, original.current.width, original.current.height);
@@ -122,7 +131,9 @@ export default function RedactionPreview() {
 
   const cancel = () => {
     gate.current.cancel();
-    preview.current.getContext("2d").clearRect(0, 0, preview.current.width, preview.current.height);
+    clearPreview(preview.current);
+    clearPreview(original.current);
+    pixels.current = null;
     setOutcome("canceled");
   };
 
@@ -151,7 +162,7 @@ export default function RedactionPreview() {
       <div className="redact-grid">
         <figure>
           <figcaption>Your screenshot (stays on your device)</figcaption>
-          <canvas ref={original} className="redact-canvas" aria-label="The original practice screenshot" />
+          <canvas ref={original} className="redact-canvas" aria-label="The original practice screenshot" hidden={outcome === "canceled"} />
         </figure>
         <figure>
           <figcaption>What would be sent</figcaption>

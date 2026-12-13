@@ -582,6 +582,9 @@ fieldset:disabled .choice {
   height: auto;
   max-width: 100%;
 }
+.redact-canvas[hidden] {
+  display: none;
+}
 .redact-preview {
   cursor: crosshair;
 }
