@@ -45,5 +45,7 @@ jobs:
       - name: Install dependencies
         # npm ci installs exactly what's in package-lock.json, nothing newer.
         run: npm ci
+      - name: Unit tests (screenshot privacy step)
+        run: npm test
       - name: Build
         run: npm run build

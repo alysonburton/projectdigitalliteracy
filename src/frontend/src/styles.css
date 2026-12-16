@@ -552,3 +552,67 @@ fieldset:disabled .choice {
     transform: none;
   }
 }
+
+/* Screenshot privacy step (prototype) */
+.redact-note {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.redact-pick select {
+  font: inherit;
+  margin-left: 0.25rem;
+}
+.redact-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  margin: 1.5rem 0;
+}
+.redact-grid figure {
+  margin: 0;
+}
+.redact-grid figcaption {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.redact-canvas {
+  border: 2px solid var(--stitch);
+  border-radius: 8px;
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+.redact-canvas[hidden] {
+  display: none;
+}
+.redact-preview {
+  cursor: crosshair;
+}
+.redact-actions .choice {
+  font: inherit;
+  font-weight: 700;
+}
+.redact-stop {
+  background: var(--wrong);
+  border-radius: 8px;
+  padding: 1rem;
+}
+.redact-covers {
+  border: 2px solid var(--stitch);
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem 1rem;
+}
+.redact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.redact-helper {
+  border-top: 2px dashed var(--stitch);
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
