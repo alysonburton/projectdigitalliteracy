@@ -111,9 +111,10 @@ The fun questions are the point, not filler. They're what keep people playing, a
 | Method | Path | Returns |
 | --- | --- | --- |
 | `GET` | `/trivia/board` | The six columns in order, each with `id`, `slug`, `title`, `position` and its `squares` (`id` and `value` only). No questions, answers or surprise flags, so nobody can spot the scam squares in the page source |
-| `GET` | `/trivia/clues/{id}` | Opens a square. Returns `{ "kind": "question", "question", "choices", "media_url" }` or `{ "kind": "scam_text", "sender", "body", "actions" }` with all actions in a fixed order |
-| `POST` | `/trivia/clues/{id}/answer` | Body `{ "session_id", "choice" }` for a question or `{ "session_id", "action" }` for a scam text. Returns `{ "correct", "explanation", "points_awarded" }` |
-| `GET` | `/trivia/score/{session_id}` | `{ "score", "answered", "correct" }`, worked out by `trivia_game` from the `progress` table |
+| `GET` | `/trivia/clues/{id}` | Opens a square. Returns `{ "id", "value", "kind": "question", "question", "choices" }` or `{ "id", "value", "kind": "scam_text", "sender", "body", "actions" }`, with the phone actions always in the same order so they don't hint at the answer. Still no answer |
+| `POST` | `/trivia/clues/{id}/answer` | Body `{ "choice" }` for a question or `{ "action" }` for a scam text, never both. Returns `{ "correct", "points_awarded", "answer", "explanation" }`. A right answer or a safe move (block, delete, report) earns the square's value; anything else earns 0. Nothing takes points away. 404 for an unknown square, 422 for a pick that isn't on the card |
+
+For the capstone prototype the score lives only in the browser, so the server keeps nothing about who is playing. A saved score per anonymous session is future work.
 
 Scoring is deterministic: the same answers always give the same score. A right answer earns the square's value. A wrong answer earns nothing and never takes points away, because losing points for trying is a fast way to make someone quit. A scam text is worth the value of the square it was hiding behind. That's what makes it testable.
 

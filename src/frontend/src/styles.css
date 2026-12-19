@@ -340,9 +340,112 @@ main:focus {
   outline-offset: -6px;
 }
 
-.board-note {
+button.board-square {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+}
+
+button.board-square:hover:not(:disabled) {
+  background: var(--mustard, #e8b54a);
+}
+
+button.board-square:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* A played square goes blank, like the real thing. */
+button.board-square:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.score {
+  font-size: 1.25rem;
+  margin: 0.5rem 0 0;
+}
+
+.square-panel {
   margin-top: 1.5rem;
-  color: var(--ink-soft);
+  display: grid;
+  gap: 1rem;
+  max-width: var(--read);
+}
+
+.square-heading:focus {
+  outline: none;
+}
+
+.square-question {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.choice-button {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+}
+
+.choice-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* The surprise: a plain phone text screen, on purpose. It should feel like real life
+   cutting into the game, so it drops the felt look completely. */
+.phone {
+  max-width: 22rem;
+  padding: 1rem;
+  border-radius: 28px;
+  background: #ffffff;
+  color: #111111;
+  border: 10px solid #111111;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.phone-sender {
+  margin: 0 0 0.75rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.phone-bubble {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 18px 18px 18px 4px;
+  background: #e9e9eb;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.phone-actions {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.phone-action {
+  min-height: 2.75rem;
+  border: none;
+  border-radius: 10px;
+  background: #f2f2f7;
+  color: #0a60ff;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.phone-action:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: 2px;
+}
+
+.phone-action:disabled {
+  color: #6b6b70;
+  cursor: default;
 }
 
 /* Picture placeholder */

@@ -25,3 +25,8 @@ export const checkAnswer = (lessonId, scenarioId, choice) =>
     method: "POST",
     body: JSON.stringify({ choice }),
   });
+export const openSquare = (id) => request(`/trivia/clues/${id}`);
+export const answerSquare = (id, choice) =>
+  request(`/trivia/clues/${id}/answer`, { method: "POST", body: JSON.stringify({ choice }) });
+export const actOnSurprise = (id, action) =>
+  request(`/trivia/clues/${id}/answer`, { method: "POST", body: JSON.stringify({ action }) });

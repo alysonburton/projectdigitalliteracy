@@ -65,3 +65,38 @@ class BoardColumn(BaseModel):
     title: str
     position: int
     squares: list[BoardSquare] = Field(validation_alias="clues")
+
+
+
+class OpenedClue(BaseModel):
+    """What the learner sees after picking a square: a question, or a surprise scam text.
+
+    No answer, and nothing that says which phone buttons are the safe ones.
+    """
+
+    id: int
+    value: int
+    kind: str  # "question" or "scam_text"
+    question: str | None = None
+    choices: list[str] | None = None
+    sender: str | None = None
+    body: str | None = None
+    actions: list[str] | None = None
+
+
+class ClueAnswer(BaseModel):
+    """A pick for a question (choice) or a move on a scam text (action). Exactly one."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    choice: str | None = Field(default=None, min_length=1, max_length=500)
+    action: str | None = Field(default=None, min_length=1, max_length=40)
+
+
+class ClueResult(BaseModel):
+    """How it went. points_awarded is what this square adds to the score, never less than zero."""
+
+    correct: bool
+    points_awarded: int = Field(ge=0)
+    answer: str
+    explanation: str
