@@ -127,6 +127,15 @@ Scoring is deterministic: the same answers always give the same score. A right a
 
 ### Chat helper
 
+What's built so far is the Ask Porter screen and two routes. Porter is off by default. He only turns on with `PDL_HELP_ENABLED=yes` and an OpenAI key in `.env`, and he only answers requests from the computer running the app.
+
+| Method | Path | Returns |
+| --- | --- | --- |
+| `GET` | `/help/status` | `{ "available": true or false }` |
+| `POST` | `/help/chat` | Body `{ "messages": [{ "role", "content" }] }`, up to 10 messages of 2,000 characters. Returns `{ "reply", "lesson_id" }`, or 503 when Porter is off or can't get a reply. Card and ID numbers are removed before anything goes to OpenAI |
+
+Answering only from the lessons, the fixed safety answers, the prewritten fallback and the per-session limit aren't built yet. This is the plan for them:
+
 | Method | Path | Returns |
 | --- | --- | --- |
 | `POST` | `/chat` | Body `{ "session_id", "message" }` (max 500 characters). Returns `{ "reply", "source": "ai" \| "fallback", "lesson_refs": [...] }` |

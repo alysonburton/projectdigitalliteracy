@@ -128,7 +128,10 @@ def test_api_02_swaps_art_notes_for_illustration_markers(client):
     assert "Visual direction" not in body
     assert "Alt-text" not in body
     assert "### Original" not in body
-    assert body.count("<!-- illustration: ") >= 5
+    assert body.count("<!-- illustration: ") == 3
+    assert "red felt octagon" in body
+    assert "magnifying glass" in body
+    assert "rotary phone" in body
 
 
 def _scenario(client):
@@ -197,3 +200,61 @@ def test_api_02_lesson_2_has_all_twelve_red_flags(client):
     body = client.get("/lessons/2").json()["body_md"]
     for n in range(1, 13):
         assert f"### Red flag {n}:" in body
+
+
+def test_lesson_one_opens_with_teaching_before_the_first_practice(client):
+    lesson = client.get("/lessons/1").json()
+    assert lesson["summary"] == "What do you do when you get a concerning message, email or phone call?"
+    body = lesson["body_md"]
+    first_practice = body.index("<!-- practice:1 -->")
+    assert body.index("## 1) Stop") < body.index("## 2) Check") < first_practice
+    assert "<!-- reveal:" not in body.split("## 1) Stop", 1)[0]
+    assert "## Already clicked or replied?" in body
+
+
+def test_lesson_one_teaches_sender_details_before_asking_for_an_answer(client):
+    lesson = client.get("/lessons/1").json()
+    check_lesson = lesson["body_md"].split("## 2) Check", 1)[1].split("<!-- practice:1 -->", 1)[0]
+    assert check_lesson.index("### Who sent it?") < check_lesson.index("### What do they want you to do?")
+    assert "tap or click the name or open the sender details to see the full address" in check_lesson
+    assert "Look after the **@**" in check_lesson
+    assert "`billing@cedarwharf-support.example`" in check_lesson
+    assert "`billing@cedarwharf.example`" in check_lesson
+    assert "Tap the name or number at the top of the conversation." in check_lesson
+    assert "even the name and number on caller ID can be faked" in check_lesson
+
+
+def test_bank_text_feedback_recognizes_the_number_is_a_clue_even_if_it_looks_familiar(client):
+    lesson = client.get("/lessons/1").json()
+    package, bank_text = lesson["scenarios"][:2]
+    assert "number you don’t know" in package["prompt"]
+    assert "unfamiliar number" in bank_text["prompt"]
+    result = client.post(
+        f"/lessons/1/scenarios/{bank_text['id']}/check",
+        json={"choice": "It asks for a code that can be used to sign in"},
+    ).json()
+    assert result["correct"]
+    assert "The unfamiliar number is a clue." in result["rationale"]
+    assert "familiar number doesn’t make it safe" in result["rationale"]
+
+
+def test_invoice_treats_matching_logo_as_a_clue_not_a_wrong_action(client):
+    lesson = client.get("/lessons/1").json()
+    invoice = next(s for s in lesson["scenarios"] if "Your contractor emails" in s["prompt"])
+    assert "useful clue" in invoice["prompt"]
+    assert "independently confirm" in invoice["prompt"]
+    assert all("logo" not in choice.lower() for choice in invoice["choices"])
+    verified = client.post(
+        f"/lessons/1/scenarios/{invoice['id']}/check",
+        json={"choice": "Call the contractor at the number you already had and confirm the new details"},
+    ).json()
+    assert verified["correct"]
+    assert "You can compare both invoices and still call to confirm." in verified["rationale"]
+
+
+def test_api_03_every_practice_question_has_exactly_one_right_answer(client):
+    for lesson in client.get("/lessons").json():
+        for scenario in client.get(f"/lessons/{lesson['id']}").json()["scenarios"]:
+            url = f"/lessons/{lesson['id']}/scenarios/{scenario['id']}/check"
+            results = [client.post(url, json={"choice": c}).json()["correct"] for c in scenario["choices"]]
+            assert results.count(True) == 1

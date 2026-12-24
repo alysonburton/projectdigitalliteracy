@@ -81,4 +81,4 @@ Learners are anonymous. The app never asks for names, emails, account numbers or
 
 ## How I built this
 
-I planned and directed this project and reviewed every change. I used AI assistants (Claude and ChatGPT) to help draft code and docs, within my course's AI-use policy. The notes in `docs/explainers/` are how I make sure I can explain every piece myself.
+I planned and directed this project and reviewed every change. I used AI assistants (Claude and ChatGPT) to help draft code, docs and artwork, within my course's AI-use policy. The notes in `docs/explainers/` are how I make sure I can explain every piece myself.

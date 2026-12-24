@@ -6,6 +6,7 @@ export function parseRoute(hash) {
   const match = hash.match(/^#\/lessons\/(\d+)$/);
   if (match) return { page: "lesson", id: Number(match[1]) };
   if (hash === "#/trivia") return { page: "trivia" };
+  if (hash === "#/help") return { page: "help" };
   if (hash === "#/redact") return { page: "redact" };
   return { page: "home" };
 }

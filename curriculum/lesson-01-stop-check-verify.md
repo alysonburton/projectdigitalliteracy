@@ -1,414 +1,149 @@
 # Lesson 1: Stop, Check, Verify
 
-**The goal of this lesson:** I don't know what to do yet, and I know what to do when I don't know.
+A message can look familiar and still mislead you about who sent it or what you owe. How can you tell which requests deserve a response? These three steps give you another way to find out:
 
-## Lesson at a glance
+1. **Stop.** Hold off on whatever the sender is asking you to do.
+2. **Check.** Look at who sent it, what they claim, and what they’re asking you to do.
+3. **Verify.** Check through a source that does not come from the message.
 
-A convincing message can show up while you're busy, worried, or waiting for something important. You don't have to spot every scam on sight. You only need a way to respond when you're unsure.
+Then decide whether to act, ignore it, or report it. The practice messages are fictional; there’s nothing to pay, download, or send.
 
-This lesson gives you three moves:
+## 1) Stop: Do you need to respond at all?
 
-1. **Stop:** pause before you act.
-2. **Check:** ask what the message claims and what it wants you to do.
-3. **Verify:** leave the message and check through a route you choose yourself.
+<!-- illustration: Porter holds a phone in front of a red felt octagon. -->
 
-Then you decide: act through the route you checked, leave the request alone, or report it.
+What would you want to know before clicking a link, reading out a code, or sending money? It’s harder to think of those questions when the sender has given you ten minutes to act. **That pressure is often part of the pitch.** A deadline, a threat, or even a deal you don’t want to miss can make the quick fix seem more important than finding out who’s asking.
 
-This is the first of three lessons. Lesson 2 goes deeper into the Check step with twelve red flags. Lesson 3 explains why scams make smart people panic, and how to get your footing back.
+Leave the link, attachment, or payment alone while you decide whether the message is worth checking. If you’re on a call, you can hang up and make your own call. You don’t have to stay on the line while someone transfers you to their “security department.”
 
-## Before you begin
+Some messages aren’t relevant to you at all. If you have nothing on order, an unexpected delivery text may not deserve any of your time. If you are expecting a package, it makes sense to check. You can do that without responding to the text.
 
-You don't need to be perfect, and you don't need to know every scam. You only need to practice the process.
+## 2) Check: What clues would you look for?
 
-You can read with someone you trust, and keep that help for as long as it's useful. Asking for help is a smart way to solve a problem. You still make the decision.
+<!-- illustration: Porter looks through a magnifying glass. -->
 
-Every message, company, and address in this lesson is made up. Anything in brackets, like `[link removed]`, is a placeholder, not something to open. You never need to enter real information, pay, install anything, or contact anyone to finish this lesson.
+### Who sent it?
 
-**If something is happening right now, you can skip straight to "If you already clicked or replied" near the end.**
+Start with the sender. Does the actual address or phone number fit the person or business the message claims to be from?
 
----
+**Email:** Look at **From**. If you see only a name, tap or click the name or open the sender details to see the full address. The name can say “Cedar Wharf Energy” even if the address has nothing to do with the company. Look after the **@**: that part is the domain. Compare it with an address on a bill or a website you already know, not one the email gives you.
 
-## 1) Stop
+- **Example From:** Cedar Wharf Energy `billing@cedarwharf-support.example`
+- **On your bill:** `billing@cedarwharf.example`
 
-### Stop means: don't act yet
+Those are different domains. An extra word, a swapped letter, or a different ending can be easy to miss. Both addresses here are made up.
 
-Some messages want you to act right away. Your first move is to pause.
+**Text:** Tap the name or number at the top of the conversation. If the full number isn’t shown, look for **Info** or **Details**. If someone says they’re your daughter but this isn’t the number you have for her, that’s worth checking. An unfamiliar number doesn’t prove it’s a scam, and a familiar name doesn’t prove it’s really them. Someone can impersonate a saved contact or use their account. On a call, even the name and number on caller ID can be faked.
 
-For now, don't click, reply, call the number they gave you, pay, share a code, download, install, or let anyone into your device. If someone is pressuring you on the phone, you can hang up. You don't need their permission to check on your own.
+### What do they want you to do?
 
-Say to yourself:
+**What’s the claim?** Maybe a sender says your account is locked, a delivery went wrong, or someone you know needs help. That’s what they say happened.
 
-> Stop. I don't have to solve this right now. My next step is to pause.
+**What’s the request?** Look for the action: enter your address, send a code, install an app, pay a fee. The story might sound reasonable while the action doesn’t fit. Why would a refund require anyone to connect to your computer?
 
-Put the message aside. If it helps, set the phone down, take a breath, or ask someone to sit with you. None of that is required. What matters is the space between the request and your response.
+**What can you verify?** A familiar name, matching logo, or number you recognize may tell you how a message is trying to look. It doesn’t tell you who controls the email account, the callback number, or the link. A website’s padlock tells you the connection is encrypted; a scam site can have one too.
 
-Pausing doesn't mean ignoring a real problem forever. It means checking it a safer way before you do anything that's hard to undo.
+A typo matters. So do an unexpected link, a tight deadline, and a request for personal information. They’re reasons to look more closely, not proof on their own. Real messages can have typos or urgent deadlines. Fake ones can get every detail right. If looking at the message doesn’t settle it, what could you check outside it?
 
-### Why Stop matters: the rush is on purpose
+### Try it: the package text
 
-The pressure in a scam isn't an accident. Scammers push you to act right now because it works. A deadline, a threat, or a sudden emergency is meant to make you panic, and when you're panicking it's much harder to think straight. Your attention locks onto the danger and onto the quick fix the message offers, and the careful questions you'd normally ask get pushed aside.
+You’re expecting a package, but the text came from a number you don’t know. Which choice checks the delivery without using anything from the text?
 
-That's the whole plan. A scam that gives you time to think usually falls apart, so the scammer's job is to make sure you don't get that time. The FTC warns that scammers "pressure you to act immediately," and that on the phone "they might tell you not to hang up so you can't check out their story."
+- Open the retailer's app and check your order
+- Use the tracking link in the text
+- Reply to the sender for a tracking number
 
-So stopping isn't being slow, rude, or difficult. It takes away the scammer's most important tool. A real bank, doctor's office, or family member can wait the few minutes it takes you to check.
+**Best move:** Open the retailer's app and check your order
 
-If you felt nervous and still paused, that's a success. You used self-control at the exact moment it was hardest. Lesson 3 goes deeper into why scary messages make clear thinking so hard, and what helps.
+**Why:** Your order history gives you a way to check that doesn't depend on the sender being legitimate.
 
-**Alt-text:** A bright character slams a glowing pause button and a rush of motion around them freezes in midair.
+### Try it: the bank text
 
-### Practice: the 10-minute package text
+A text from an unfamiliar number claims to be your bank. It asks you to reply with a one-time code. What would make this risky even if you recognized the number?
 
-A text says your package will be sent back unless you tap a link in the next 10 minutes. What's your first move?
+- It arrived in the morning
+- It asks for a code that can be used to sign in
+- It includes the bank's name
 
-- Tap the link quickly so you don't lose the package
-- Stop and check the claim before doing anything
-- Reply to ask if the text is real
+**Best move:** It asks for a code that can be used to sign in
 
-**Best move:** Stop and check the claim before doing anything
+**Why:** The unfamiliar number is a clue. Even a familiar number doesn’t make it safe to send a one-time sign-in code. The code can give someone access to your account.
 
-**Why:** A ten-minute deadline is a clue. It doesn't prove the text is fake, but it's a good reason to slow down. Replying would still go to whoever sent it, so a reply isn't a check.
+## 3) Verify: Who could confirm it independently?
 
-## 2) Check
+<!-- illustration: Porter makes a call using a rotary phone. -->
 
-### Check means: separate the story from the request
+A sender can give you a number, a convincing document, or a link. All of those still come from the same source. Where would you look if that message had never arrived?
 
-Once you've paused, look at the message one question at a time:
+- **Your bank:** Open the app you normally use, or call the number on your card or a statement you already have.
+- **Someone you know:** Call or text them at the number already in your contacts. If you can’t reach them and it matters, try someone who can check on them.
+- **A company or agency:** Use a bill, an account you already use, or an official site you find yourself. A familiar name in a search ad doesn’t tell you who placed it.
 
-- **What's the claim?** For example, "Your account will close."
-- **What am I being asked to do?** For example, "Send us a code."
-- **What feeling is pushing me?** Fear, excitement, worry for someone, or wanting to be helpful can all make a request feel urgent.
-- **What proof do I actually have?** The sender saying something is true isn't proof that it's true.
-- **What don't I know yet?** You may not know who really sent it, or whether the problem exists at all.
+Ask about the specific thing you need to confirm: “Did you send this?” “Is there really a problem with my account?” “Did your payment details change?” You can also ask someone you trust to check it with you. Describe what the message says so they don’t have to open its link.
 
-You don't have to answer them all at once. Start with what you're being asked to do. "Give someone my password" is easier to see clearly than a long story about protecting your account.
+### Try it: the bank call
 
-**Alt-text:** Two cards side by side separate the claim from what the message wants you to do, with a reminder underneath: what don't I know yet?
+A caller says your card was used and asks you to call a number they give you. How do you check whether your bank really needs you?
 
-### Looking real isn't proof
+- Call the number the caller gives you
+- Use the bank's number on the back of your card
+- Call back the number on your caller ID
 
-A scam can look polished. Good grammar doesn't prove a message is real. Neither does a familiar phone number, the name on caller ID, a logo you recognize, or a text that shows up in a conversation you already have. Caller ID and sender names can be faked.
+**Best move:** Use the bank's number on the back of your card
 
-The padlock or "https" in a web address means your connection to that site is encrypted. It doesn't tell you who runs the site or whether you can trust them. Scam sites can have a padlock too.
+**Why:** The number on your card comes from the bank. A number from the caller or caller ID can still lead back to the person who contacted you.
 
-And a message with no obvious warning signs still isn't guaranteed safe. A real message can also have something worrying in it, like a real deadline. Clues tell you to look closer. They don't settle the answer. Lesson 2 walks through twelve of the most common clues.
+## What do you do once you’ve checked?
 
-### Practice: the locked account
+If there’s a real issue, take care of it through the app, phone number, or website you verified. No need to go back to the original message. If the organization says it didn’t send the request, you can ignore or report it. If you still can’t tell, hold off on the risky action and try another route or ask someone you trust.
 
-A message says, "Your bank account is locked. Call this number now and read us the code we just texted you to get back in." What's the biggest clue?
+### How would this work with a refund email?
 
-- The message mentions your bank by name
-- It asks you to read a security code to someone who contacted you
-- It was sent during business hours
+Imagine an email from the fictional Cedar Wharf Energy. It says you’re owed a refund, asks you to install a support tool, and says not to call the main office while it’s being processed.
 
-**Best move:** It asks you to read a security code to someone who contacted you
+**Stop.** It’s worth finding out whether you’re owed money. Leave the download alone.
 
-**Why:** A code sent to your phone can let someone into your account or approve a payment. Your bank's name proves nothing, because anyone can type it. Asking you to read a code to a caller is a reason to stop and verify on your own.
+**Check.** The claim is that the company owes you. The request is for access to your computer. Those are two different things. Telling you not to call the office also cuts off an obvious way to check.
 
-## 3) Verify
+**Verify.** Look up the number on an energy bill you already have. Ask whether there’s a credit on your account and how the company returns it.
 
-### Verify means: leave the message and choose your own route
+**Decide.** If there’s a credit, handle it through your normal account or the billing team you reached. If there isn’t, you don’t need to reply to the email. Either way, you’ve found out whether the refund is real without giving the sender access.
 
-A check only counts if it doesn't use anything from the suspicious message. No links, numbers, instructions, or "helpers" that came with it.
+## Would you handle these the same way?
 
-Close the message or hang up. Don't ask the sender to prove themselves by sending another document or transferring you to their "security department." They can control that proof too.
+### An unexpected invoice
 
-Pick the route that fits:
+Your contractor emails new payment details. You compare the logo with an old invoice and it matches. That's a useful clue, but a logo can be copied. What would independently confirm where to send the payment?
 
-- **Your bank or card:** call the number on the back of your card or on a statement you already had, or open your bank's app yourself.
-- **Someone you know:** reach them the way you usually do, not through a new number in the message.
-- **A company or agency:** use records you already have, or look up its contact information yourself. Search ads can be fake, so make sure a result is really the official site before you trust it.
-- **If you can't find a trusted route:** leave the request alone for now and ask someone you trust to help you find one. You never have to take the risky step to find out whether it was necessary.
+- Call the contractor at the number you already had and confirm the new details
+- Call the new number printed on the invoice and ask for the billing team
+- Reply to the email and ask the sender to confirm the details
 
-A number that just looks familiar isn't the same as one you looked up yourself. Calling back the number that just called you isn't an independent check.
+**Best move:** Call the contractor at the number you already had and confirm the new details
 
-When you reach them, ask something simple:
+**Why:** You can compare both invoices and still call to confirm. Your existing number lets you reach the contractor without relying on the email or anything attached to it.
 
-> "Did you send this request, and is there a problem I need to handle?"
+### A message you don't need to act on
 
-Or:
+A delivery text asks for your address, but you have no deliveries on the way. If you don't need to check on it, what can you do?
 
-> "Have your payment details changed? I'm checking with your old contact information before I do anything."
+- Reply to tell them the address is wrong
+- Leave the message unanswered
+- Open the link to see which company sent it
 
-Don't put passwords or codes in your question. If someone is helping you, describe the message in your own words instead of forwarding the link.
+**Best move:** Leave the message unanswered
 
-Say to yourself:
+**Why:** You don't owe an unexpected sender a reply. If a message does concern something you're waiting for, you can check it separately.
 
-> I'm not deciding from this message alone. I'll check somewhere else.
+## Already clicked or replied?
 
-**Alt-text:** The suspicious message sits set aside while an arrow runs from your own contacts to the check.
+End contact with the sender. If you only replied and didn’t share information, you can stop responding and block or report the conversation. If you clicked, shared something, or gave someone access, use the steps that fit:
 
-### Decide after you check
+- **Opened a link:** Close the page. Don’t open anything it downloaded. If you suspect something downloaded to your device, update your usual security software and run a scan. Don’t use a tool offered by the page.
+- **Shared a password or code:** Open the service yourself from a device you trust. Change the exposed password and change it anywhere else you reused it. If you shared a code or can’t sign in, contact the service through its usual support and ask how to secure the account and review activity.
+- **Sent money or shared payment details:** Contact your bank, card issuer, or payment service right away through its app or a number you already trust. Ask whether they can stop or reverse the payment or protect your account. Be wary of anyone who contacts you out of the blue promising to get the money back for a fee.
+- **Installed software or let someone into your device:** End the session and disconnect that device from the internet. Use another device to contact a support person you choose. Avoid using the affected device to sign in to important accounts until it’s been checked.
 
-If a trusted route confirms a real problem, handle it there, not through the original link. If they say they never sent it, don't do what the message asked, and report it if you like. If you still can't tell, leave the risky step alone and get more help.
+If you shared a Social Security number or other sensitive identity information, [IdentityTheft.gov](https://www.identitytheft.gov/) can help you make a recovery plan. You can [report the scam to the FTC](https://reportfraud.ftc.gov/) when you’re ready. Save the message or payment receipt if it helps you report what happened, without reopening any links or attachments.
 
-You can also decide that an offer you didn't ask for doesn't deserve an answer. You don't owe every sender your time.
-
-### Practice: the delivery fee email
-
-An email says your delivery needs a small fee before it can arrive, and it includes a link. What's the best way to verify?
-
-- Pay through the link, because the fee is small
-- Open the store's website or app yourself and look up your order
-- Forward the email to friends and ask what they think
-
-**Best move:** Open the store's website or app yourself and look up your order
-
-**Why:** You left the email and checked through a route the sender doesn't control. A small fee doesn't make the link safe.
-
-## Two examples, step by step
-
-### Example: a text about your account
-
-**Alt-text:** A phone shows a text from a made-up credit union with a 20-minute deadline, next to the person's own banking app.
-
-> Harbor Lantern Credit Union: Account access pauses in 20 minutes. Open [link removed] and enter your password and next security code to keep access.
-
-This is a made-up example.
-
-**Stop.** "The deadline makes me want to react. I won't open the link or send anything."
-
-**Check.** "It claims my account will pause. It wants my password and a code through its link. It's using fear of losing access. The deadline and the request for my password and code are clues. I don't actually know it's from my credit union."
-
-**Verify.** "If this were my real account, I'd open my banking app myself or call the number on my card, and ask if anything is wrong."
-
-**Decide.** "If there's a real problem, I'll fix it through the app or the number on my card. If not, the message gets nothing from me."
-
-The win isn't guessing who sent it. The win is keeping your password and code safe while you check a claim that might matter.
-
-### Example: an email offering a refund
-
-> From: Refund Desk, Cedar Wharf Energy <credits@cedarwharf-energy.invalid>
->
-> Subject: Your refund is waiting
->
-> We have a refund for you today. Install [support tool removed] so our technician can connect and release it. Please keep this private and don't call the main office while we process it.
-
-**Stop.** "A refund sounds nice, but I won't install anything or let anyone connect to my computer."
-
-**Check.** "It claims money is waiting. It wants me to install a tool and let someone in. The money, the install, the secrecy, and the request not to call the office are all clues."
-
-**Verify.** "I'd find the phone number on a real bill I already have and ask if I'm owed a refund."
-
-**Decide.** "A real refund doesn't need me to trust this email. If there isn't one, I don't need to answer."
-
-The money they offer doesn't make it safe to hand over control of your computer.
-
-## Practice: choose how much help you want
-
-For each practice story, pick the kind of help you want. You can switch any time, and help never runs out.
-
-- **Walk me through it:** go one small step at a time.
-- **Give me a hint:** get one clue, then try.
-- **Let me try:** answer first, then read the feedback.
-
-These are choices for this task, not labels for you. If it ever feels like too much, go back to one step: leave the request alone.
-
-### Practice A: a parcel fee
-
-> Parcel Desk: We couldn't deliver your parcel. Pay the small redelivery fee at [link removed] within one hour or it will be returned.
-
-**Let me try:** What's the claim? What does it want you to do? What's pushing you? Describe one safe next step and one way to check on your own. It's fine to still be unsure whether the text is real.
-
-**Give me a hint:** Expecting a package makes the story believable, but does it tell you who sent this text? Where could you check your order without using anything in it?
-
-**Walk me through it:**
-
-- First, leave the payment alone. You don't need to figure out the delivery to do that.
-- Next, name the request: they want you to pay through their link. What makes the one-hour limit feel important?
-- Choose your own route. If you ordered something, open the store's app or website the way you usually do and check the order. If you didn't order anything, you can just leave the text alone.
-- If your check doesn't show a fee, you don't pay.
-
-**Feedback:** A safe answer might sound like this: "It says a delivery failed and wants me to pay through its link. I don't want to lose the package. I won't use the link. I'll check my order in the store's app."
-
-If your first thought was "It's a small amount, I'll just pay," that's a common reaction. The amount doesn't tell you where the money goes. You can change your answer now.
-
-If you thought about replying "Is this real?", the reply would go right back to the sender. Swap it for a check you control.
-
-### Practice B: a new payment account
-
-> From: Treasurer, Map Room Walking Club <treasurer@maproom-club.invalid>
->
-> Subject: Membership payment update
->
-> Please use our new account for this year's membership payment. The old account is closed. New details: [account details removed].
-
-**Let me try:** You know this club, and the email is well written. What do you know, what are you unsure about, and how could you check the change without replying?
-
-**Give me a hint:** Knowing the club doesn't confirm a new payment account. What contact did you have for the club before this email?
-
-**Walk me through it:**
-
-- Hold off on paying. Nothing in this practice needs to be paid.
-- Name what changed: where the money goes.
-- Separate the claim from the proof. The email says the account changed. You haven't confirmed that yet.
-- Use a contact you already had, like the treasurer's phone number from last year or asking in person at the next walk.
-
-**Feedback:** A strong answer: "I know the club, but I don't know if this change is real. I'll call the treasurer at the number I already have before I pay."
-
-If you decided the email had to be a scam because it mentions a new account, that goes further than the evidence. Clubs do change banks. Keep the pause, and swap the certainty for a check.
-
-If you planned to reply to the email to check, choose another route. The same email thread can't prove its own instructions.
-
-### Practice C: a message that might be fine
-
-> From: Community Room Team <events@juniperhall.invalid>
->
-> Subject: Repair afternoon attendance
->
-> We've moved the repair afternoon to another room. Please confirm you still plan to come by Friday using [form removed].
-
-Imagine you signed up for this event. You haven't used this kind of form before. There's no threat, no money, and no obvious mistake. It may well be a normal message.
-
-**Let me try:** You don't have to decide "scam or not." What would you pause, what would you want to find out, and how would you check? What would you do if the organizer confirmed it? What if you couldn't reach anyone?
-
-**Give me a hint:** A normal deadline can be real. What you don't know is whether the organizer sent this and what the form asks for. Check with the contact details from when you signed up, not the form.
-
-**Walk me through it:**
-
-- Leave the form unopened for now.
-- Name what you're unsure of: "I signed up for this event, but that doesn't confirm this email."
-- Contact the organizer or the venue using the details you already had from signing up. Ask about the room change and how to confirm.
-- If they confirm it, use the route they give you, and share only what's needed. If you can't reach anyone, leave the form alone and ask someone to help you find the organizer.
-
-**Feedback:** "I can't tell yet, so I'll check with the venue using my sign-up details" is a great answer. You used the process on a message with no dramatic warning sign.
-
-Checking isn't only for saying no. It can help you say yes safely.
-
-If you said "No red flags, so it's safe," remember that no clues isn't the same as proof. If you said "Every form is a scam," real events use forms too. The skill is checking this one request, not avoiding all technology.
-
-## If you already clicked or replied
-
-Scams are built to get people to act. Responding doesn't make you foolish, and you still have options. What to do next depends on what happened. Read only the part that fits. More than one might.
-
-**First step for all of them: stop talking to the sender.** Don't follow their fix. For anything involving an account, money, or your device, get help soon through contacts you look up yourself.
-
-### If you opened a link but didn't type anything or install anything
-
-Close the page and don't go back to test it. Don't accept pop-ups, open downloads, or call a number shown on the page. If something downloaded, leave it unopened and ask a trusted helper what to do. Run your device's own security updates and scan, not a tool the page offered.
-
-### If you shared a password or a code
-
-On a device you trust, open the service yourself, not through the link.
-
-- Change the password. If you used it anywhere else, change it there too, starting with your email, because email can reset other accounts.
-- Contact the company through its usual support, especially if you shared a code or can't sign in. A code may already have been used, so don't wait for it to expire.
-- Ask them how to check recent activity, sign out other devices, and turn on extra protection.
-
-### If you shared bank, card, or identity information, or sent money
-
-Call your bank, card company, or payment app right away, using a number you look up yourself. Tell them what happened and ask whether they can stop or reverse the payment, or replace your card. It depends on how you paid and how fast you call, and getting the money back isn't guaranteed.
-
-If you gave out your Social Security number, the FTC's site IdentityTheft.gov walks you through next steps.
-
-Never pay a fee to "unlock" a refund or get your money back. Be careful with anyone who contacts you offering to recover your money for a fee. That's a common second scam.
-
-### If you installed something or let someone into your device
-
-End the session if you can. Disconnect the device from the internet. Don't use it for banking or password changes until a trusted helper has looked at it.
-
-From another device, reach a support person you chose yourself and tell them what happened. Closing the window may not remove their access. Also contact your bank and any other accounts they might have seen.
-
-### Keep a few notes, and report it
-
-If you can, jot down what happened, when, and any payment details. Keep the messages, but don't reopen links or attachments. Don't let note-taking slow down calling your bank.
-
-You can report scams to the FTC at ReportFraud.ftc.gov. You can forward scam texts to 7726 (SPAM). Reporting helps, but it can't promise to get your money back.
-
-Someone you trust can help you make the calls. You can stay in charge without doing it all alone.
-
----
-
-## What good reasoning sounds like
-
-Good reasoning doesn't always sound sure. It often sounds careful:
-
-- "I should stop before I act."
-- "I'm not sure this is real, so I'll verify."
-- "This asks for a code, and that's a clue."
-- "I'll use my own route, not the link."
-- "I'd like help walking through this."
-
-Those sentences show control, not panic.
-
-## Quick review
-
-### Question 1
-A message says, "Act now or lose access." What should you do first?
-
-- Act quickly
-- Stop
-- Ignore every message forever
-
-**Correct answer:** Stop
-
-**Feedback:** You don't need to solve the whole problem in the moment. Stopping gives you time to check.
-
-### Question 2
-A caller says they're from your bank's fraud team and gives you a number to call back to "confirm it's really us." Which is an independent check?
-
-- Calling the number the caller gave you
-- Calling the number on the back of your bank card
-- Asking the caller for their employee ID
-
-**Correct answer:** Calling the number on the back of your bank card
-
-**Feedback:** A number or ID from the caller is still something they control. The number on your own card is one you had before the call.
-
-### Question 3
-What does verify mean?
-
-- Trust the most official-sounding message
-- Check through a route you chose, not one the message gave you
-- Ask the sender to prove they're real
-
-**Correct answer:** Check through a route you chose, not one the message gave you
-
-**Feedback:** Verifying works when you leave the message and check somewhere the sender doesn't control.
-
-## Wrap-up
-
-You learned a process you can use again and again.
-
-**Stop** when you feel pressure. **Check** the claim, the request, and the clues. **Verify** through a route you choose. Then decide.
-
-Success can mean pausing, changing your first answer, noticing you're unsure, finding proof on your own, or asking for help before taking a risk. None of it requires knowing everything.
-
-**Alt-text:** Confetti bursts around a learner who paused and checked before acting.
-
-Finish this sentence:
-
-> I don't know what to do yet, and I know what to do when I don't know.
-
-## Where this advice comes from
-
-The advice in this lesson follows guidance from these U.S. government agencies:
-
-- Federal Trade Commission, [How To Avoid a Scam](https://consumer.ftc.gov/articles/how-avoid-scam)
-- Federal Trade Commission, [How To Recognize and Avoid Phishing Scams](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams)
-- Federal Trade Commission, [What To Do if You Were Scammed](https://consumer.ftc.gov/articles/what-do-if-you-were-scammed)
-- Federal Trade Commission, [Refund and Recovery Scams](https://consumer.ftc.gov/articles/refund-and-recovery-scams)
-- Federal Trade Commission, [How To Spot, Avoid, and Report Tech Support Scams](https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams)
-- Federal Trade Commission, [How To Block Unwanted Calls](https://consumer.ftc.gov/articles/how-block-unwanted-calls)
-- FBI Internet Crime Complaint Center, [Cyber Actors Exploit 'Secure' Websites in Phishing Campaigns](https://www.ic3.gov/PSA/2019/PSA190610)
-- Cybersecurity and Infrastructure Security Agency, [Recognize and Report Phishing](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing)
-
----
-
-## Illustration and animation direction
-
-Everything below this heading is for the design team. The app leaves it out of what learners see. Every picture spot in the lesson already has its alt text above.
-
-- **Stop:** "Stop! Hammer time" GIF (MC Hammer, "U Can't Touch This"). Confirmed by Alyson, Nov 17.
-- **Check:** "Check yo self before you wreck yo self" GIF (Ice Cube). Confirmed by Alyson, Nov 17.
-- **Verify:** open. Candidates are "Call Me Maybe" (Carly Rae Jepsen) or "Who you gonna call?" (Ghostbusters).
-- **Licensing:** open for a paid app. Tracked under Brand, Game & Media Rights.
-- The PDL pigeon illustrations can appear alongside the GIFs.
-
-No image or GIF may carry meaning the text doesn't already give. Every GIF needs alt text, a pause control, and must respect reduced-motion settings. Text over any image must meet WCAG AA contrast (4.5:1 for body text, 3:1 for large text).
-
-## Source and review notes
-
-- **Version:** Lesson 1 of 3, split from Version C on 2026-12-06. The twelve red flags moved to Lesson 2. The psychology of panic is Lesson 3.
-- **New in this version:** "Why Stop matters: the rush is on purpose," which explains that the pressure is deliberate. The FTC quotes are from How To Avoid a Scam (checked 2026-11-26). The stress science behind it is cited in Lesson 3.
-- **Kept here on purpose:** "If you already clicked or replied," because someone in trouble needs it in the first lesson they open.
-- **Owner approval:** I approved Version C on 2026-12-06. Review of this split is pending.
+For more detail: [FTC guide to avoiding scams](https://consumer.ftc.gov/articles/how-avoid-scam) and [what to do if you were scammed](https://consumer.ftc.gov/articles/what-do-if-you-were-scammed).

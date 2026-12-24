@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 145">
+  <defs>
+    <radialGradient id="mat" cx="51%" cy="45%" r="74%"><stop stop-color="#35595a"/><stop offset="1" stop-color="#214246"/></radialGradient>
+    <filter id="shadow" x="-15%" width="130%" y="-18%" height="142%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#151123" flood-opacity=".63"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" seed="8" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <path fill="url(#mat)" d="M0 0h200v145H0z"/>
+  <path d="M27 109C5 72 52 31 76 25c29-7 74-12 98 13 24 25 5 62-24 82-30 19-111 12-123-11Z" fill="#e8bf8a" opacity=".1"/>
+  <path d="m24 31 1-7 2 7 7 1-7 2-2 7-1-7-7-2zm151 75 1-7 2 7 7 1-7 2-2 7-1-7-7-2z" fill="#e8bf8a" opacity=".85"/>
+  <circle cx="171" cy="26" r="2" fill="#e8bf8a" opacity=".87"/><circle cx="27" cy="116" r="2.4" fill="#e8bf8a" opacity=".78"/>
+  <g filter="url(#shadow)">
+<path fill="#25474a" d="M86 52l-17-17 5-4 17 17 23-22 4 5-21 21z"/>
+<path fill="#ac684c" d="M59 117h14l-4 14h-9zm68 0h14l-2 14h-9z"/>
+<rect x="38" y="48" width="124" height="73" rx="16" fill="#bd7953"/>
+<rect x="44" y="54" width="112" height="61" rx="12" fill="#ebbb85"/>
+<path d="M51 62Q73 55 91 59Q112 58 122 64Q129 79 124 101Q98 114 57 106Q47 90 51 62Z" fill="#294849"/>
+<path d="M59 66q42-5 59 2v30q-29 11-59 3z" fill="#769b8c"/>
+<path d="M60 87h57v12q-28 10-56 2z" fill="#486667"/>
+<path d="m79 72 22 12-22 13z" fill="#f4dba9"/>
+<circle cx="141" cy="72" r="6" fill="#874d42"/><circle cx="141" cy="88" r="4" fill="#874d42"/>
+<path d="M135 102h13m-13 5h13" stroke="#875d49" stroke-width="2" stroke-linecap="round"/></g>
+  <path d="M0 0h200v145H0z" filter="url(#grain)" opacity=".20" style="mix-blend-mode:soft-light"/>
+</svg>

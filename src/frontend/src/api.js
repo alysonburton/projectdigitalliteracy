@@ -30,3 +30,7 @@ export const answerSquare = (id, choice) =>
   request(`/trivia/clues/${id}/answer`, { method: "POST", body: JSON.stringify({ choice }) });
 export const actOnSurprise = (id, action) =>
   request(`/trivia/clues/${id}/answer`, { method: "POST", body: JSON.stringify({ action }) });
+
+export const getPorterStatus = () => request("/help/status");
+export const askPorter = (messages) =>
+  request("/help/chat", { method: "POST", body: JSON.stringify({ messages }) });

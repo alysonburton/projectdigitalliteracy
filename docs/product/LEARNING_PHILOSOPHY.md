@@ -37,6 +37,18 @@ Uncertainty should become tolerable rather than an emergency. A learner can paus
 
 PDL should help learners reach answers rather than routinely providing answers before they have attempted the reasoning themselves. Direct safety guidance remains appropriate when withholding it would create unreasonable risk.
 
+## Open with a question the learner can investigate
+
+Across lessons, use a question-led subhead that tells learners what they’ll be able to decide. Don’t open Lesson 1 with a practice message. Give learners the reasoning, then let them inspect a believable message at a relevant checkpoint before showing feedback. Prequestioning has helped learning in some experimental settings ([Richland et al., 2009](https://pubmed.ncbi.nlm.nih.gov/19751074/)); it is a design rationale, not proof that a given PDL screen is engaging.
+
+Writing and QA checks:
+
+- Use the question to point toward a decision or reveal, not as decoration.
+- Preserve the useful teaching when editing for tone. For Lesson 1, keep why pressure works, claim vs. request vs. evidence, independent verification, and what to do after clicking or replying.
+- Keep guided lesson practice separate from trivia surprises. In trivia, some ordinary squares reveal an incoming message instead of a question. The learner uses the message's own controls: tap the link, reply, block, delete, or report it. These controls are simulated and do not navigate, send, or modify anything on the device. Show one result after one action, then return to the board. Never show a fake screenshot next to a separate quiz or ask the player to open the surprise manually.
+- Separate clues from confirmation. Recognize a sensible observation even if it does not independently verify a claim. For a scored question, specify what the action must accomplish, and don't write an equally defensible answer as a trap.
+- Give specific feedback about what each strategy would accomplish. Default to adult-to-adult, practical language. Don't assume the learner is scared or tell them to slow down. In the future AI chat, respond briefly to distress when they actually express it, then help them check one thing.
+
 ## Adaptive scaffolding
 
 PDL should progressively transfer cognitive work to the learner when demonstrated performance supports doing so. A useful conceptual progression is:
@@ -89,7 +101,7 @@ PDL therefore needs both:
 - **cognitive scaffolding** — support for solving the problem; and
 - **emotional/capacity scaffolding** — support for getting into a state in which reasoning is possible.
 
-STOP is therefore more than "do not click." It is also an interruption of the pressure-response loop. The interface should communicate that the learner does not have to solve the entire situation immediately and should reduce the task to one manageable next step.
+STOP is therefore more than "do not click." It is also an interruption of the pressure-response loop. Offer a concrete next step when useful. Do not script calming language into every lesson or assume a learner needs reassurance.
 
 When a learner shows signs of overload or repeatedly requests help, PDL should not indefinitely withhold assistance in the name of Socratic learning. It should increase support, restore a sense of control, protect against unsafe action, and return cognitive work to the learner when capacity permits.
 

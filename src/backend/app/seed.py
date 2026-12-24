@@ -20,17 +20,17 @@ LESSONS = [
     {
         "slug": "stop-check-verify",
         "file": "lesson-01-stop-check-verify.md",
-        "summary": "A simple way to handle a message that feels urgent or off: stop, check, then verify somewhere else.",
+        "summary": "What do you do when you get a concerning message, email or phone call?",
     },
     {
         "slug": "red-flags",
         "file": "lesson-02-red-flags.md",
-        "summary": "Twelve clues scams use again and again, in four families: pressure, pretending, asking and isolating.",
+        "summary": "What clues give a scam away? Look for pressure, impersonation, unusual requests, and secrecy.",
     },
     {
         "slug": "psychology-of-scams",
         "file": "lesson-03-psychology-of-scams.md",
-        "summary": "Why a scary message makes it hard to think, why technology can make it worse, and how to get your footing back.",
+        "summary": "Why do some messages make it harder to think clearly? Learn what scammers count on and what you can do next.",
     },
 ]
 
