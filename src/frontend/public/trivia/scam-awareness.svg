@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 145">
   <defs>
-    <radialGradient id="mat" cx="51%" cy="45%" r="74%"><stop stop-color="#693e4d"/><stop offset="1" stop-color="#4a2f40"/></radialGradient>
     <filter id="shadow" x="-15%" width="130%" y="-18%" height="142%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#151123" flood-opacity=".63"/></filter>
-    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" seed="8" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
   </defs>
-  <path fill="url(#mat)" d="M0 0h200v145H0z"/>
+  <path fill="#593646" d="M0 0h200v145H0z"/>
   <path d="M27 109C5 72 52 31 76 25c29-7 74-12 98 13 24 25 5 62-24 82-30 19-111 12-123-11Z" fill="#f2a58d" opacity=".1"/>
   <path d="m24 31 1-7 2 7 7 1-7 2-2 7-1-7-7-2zm151 75 1-7 2 7 7 1-7 2-2 7-1-7-7-2z" fill="#f2a58d" opacity=".85"/>
   <circle cx="171" cy="26" r="2" fill="#f2a58d" opacity=".87"/><circle cx="27" cy="116" r="2.4" fill="#f2a58d" opacity=".78"/>
@@ -21,5 +19,4 @@
 <path d="m129 94 25 25" stroke="#df9d78" stroke-width="12" stroke-linecap="round"/>
 <circle cx="116" cy="78" r="24" fill="#8d828b" fill-opacity=".63" stroke="#f2c1a4" stroke-width="8"/>
 <path d="M106 72q3-6 10-7" fill="none" stroke="#fbedc6" stroke-opacity=".9" stroke-width="3" stroke-linecap="round"/></g>
-  <path d="M0 0h200v145H0z" filter="url(#grain)" opacity=".20" style="mix-blend-mode:soft-light"/>
 </svg>

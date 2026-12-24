@@ -10,7 +10,7 @@ export default function LessonList() {
       <section className="home-hero" aria-labelledby="home-title">
         <div className="hero-copy">
           <p className="eyebrow">Learn at your own pace</p>
-          <h1 id="home-title" className="display">Spot scams.<br />Know what to do.</h1>
+          <h1 id="home-title" className="display">Spot scams.<br />Know what to&nbsp;do.</h1>
           <p className="lede">Build confidence with short lessons and fictional messages you can safely practice on. Nothing here is timed.</p>
         </div>
         <div className="hero-art hero-porter">
