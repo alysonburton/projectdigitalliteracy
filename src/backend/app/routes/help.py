@@ -1,5 +1,8 @@
 """The Ask Porter chat. It stays off until it has a key, and it only answers on this computer."""
 
+import time
+from collections import deque
+from threading import Lock
 from typing import Literal
 from urllib.parse import urlsplit
 
@@ -9,6 +12,12 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from app import porter
 
 router = APIRouter(prefix="/help", tags=["help"])
+
+# Porter only runs on one computer for now, so one shared count is enough.
+MAX_MESSAGES = 30
+WINDOW_SECONDS = 600
+_sent: deque[float] = deque()
+_sent_lock = Lock()
 
 
 class Message(BaseModel):
@@ -42,6 +51,17 @@ def _local(request: Request) -> bool:
     return True
 
 
+def _too_many() -> bool:
+    now = time.monotonic()
+    with _sent_lock:
+        while _sent and now - _sent[0] > WINDOW_SECONDS:
+            _sent.popleft()
+        if len(_sent) >= MAX_MESSAGES:
+            return True
+        _sent.append(now)
+        return False
+
+
 @router.get("/status")
 def status(request: Request) -> dict[str, bool]:
     return {"available": _local(request) and porter.configured()}
@@ -51,10 +71,9 @@ def status(request: Request) -> dict[str, bool]:
 def chat(request: Request, form: Chat):
     if not _local(request):
         raise HTTPException(status_code=503, detail="Ask Porter is only available on the computer running the app.")
-    try:
-        reply = porter.ask([message.model_dump() for message in form.messages])
-    except porter.NotConfigured:
-        raise HTTPException(status_code=503, detail="Ask Porter is not connected yet.") from None
-    except porter.ProviderError:
-        raise HTTPException(status_code=503, detail="Ask Porter could not get a reply. Try again in a moment.") from None
-    return {"reply": reply, "lesson_id": 1}
+    if not porter.configured():
+        raise HTTPException(status_code=503, detail="Ask Porter is not connected yet.")
+    if _too_many():
+        raise HTTPException(status_code=429, detail="That's a lot of messages at once. Try again in a few minutes.")
+    answer = porter.ask([message.model_dump() for message in form.messages])
+    return {"reply": answer.reply, "lesson_id": answer.lesson_id, "source": answer.source}

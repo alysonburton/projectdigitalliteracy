@@ -5,6 +5,11 @@ import "../ask-porter.css";
 
 const MAX_MESSAGE_LENGTH = 2000;
 const WELCOME = "Got a message you’re unsure about? Tell me what it says and what it’s asking you to do.";
+const LESSONS = {
+  1: "Lesson 1: Stop, Check, Verify",
+  2: "Lesson 2: Twelve Red Flags",
+  3: "Lesson 3: Why Scams Make Smart People Panic",
+};
 const AVATAR = import.meta.env.BASE_URL + "porter/porter-portrait.webp";
 
 function ChatMessage({ role, content, lessonId }) {
@@ -16,7 +21,7 @@ function ChatMessage({ role, content, lessonId }) {
         <span className="porter-sender">{fromPorter ? "Porter" : "You"}</span>
         <div className="porter-bubble">
           <p>{content}</p>
-          {fromPorter && lessonId === 1 && <a href="#/lessons/1">Lesson 1: Stop, Check, Verify</a>}
+          {fromPorter && LESSONS[lessonId] && <a href={`#/lessons/${lessonId}`}>{LESSONS[lessonId]}</a>}
         </div>
       </div>
     </li>
@@ -50,7 +55,8 @@ export default function AskPorter() {
     const content = draft.trim();
     if (!available || sending.current || !content || content.length > MAX_MESSAGE_LENGTH) return;
     const next = [...messages, { role: "user", content }];
-    const context = next.slice(-10).map(({ role, content: messageContent }) => ({
+    // The backup answer is for the learner. Porter doesn't need to read it back.
+    const context = next.filter((message) => message.source !== "fallback").slice(-10).map(({ role, content: messageContent }) => ({
       role,
       content: messageContent.slice(0, MAX_MESSAGE_LENGTH),
     }));
@@ -63,13 +69,13 @@ export default function AskPorter() {
     setDraft("");
     composer.current?.focus({ preventScroll: true });
     try {
-      const { reply, lesson_id } = await askPorter(context);
-      if (typeof reply !== "string" || !reply.trim()) throw new Error("Empty reply");
-      setMessages([...next, { role: "assistant", content: reply, lessonId: lesson_id }]);
-    } catch {
+      const { reply, lesson_id, source } = await askPorter(context);
+      if (typeof reply !== "string" || !reply.trim()) throw new Error("Try sending it again.");
+      setMessages([...next, { role: "assistant", content: reply, lessonId: lesson_id, source }]);
+    } catch (problem) {
       setMessages(messages);
       setDraft(content);
-      setError("Your message didn’t go through. You can try sending it again.");
+      setError(`Your message didn’t go through. ${problem.message}`);
     } finally {
       sending.current = false;
       setBusy(false);
@@ -87,6 +93,10 @@ export default function AskPorter() {
       <header className="porter-page-head">
         <p className="eyebrow">Digital Confidence Club / Help</p>
         <h1 id="porter-title" className="display">Ask Porter</h1>
+        <p className="porter-notice">
+          Porter is an AI, so he can get things wrong. What you send goes to OpenAI, which writes his replies
+          and may use it to improve its AI. PDL doesn’t save your chat.
+        </p>
       </header>
       <div className="porter-chat">
         <div className="porter-chat-bar">

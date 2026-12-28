@@ -13,6 +13,7 @@ async function request(path, options = {}) {
     throw new Error("I can't reach the lesson server right now. Check that it's running, then try again.");
   }
   if (response.status === 404) throw new Error("That page doesn't exist.");
+  if (response.status === 429) throw new Error("That's a lot of messages at once. Try again in a few minutes.");
   if (!response.ok) throw new Error("Something went wrong on the lesson server. Try again in a moment.");
   return response.json();
 }
