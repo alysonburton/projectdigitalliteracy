@@ -127,20 +127,20 @@ Scoring is deterministic: the same answers always give the same score. A right a
 
 ### Chat helper
 
-What's built so far is the Ask Porter screen and two routes. Porter is off by default. He only turns on with `PDL_HELP_ENABLED=yes` and an OpenAI key in `.env`, and he only answers requests from the computer running the app.
+This is Ask Porter. He's off by default. He only turns on with `PDL_HELP_ENABLED=yes` and an OpenAI key in `.env`, and he only answers requests from the computer running the app.
 
 | Method | Path | Returns |
 | --- | --- | --- |
 | `GET` | `/help/status` | `{ "available": true or false }` |
-| `POST` | `/help/chat` | Body `{ "messages": [{ "role", "content" }] }`, up to 10 messages of 2,000 characters. Returns `{ "reply", "lesson_id" }`, or 503 when Porter is off or can't get a reply. Card and ID numbers are removed before anything goes to OpenAI |
+| `POST` | `/help/chat` | Body `{ "messages": [{ "role", "content" }] }`, up to 10 messages of 2,000 characters. Returns `{ "reply", "lesson_id": 1, 2, 3 or null, "source": "ai" \| "refused" \| "fallback" }`. 503 when Porter is off, 429 after 30 messages in 10 minutes |
 
-Answering only from the lessons, the fixed safety answers, the prewritten fallback and the per-session limit aren't built yet. This is the plan for them:
+Porter gets the text of all three lessons with every question and bases his scam advice on them. He picks the lesson that fits best, or none. He sticks to scams and everyday online safety, and sends anything else back with a friendly line.
 
-| Method | Path | Returns |
-| --- | --- | --- |
-| `POST` | `/chat` | Body `{ "session_id", "message" }` (max 500 characters). Returns `{ "reply", "source": "ai" \| "fallback", "lesson_refs": [...] }` |
+Before a question goes to OpenAI, the server takes out card numbers, ID numbers, and anything that looks like a password or sign-in code. It can't catch everything, so the screen also asks people to leave those out.
 
-Rate limited per session. The helper only answers from lesson content. If a message asks about real passwords, codes, money transfers or account access, it gives a fixed safety answer instead of calling the AI at all. If OpenAI is down or out of credit, `source` comes back as `fallback` with a prewritten answer.
+If OpenAI is down, slow, out of credit or sends back something unusable, `source` is `fallback` and the reply is a prewritten answer that links Lesson 1. If the AI itself declines, `source` is `refused` and the reply is a short prewritten one.
+
+The message count covers the whole app, not each session, because Porter only runs on one computer for now. A count per session has to come before anyone else uses him.
 
 ### Admin (needs `Authorization: Bearer <ADMIN_TOKEN>`)
 

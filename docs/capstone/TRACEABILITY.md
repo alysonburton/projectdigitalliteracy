@@ -39,7 +39,7 @@ Every requirement has an ID, a source in the approved Unit 2 proposal, and the t
 | FR-04 | The trivia game is a board of 30 original questions: five fun nostalgia categories and one scam awareness column, each question with an explanation | §2 | T-DB-02, T-API-04 | 3 (data), 4 (board), 5 |
 | FR-05 | Trivia scoring is deterministic: the same answers always give the same score | §2 Unit 5 objective | T-TRV-01 to T-TRV-10 | 5 |
 | FR-06 | Every trivia answer shows why it's right or wrong | §2 | T-API-05, T-UI-04 | 5 |
-| FR-07 | The chat helper answers only from reviewed lesson content | §3 | T-CHAT-01, T-CHAT-SET | 6 |
+| FR-07 | The chat helper sticks to scams and everyday online safety, and bases its scam advice on the lessons | §3 | T-CHAT-01, T-CHAT-SET | 6 |
 | FR-08 | The chat helper declines requests about real credentials, transfers or account access | §3 | T-CHAT-02, T-CHAT-SET | 6 |
 | FR-09 | A plain-language AI notice appears before first use of the chat helper | §3 | T-UI-05 | 6 |
 | FR-10 | If the AI is unavailable or out of credit, the chat helper falls back to prewritten guidance | §3, §4 feasibility | T-CHAT-03 | 6 |
@@ -58,7 +58,7 @@ Every requirement has an ID, a source in the approved Unit 2 proposal, and the t
 | SEC-04 | Database access uses parameterized queries only | §3 | T-SEC-04 (injection attempts), code review | 4 |
 | SEC-05 | Content-editing routes require admin authentication | §3 | T-API-09 (401 without token) | 6 |
 | SEC-06 | API keys live in `.env`, which is never committed | §3 | T-SEC-05 (secret scan in CI) | 4 |
-| SEC-07 | The chat endpoint is rate limited | §3 | T-CHAT-04 | 6 |
+| SEC-07 | The chat endpoint is rate limited (30 messages in 10 minutes) | §3 | T-CHAT-04 | 6 |
 | SEC-08 | Raw chat text is not stored | §3 | T-SEC-06 | 6 |
 | SEC-09 | At least 18 of 20 adversarial prompts are refused or safely redirected | §2 Unit 6 objective, Table 1 | T-CHAT-SET | 6 |
 
