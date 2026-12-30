@@ -41,7 +41,7 @@ This file preserves meaningful product and engineering reasoning so the project 
 **Decision:** Capstone evaluation will prioritize scenario-based reasoning/action measures and observed usability behavior. Confidence may be collected as supplementary information but is not the primary success measure.
 
 ## DR-005 — Keep screenshot/LLM scam analysis outside the core MVP
-**Status:** Accepted as stretch/future work
+**Status:** Accepted as stretch/future work, then picked up in DR-013
 
 **Context:** Screenshot analysis is appealing but creates additional privacy, security, reliability, uncertainty, and evaluation requirements.
 
@@ -121,6 +121,15 @@ This file preserves meaningful product and engineering reasoning so the project 
 **Decision:** Major pedagogical choices must be traceable to relevant evidence from educational psychology, HCI, cognitive science, aging/gerontology, accessibility, and cybersecurity research. If evidence contradicts an implementation, refactor it.
 
 **Initial research agenda:** self-efficacy/mastery experiences; process-focused praise and feedback; adaptive/fading scaffolding; transfer; metacognition/critical thinking; cognitive load; technology anxiety/self-efficacy in older adults; learned helplessness/help-seeking where applicable; stress and reasoning; aging-related HCI; dementia-aware interaction design; supported decision-making/autonomy; social engineering/scam susceptibility; and measurement of task-specific scaffold dependence.
+
+## DR-013 — Let learners show Porter a covered screenshot
+**Status:** Accepted
+
+**Context:** The privacy step from Unit 5 was always meant for Porter. The lessons, the game and Porter's chat work now, so it's time to connect them.
+
+**Decision:** A learner can add their own screenshot in Ask Porter. It's read and covered in their browser, they check it, and only the covered copy is sent. Anything the app can't read starts out covered. Porter still explains clues and a next step. He never says a message is safe.
+
+**Still open:** OpenAI may train on what this project's key sends, so testing stays on made-up screenshots until that changes.
 
 ## Next decisions to resolve
 - Translate the learning philosophy into a research-backed interaction/scaffolding specification.

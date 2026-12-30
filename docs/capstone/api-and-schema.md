@@ -132,11 +132,13 @@ This is Ask Porter. He's off by default. He only turns on with `PDL_HELP_ENABLED
 | Method | Path | Returns |
 | --- | --- | --- |
 | `GET` | `/help/status` | `{ "available": true or false }` |
-| `POST` | `/help/chat` | Body `{ "messages": [{ "role", "content" }] }`, up to 10 messages of 2,000 characters. Returns `{ "reply", "lesson_id": 1, 2, 3 or null, "source": "ai" \| "refused" \| "fallback" }`. 503 when Porter is off, 429 after 30 messages in 10 minutes |
+| `POST` | `/help/chat` | Body `{ "messages": [{ "role", "content", "image" }] }`, up to 10 messages of 2,000 characters. `image` is optional: one covered screenshot per request, as a PNG data URL under 8 MB. Returns `{ "reply", "lesson_id": 1, 2, 3 or null, "source": "ai" \| "refused" \| "fallback" }`. 503 when Porter is off, 429 after 30 messages in 10 minutes |
 
 Porter gets the text of all three lessons with every question and bases his scam advice on them. He picks the lesson that fits best, or none. He sticks to scams and everyday online safety, and sends anything else back with a friendly line.
 
 Before a question goes to OpenAI, the server takes out card numbers, ID numbers, and anything that looks like a password or sign-in code. It can't catch everything, so the screen also asks people to leave those out.
+
+A screenshot gets covered in the browser before the server ever sees it. The server checks that it's really a PNG and drops anything else tucked into the file. `screenshot-redaction.md` in the explainers has the whole route.
 
 If OpenAI is down, slow, out of credit or sends back something unusable, `source` is `fallback` and the reply is a prewritten answer that links Lesson 1. If the AI itself declines, `source` is `refused` and the reply is a short prewritten one.
 

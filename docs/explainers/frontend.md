@@ -1,6 +1,6 @@
 # Explainer: the lesson page
 
-**What it is:** the part of PDL people actually see. It's a React app, built with Vite, that asks the FastAPI backend for lessons and shows them. The menu has the lessons, the trivia game and Ask Porter. The screenshot privacy step has its own page at `#/redact`.
+**What it is:** the part of PDL people actually see. It's a React app, built with Vite, that asks the FastAPI backend for lessons and shows them. The menu has the lessons, the trivia game and Ask Porter. The first version of the screenshot privacy step, with practice screenshots, is still at `#/redact`.
 
 **How one lesson gets on screen:**
 1. Someone clicks "Lesson 1" on the list. The address changes to `#/lessons/1`.
@@ -29,4 +29,4 @@
 
 **The trivia board, "The Throwback Round":** `TriviaBoard.jsx` calls `GET /trivia/board` and lays out the six columns and what each square is worth. The server only sends column names and values. The questions, the answers and which squares hide a scam text never reach the browser ahead of time. Picking a square opens it in a `<dialog>`, which keeps the keyboard inside until it's closed. A regular square shows a question. A surprise square shows `IncomingMessage.jsx`, a pretend text conversation. Tapping the link, replying, or using the menu to block, delete or report all count as the move, and nothing real opens or gets sent. When the dialog closes, focus lands on the next square that hasn't been played, so nobody using a keyboard has to start over from the top of the page. On a small screen or at 200% zoom the columns wrap into rows of two or three.
 
-**Ask Porter:** `AskPorter.jsx` is the chat screen. It asks the server whether Porter is connected (`GET /help/status`). Until he is, the page says replies are off, and the Send button stays off too, so nothing anyone types goes anywhere. A notice at the top says Porter is an AI and where messages go, before anyone types a word. When a reply comes back with a lesson number, the lesson is linked under it. How Porter himself works is in `ask-porter.md`.
+**Ask Porter:** `AskPorter.jsx` is the chat screen. It asks the server whether Porter is connected (`GET /help/status`). Until he is, the page says replies are off, and the Send button stays off too, so nothing anyone types goes anywhere. A notice at the top says Porter is an AI and where messages go, before anyone types a word. When a reply comes back with a lesson number, the lesson is linked under it. "Add a screenshot" opens `ScreenshotReview.jsx`, where the learner checks what's covered before Porter gets a copy. How Porter himself works is in `ask-porter.md`, and the covering is in `screenshot-redaction.md`.

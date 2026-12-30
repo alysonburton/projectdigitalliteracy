@@ -132,10 +132,10 @@ These are intentionally excluded from the core acceptance criteria:
 - replacing banks, law enforcement, consumer-protection agencies, cybersecurity professionals, caregivers, or clinicians;
 - a large curriculum spanning every digital-literacy topic;
 - mandatory accounts or cloud profiles;
-- an LLM screenshot analyzer;
+- an LLM that hands down a verdict on a screenshot (Porter can look at a covered one and talk through the clues, see DR-013);
 - full longitudinal adaptive-personalization infrastructure unless later scope allows it.
 
-A scam-analysis feature may be explored later only after the core educational prototype works and privacy, security, uncertainty communication, licensing, and evaluation requirements are defined. Its primary educational role should be behavior coaching rather than black-box classification.
+Any scam analysis beyond that may be explored later only after the core educational prototype works and privacy, security, uncertainty communication, licensing, and evaluation requirements are defined. Its primary educational role should be behavior coaching rather than black-box classification.
 
 ## Privacy, dignity, and safety constraints
 - Prefer static/local prototype data where possible.

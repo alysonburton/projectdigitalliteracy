@@ -1,19 +1,29 @@
-# Explainer: the screenshot privacy step
+# Explainer: covering a screenshot before Porter sees it
 
-**What it is:** when a text worries someone, a screenshot is the easiest way to show the AI help bot what they're looking at. But a screenshot can also show things the help bot doesn't need, like the person's name, a sign-in code or a missed call from a family member. This step covers those details on the person's own device first. They check the covered copy, and only that copy can be sent.
+**What it is:** when a text worries someone, a screenshot is the easiest way to show Porter what they're looking at. But a screenshot can also show things he doesn't need, like the person's name, a sign-in code or their address. PDL's learners are exactly who scammers go after, so those details get covered on the person's own device first. They check the covered copy, and only that copy can be sent.
 
-**Where it lives:** the page is `#/redact` (`src/frontend/src/components/RedactionPreview.jsx`). The logic is in three small files in `src/frontend/src/redaction/`:
+**Where it lives:** in Ask Porter, under "Add a screenshot" (pasting one into the message box works too). The screen is `src/frontend/src/components/ScreenshotReview.jsx`. The logic is in `src/frontend/src/redaction/`:
 
-1. **`detect.js`** suggests what to cover. It looks for a name after a greeting ("Hi Maria Lopez,"), an email address, a phone number and a one-time code. It leaves the scam clues readable on purpose: who the message claims to be from, what it asks for, and the link. Those are what the help bot needs to see.
-2. **`redact.js`** does the covering. It works on the actual pixels and returns a brand-new copy with the covered pixels replaced by solid color. The original pixels are never changed, and nothing is just drawn on top where it could be peeled off.
-3. **`sendGate.js`** decides what's allowed to leave. Only the exact image the person approved can go. If they change a cover after approving, they have to approve again. Canceling, or a screenshot that couldn't be read, sends nothing.
+1. **`readPicture.js`** opens the picture and reads the words in it. The reader is Tesseract, a free text-recognition program that runs inside the browser. It reads every picture twice, once with the colors flipped, because it missed white writing on a blue bubble the first way.
+2. **`detect.js`** suggests what to cover: names after a greeting, email addresses, phone numbers, sign-in codes, account and ID numbers, street addresses and birthdays. It leaves the scam clues alone on purpose: who the message claims to be from, what it asks for, and the link. If an email shows who sent it, only the part before the @ gets covered, because the rest says where it really came from.
+3. **`redact.js`** does the covering. It works on the actual pixels and returns a brand-new copy with the covered pixels replaced by solid color. Nothing is just drawn on top where it could be peeled off.
+4. **`sendGate.js`** decides what's allowed out. Only the exact picture the person approved can go.
 
-**What it deliberately doesn't do (yet):** this is a prototype. It only uses two made-up practice screenshots (`fixtures.js`), and the "helper" it sends to is pretend and lives in the page. It keeps only a count and a fingerprint, never the picture. Real screenshots need text recognition, which isn't built, and nothing goes to a real server until I can show the whole route keeps no screenshots.
+**How it goes:**
+1. The person picks a picture. It's drawn onto a fresh canvas, which leaves behind hidden details like where a photo was taken.
+2. The app reads it and suggests covers.
+3. The person checks. Tapping a word covers it, tapping a cover takes it off, and "Cover another spot" adds a box anywhere. All of it works with a keyboard too.
+4. "Use this covered copy" puts it in the message box. Nothing goes anywhere until they press Send.
+5. The server checks that it's a real PNG, drops anything else in the file, and passes it to OpenAI with the question.
 
-**When it can't read something,** it stops instead of guessing. A wrong "all clear" is worse than no answer, so it tells the person nothing was sent and suggests typing the message instead.
+**What if it can't read something?** It covers it. Photos, logos and writing it couldn't make out all start out covered, and the person can uncover them. If too much is unclear, it stops, sends nothing and suggests typing the message instead. A wrong "all clear" is worse than no answer.
 
-**Nothing is saved:** no browser storage, no logs, no server. Canceling wipes both images off the page.
+**What it can miss:** a name with no greeting in front of it, like a contact's name at the top of the screen, and a face in a very plain, smooth photo. That's why the person always checks, and why the screen names those two things. The covers are suggestions, not a guarantee.
 
-**Tests:** `npm test` from `src/frontend` runs 19 tests in `tests/e2e/redaction.test.mjs` with Node's built-in test runner (`npm run test:coverage` adds a coverage report, Node 22 or newer). They check the solid fill, the untouched pixels outside each cover, the untouched original, bad cover boxes, what the detector finds and leaves alone, the stop on an unreadable screenshot, and every send case (approved, not approved, changed after approving, different image, canceled, failed). CI runs them on every pull request.
+**Who sees what:** the original stays in the browser and is let go as soon as it's been read. PDL doesn't save either copy, on the server or in the browser. The covered copy goes to OpenAI, which may use it to improve its AI, so I only test with made-up screenshots. The reader's own files come from PDL too (see `vite.config.js`), because by default Tesseract downloads them from another company's server.
 
-**If the instructor asks** "how do you know the private details are really gone?": the covered copy is made from new pixels, not a box on top of the old ones, and a test checks every pixel inside each cover is solid and every pixel outside is unchanged. The pretend helper confirms it received the exact copy the person checked.
+**The first version** is still at `#/redact`. It uses two made-up practice screenshots (`fixtures.js`) and a pretend helper that lives in the page, so it's a safe way to see the idea without Porter.
+
+**Tests:** `npm test` from `src/frontend` runs the ones for reading, detecting, covering and sending, in `tests/e2e/redaction.test.mjs`. The server's side is under `test_chat_05` in `tests/backend/test_porter_api.py`: the covered copy gets through, hidden extras don't, and anything that isn't a good PNG is turned away. CI runs all of them on every pull request.
+
+**If the instructor asks** "how do you know the private details are really gone?": the covered copy is made from new pixels, not a box on top of the old ones, and a test checks every pixel inside each cover is solid and every pixel outside is unchanged. What I can't promise is that the app finds every private detail by itself. That's the part the person checks.

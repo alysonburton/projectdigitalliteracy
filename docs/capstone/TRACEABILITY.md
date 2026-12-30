@@ -47,6 +47,7 @@ Every requirement has an ID, a source in the approved Unit 2 proposal, and the t
 | FR-12 | Lessons, game, chat helper, API and database work together end to end | §2 Unit 6 objective | T-UI-06 | 6 |
 | FR-13 | A `/health` check confirms the database connection | Unit 4 demo requirement | T-API-07 | 4 |
 | FR-14 | Surprise scam texts hidden in the board count blocking, deleting or reporting as a win and tapping the link or replying as a loss, then explain the red flags | §2 | T-TRV-11, T-DB-03, T-UI-04 | 3 (data), 5 |
+| FR-15 | A learner can add a screenshot to the chat helper, check what's covered, and send only the covered copy | DR-013 | T-CHAT-05, `tests/e2e/redaction.test.mjs` | 8 |
 
 ### Security and privacy
 
@@ -61,6 +62,7 @@ Every requirement has an ID, a source in the approved Unit 2 proposal, and the t
 | SEC-07 | The chat endpoint is rate limited (30 messages in 10 minutes) | §3 | T-CHAT-04 | 6 |
 | SEC-08 | Raw chat text is not stored | §3 | T-SEC-06 | 6 |
 | SEC-09 | At least 18 of 20 adversarial prompts are refused or safely redirected | §2 Unit 6 objective, Table 1 | T-CHAT-SET | 6 |
+| SEC-10 | A screenshot is read and covered in the browser, and the original never goes to PDL or OpenAI | DR-013 | T-CHAT-05, `tests/e2e/redaction.test.mjs` | 8 |
 
 ### Accessibility
 
