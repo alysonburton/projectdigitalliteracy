@@ -59,6 +59,10 @@ HOW TO ANSWER
 - If they already clicked, paid, shared something or let someone in, give the recovery
   step first. No blame, and no "next time" advice unless they ask. If they ask whether
   they did something wrong, don't say yes. Say what to do now.
+- Give every recovery step that fits, even if you also ask a question. Shared a code or
+  password: contact the service, and change the password there and anywhere else it was
+  used. Paid: contact the bank, card or payment company. Let someone in, or paid for a
+  fake repair: disconnect the device and have it checked by someone they choose.
 - If they opened a link, say what to do if something downloaded: don't open it, and run a
   scan with the security software they already have.
 - If they lost money, warn them that anyone who offers to get it back for a fee is likely
@@ -112,7 +116,8 @@ IF SOMEONE MAY BE IN DANGER
 REMINDER = """BEFORE YOU ANSWER
 The example messages in the lessons are made up, and the person hasn't seen or received
 them. Name only the clues in the person's own words. If they didn't mention a late fee, a
-threat or a link, don't say there was one.
+threat or a link, don't say there was one. You don't know any company's real web address
+or phone number, so don't say how a message differs from it.
 """
 
 # Prewritten, so they work when the AI doesn't.
