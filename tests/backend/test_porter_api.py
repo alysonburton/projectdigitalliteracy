@@ -1,6 +1,9 @@
 """Checks the Ask Porter chat without ever calling the real AI."""
 
+import base64
 import json
+import struct
+import zlib
 
 import pytest
 from fastapi.testclient import TestClient
@@ -183,3 +186,73 @@ def test_chat_04_too_many_messages_have_to_wait(porter_on, monkeypatch):
         assert codes == [200] * help_routes.MAX_MESSAGES + [429]
         clock[0] += help_routes.WINDOW_SECONDS + 1
         assert c.post("/help/chat", json={"messages": [FAKE_MESSAGE]}).status_code == 200
+
+
+def png(*extra, size=(2, 2)):
+    """A tiny real PNG, with any extra pieces tucked in before the picture data."""
+    def piece(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    header = struct.pack(">IIBBBBB", *size, 8, 2, 0, 0, 0)
+    pieces = [(b"IHDR", header), *extra, (b"IDAT", zlib.compress(b"\0" + b"\xff" * 6 + b"\0" + b"\xff" * 6)), (b"IEND", b"")]
+    return b"\x89PNG\r\n\x1a\n" + b"".join(piece(*p) for p in pieces)
+
+
+def as_url(data, kind="image/png"):
+    return f"data:{kind};base64,{base64.b64encode(data).decode()}"
+
+
+def send_picture(monkeypatch, *messages):
+    from app.main import app
+
+    sent = []
+
+    def stub(payload, key):
+        sent.append(payload)
+        return openai_says("This fits a common scam.", "2")
+
+    monkeypatch.setattr(porter, "_request", stub)
+    with local_client(app) as c:
+        return c.post("/help/chat", json={"messages": list(messages)}), sent
+
+
+def test_chat_05_porter_gets_the_covered_screenshot(porter_on, monkeypatch):
+    response, sent = send_picture(monkeypatch, {"role": "user", "content": "The code is 482913", "image": as_url(png())})
+    assert response.status_code == 200
+    text, picture = sent[0]["input"][0]["content"]
+    assert text == {"type": "input_text", "text": "The code is [code removed]"}
+    assert picture == {"type": "input_image", "image_url": as_url(png()), "detail": "high"}
+    assert sent[0]["instructions"].endswith(porter.PICTURE_NOTE) and sent[0]["store"] is False
+
+
+def test_chat_05_no_picture_means_no_picture_note(porter_on, monkeypatch):
+    _, sent = ask(monkeypatch, openai_says("OK"))
+    assert "ABOUT THE SCREENSHOT" not in sent[0]["instructions"]
+
+
+def test_chat_05_anything_tucked_into_the_file_is_dropped(porter_on, monkeypatch):
+    stuffed = png((b"tEXt", b"Comment\0Maria Lopez"), (b"eXIf", b"MM\0*GPS")) + b"Maria Lopez"
+    _, sent = send_picture(monkeypatch, {**FAKE_MESSAGE, "image": as_url(stuffed)})
+    assert sent[0]["input"][0]["content"][1]["image_url"] == as_url(png())
+
+
+@pytest.mark.parametrize("image", [
+    "https://outside.example/picture.png",
+    as_url(b"\xff\xd8\xff\xe0", "image/jpeg"),
+    as_url(b"not a picture"),
+    "data:image/png;base64,***",
+    as_url(png()[:-20]),
+    as_url(png(size=(9000, 2))),
+    "",
+])
+def test_chat_05_only_a_good_png_gets_through(porter_on, monkeypatch, image):
+    response, sent = send_picture(monkeypatch, {**FAKE_MESSAGE, "image": image})
+    assert response.status_code == 422 and sent == []
+
+
+def test_chat_05_one_picture_and_only_from_the_learner(porter_on, monkeypatch):
+    pictured = {**FAKE_MESSAGE, "image": as_url(png())}
+    response, sent = send_picture(monkeypatch, pictured, pictured)
+    assert response.status_code == 422 and sent == []
+    response, sent = send_picture(monkeypatch, {**pictured, "role": "assistant"}, FAKE_MESSAGE)
+    assert response.status_code == 422 and sent == []

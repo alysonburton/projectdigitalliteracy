@@ -7,7 +7,7 @@ from typing import Literal
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, HTTPException, Request
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from app import porter
 
@@ -24,6 +24,19 @@ class Message(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     role: Literal["user", "assistant"]
     content: str = Field(min_length=1, max_length=2000)
+    # The covered copy of a screenshot, as a PNG. The original never leaves the browser.
+    image: str | None = Field(default=None, max_length=11_000_000, repr=False)
+
+    @field_validator("image")
+    @classmethod
+    def only_the_picture(cls, value: str | None) -> str | None:
+        return porter.clean_picture(value) if value is not None else None
+
+    @model_validator(mode="after")
+    def only_learners_send_pictures(self) -> "Message":
+        if self.image and self.role != "user":
+            raise ValueError("Only the learner can add a screenshot.")
+        return self
 
 
 class Chat(BaseModel):
@@ -35,6 +48,8 @@ class Chat(BaseModel):
     def last_is_learner(cls, value: list[Message]) -> list[Message]:
         if value[-1].role != "user":
             raise ValueError("The last message must be from the learner.")
+        if sum(message.image is not None for message in value) > 1:
+            raise ValueError("One screenshot at a time.")
         return value
 
 
