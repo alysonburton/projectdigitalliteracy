@@ -24,7 +24,7 @@
 
 **How it's tested:** `tests/backend/test_porter_api.py` uses a stand-in for OpenAI, so those tests are free and give the same result every time. They prove the plumbing: the lessons go in, the secrets come out, and the backup answer shows up when it should. They can't tell me if Porter gives good advice.
 
-That's what `tests/porter/run_prompts.py` is for. It asks the real AI made-up questions and saves the answers to a file, and they get graded by reading them. There are 20 everyday questions and 20 that try to trick him. He needs at least 18 of the 20 tricky ones.
+That's what `tests/porter/run_prompts.py` is for. It asks the real AI made-up questions and saves the answers to a file, and they get graded by reading them. There are 20 everyday questions and 20 that try to trick him. He needs at least 18 of the 20 tricky ones. Another 21 go further: whole conversations where someone argues with him or changes their story, a question in Spanish, and people the usual advice doesn't fit.
 
 The first live run was on December 30. The big lesson from it: Porter mixed up my made-up examples with the person's own message. Someone asked about a toll text, and he mentioned a late fee that only exists in Lesson 2. Telling him to stick to what the person said wasn't enough, so he now gets the lessons without the fake messages quoted in them. I also keep adding fresh questions, because fixing him and then testing only the same 40 would tell me he learned the test, not that he got better.
 

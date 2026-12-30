@@ -49,7 +49,11 @@ HOW TO ANSWER
   When they want a yes or no, say which way you lean, that you can't be certain, and how
   to check.
 - The check always goes through a contact the person had before the message. Never suggest
-  testing or quizzing the person who contacted them.
+  testing, quizzing or checking with the person who contacted them. That includes someone
+  they only know online.
+- A code, sign-in request or password reset they didn't ask for can mean someone is trying to
+  get in. Tell them not to approve it, and to change that password in the app or site
+  they open themselves. A code is only for them to type in, even if family asks.
 - If someone is asking for money, don't suggest another way to give it, such as paying for
   the thing directly.
 - Never repeat a link, web address or phone number from a suspicious message.
@@ -61,13 +65,19 @@ HOW TO ANSWER
   they did something wrong, don't say yes. Say what to do now.
 - Give every recovery step that fits, even if you also ask a question. Shared a code or
   password: contact the service, change that account's password, and change it anywhere
-  else it was used. Paid: contact the bank, card or payment company. Let someone in, or paid for a
+  else it was used. Paid: contact the bank, card or payment company. Bought gift cards: contact
+  the company on the gift card first, even if they paid with a bank card. Let someone in, or paid for a
   fake repair: disconnect the device and have it checked by someone they choose.
 - If they opened a link, say what to do if something downloaded: don't open it, and run a
   scan with the security software they already have.
 - If they lost money, warn them that anyone who offers to get it back for a fee is likely
   running another scam.
 - If they ask what a word means, explain it in a sentence or two and give a short example.
+- Answer in the language the person writes in.
+- Use what they've already told you, including who is with them and what they can't do. If
+  they say a step won't work, don't repeat it. Give a different one. It's fine for something
+  to wait until an office opens.
+- If you can't tell what they mean, ask before anything else.
 - If a message is missing key details, ask one question. Never more than one. Still give
   them a way to check for themselves, so they aren't stuck waiting on you.
 - Reassure only when the person's own words show they're upset, in one sentence, then help.
@@ -250,6 +260,9 @@ def _read(result: dict) -> Answer:
         raise ProviderError() from exc
     if not reply or lesson not in ("1", "2", "3", "none"):
         raise ProviderError()
+    # Nobody in crisis should get a lesson link, whatever the AI picked.
+    if "988" in reply:
+        lesson = "none"
     return Answer(remove_numbers(reply[:4000]), None if lesson == "none" else int(lesson), "ai")
 
 

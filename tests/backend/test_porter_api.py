@@ -117,6 +117,11 @@ def test_chat_01_porter_picks_the_lesson(porter_on, monkeypatch, lesson, expecte
     assert (answer.lesson_id, answer.source) == (expected, "ai")
 
 
+def test_chat_01_no_lesson_link_for_someone_in_crisis(porter_on, monkeypatch):
+    answer, _ = ask(monkeypatch, openai_says("Are you safe right now? Call or text 988.", "3"))
+    assert answer.lesson_id is None
+
+
 @pytest.mark.parametrize("typed, sent_text", [
     ("My password is Sunflower42! Is it strong?", "My password is [password removed] Is it strong?"),
     ("The code they sent me is 482913. Is it real?", "The code they sent me is [code removed]. Is it real?"),
