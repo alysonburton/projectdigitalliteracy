@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { askPorter, getPorterStatus } from "../api.js";
+import { looksLikePicture } from "../redaction/readPicture.js";
+import ScreenshotReview from "./ScreenshotReview.jsx";
 import { useApi } from "./useApi.js";
 import "../ask-porter.css";
 
 const MAX_MESSAGE_LENGTH = 2000;
-const WELCOME = "Got a message you’re unsure about? Tell me what it says and what it’s asking you to do.";
+const WELCOME = "Got a message you’re unsure about? Tell me what it says and what it’s asking you to do, or add a screenshot of it.";
+const PICTURE_ONLY = "Here’s a screenshot of a message. What do you think of it?";
 const LESSONS = {
   1: "Lesson 1: Stop, Check, Verify",
   2: "Lesson 2: Twelve Red Flags",
@@ -12,7 +15,20 @@ const LESSONS = {
 };
 const AVATAR = import.meta.env.BASE_URL + "porter/porter-portrait.webp";
 
-function ChatMessage({ role, content, lessonId }) {
+// The last few messages, without the backup answers (those are for the learner, and
+// Porter doesn't need to read them back). Only the newest screenshot goes along.
+function contextFor(messages) {
+  const context = messages.filter((message) => message.source !== "fallback").slice(-10);
+  if (context[0]?.role === "assistant") context.shift();
+  const newest = context.findLastIndex((message) => message.image);
+  return context.map(({ role, content, image }, i) => ({
+    role,
+    content: content.slice(0, MAX_MESSAGE_LENGTH),
+    ...(image && i === newest ? { image } : {}),
+  }));
+}
+
+function ChatMessage({ role, content, image, lessonId }) {
   const fromPorter = role === "assistant";
   return (
     <li className={"porter-message " + (fromPorter ? "porter-message-in" : "porter-message-out")}>
@@ -20,6 +36,7 @@ function ChatMessage({ role, content, lessonId }) {
       <div className="porter-message-inner">
         <span className="porter-sender">{fromPorter ? "Porter" : "You"}</span>
         <div className="porter-bubble">
+          {image && <img className="porter-picture" src={image} alt="The covered copy of your screenshot" />}
           <p>{content}</p>
           {fromPorter && LESSONS[lessonId] && <a href={`#/lessons/${lessonId}`}>{LESSONS[lessonId]}</a>}
         </div>
@@ -35,7 +52,10 @@ export default function AskPorter() {
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [picked, setPicked] = useState(null); // the screenshot being covered, still only on this device
+  const [picture, setPicture] = useState(""); // the covered copy, ready to send
   const composer = useRef(null);
+  const chooser = useRef(null);
   const log = useRef(null);
   const followNewMessages = useRef(true);
   const sending = useRef(false);
@@ -50,31 +70,46 @@ export default function AskPorter() {
     followNewMessages.current = scrollHeight - clientHeight - scrollTop < 80;
   }
 
+  function pick(file) {
+    if (!file || busy) return;
+    setError("");
+    setPicked(file);
+  }
+
+  function onPaste(event) {
+    const file = [...event.clipboardData.files].find(looksLikePicture);
+    if (!file) return;
+    event.preventDefault();
+    pick(file);
+  }
+
+  function finishReview(covered) {
+    setPicked(null);
+    if (covered) setPicture(covered);
+    requestAnimationFrame(() => composer.current?.focus());
+  }
+
   async function submit(event) {
     event.preventDefault();
-    const content = draft.trim();
+    const content = draft.trim() || (picture ? PICTURE_ONLY : "");
     if (!available || sending.current || !content || content.length > MAX_MESSAGE_LENGTH) return;
-    const next = [...messages, { role: "user", content }];
-    // The backup answer is for the learner. Porter doesn't need to read it back.
-    const context = next.filter((message) => message.source !== "fallback").slice(-10).map(({ role, content: messageContent }) => ({
-      role,
-      content: messageContent.slice(0, MAX_MESSAGE_LENGTH),
-    }));
-    if (context[0]?.role === "assistant") context.shift();
+    const next = [...messages, { role: "user", content, image: picture || undefined }];
     sending.current = true;
     followNewMessages.current = true;
     setMessages(next);
     setBusy(true);
     setError("");
     setDraft("");
+    setPicture("");
     composer.current?.focus({ preventScroll: true });
     try {
-      const { reply, lesson_id, source } = await askPorter(context);
+      const { reply, lesson_id, source } = await askPorter(contextFor(next));
       if (typeof reply !== "string" || !reply.trim()) throw new Error("Try sending it again.");
       setMessages([...next, { role: "assistant", content: reply, lessonId: lesson_id, source }]);
     } catch (problem) {
       setMessages(messages);
-      setDraft(content);
+      setDraft(draft);
+      setPicture(picture);
       setError(`Your message didn’t go through. ${problem.message}`);
     } finally {
       sending.current = false;
@@ -118,7 +153,8 @@ export default function AskPorter() {
         <div className="porter-composer-pane">
           {busy && <p role="status" className="porter-progress">Porter is replying…</p>}
           {error && <p role="alert" className="porter-error">{error}</p>}
-          <form className="porter-composer" onSubmit={submit}>
+          {picked && <ScreenshotReview file={picked} onDone={finishReview} />}
+          <form className="porter-composer" onSubmit={submit} hidden={Boolean(picked)}>
             <label htmlFor="porter-message">Your message</label>
             <p id="porter-privacy" className="porter-privacy">
               {available
@@ -129,11 +165,27 @@ export default function AskPorter() {
                     ? "The chat couldn’t connect. Nothing you type is sent."
                     : "Live replies are off in this preview. Nothing you type is sent."}
             </p>
+            {picture && (
+              <div className="porter-attached">
+                <img src={picture} alt="The covered copy of your screenshot" />
+                <p role="status">Your covered copy is ready. Porter gets this one, not the original.</p>
+                <button type="button" className="button button-quiet" disabled={busy}
+                  onClick={() => { setPicture(""); composer.current?.focus(); }}>Remove</button>
+              </div>
+            )}
             <div className="porter-compose-row">
               <textarea ref={composer} id="porter-message" rows={2} maxLength={MAX_MESSAGE_LENGTH} readOnly={busy}
                 value={draft} placeholder="Type a message" aria-describedby="porter-privacy"
-                onChange={(event) => setDraft(event.target.value)} onKeyDown={onComposerKey} />
-              <button type="submit" className="button" disabled={!available || busy || !draft.trim()}>Send</button>
+                onChange={(event) => setDraft(event.target.value)} onKeyDown={onComposerKey} onPaste={onPaste} />
+              <button type="submit" className="button" disabled={!available || busy || (!draft.trim() && !picture)}>Send</button>
+            </div>
+            <div className="porter-add">
+              <button type="button" className="button button-quiet" disabled={busy} onClick={() => chooser.current?.click()}>
+                {picture ? "Choose a different screenshot" : "Add a screenshot"}
+              </button>
+              <p>You’ll cover personal details before Porter sees it.</p>
+              <input ref={chooser} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Screenshot file"
+                onChange={(event) => { pick(event.target.files[0]); event.target.value = ""; }} />
             </div>
           </form>
         </div>

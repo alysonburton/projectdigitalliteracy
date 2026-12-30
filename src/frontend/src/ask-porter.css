@@ -54,6 +54,43 @@
 .porter-compose-row .button:disabled {cursor:default;color:var(--muted);background:var(--felt) #342943;border-color:#857594}
 .porter-progress,.porter-error {margin:0 0 .5rem;color:var(--muted);font-size:.9rem}
 .porter-error {padding:.45rem .58rem;border-inline-start:3px solid var(--heading-rose);border-radius:0 .35rem .35rem 0;background:var(--felt) #40273e;color:var(--text)}
+.porter-composer[hidden] {display:none}
+.porter-picture {width:auto;max-width:100%;max-height:18rem;margin:0 0 .5rem;border-radius:.45rem}
+.porter-add {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .8rem;margin-top:.65rem}
+.porter-add .button,.porter-attached .button {margin:0}
+.porter-add p {margin:0;color:var(--muted);font-size:.86rem;line-height:1.42}
+.porter-attached {
+  display:flex;align-items:center;flex-wrap:wrap;gap:.6rem .85rem;margin:0 0 .65rem;padding:.55rem .65rem;
+  border-radius:.6rem;background:var(--felt) #372b54;box-shadow:var(--cut-small)
+}
+.porter-attached img {width:auto;height:4.5rem;border-radius:.3rem}
+.porter-attached p {flex:1 1 12rem;margin:0;font-size:.95rem;line-height:1.4}
+
+/* Checking a screenshot before Porter sees it */
+.review h2 {margin:.1rem 0 .4rem;color:var(--heading-peach);font-size:1.4rem}
+.review h2:focus {outline:none}
+.review p {margin:0 0 .8rem;max-width:40rem;line-height:1.45}
+.review .button {margin:0}
+.review-body {display:flex;flex-wrap:wrap;align-items:flex-start;gap:1rem 1.4rem}
+.review-side {flex:1 1 16rem;min-width:0}
+.review-stage {position:relative;width:min(100%,46rem,max(23rem,42rem*var(--shape)));box-shadow:var(--cut)}
+.review-stage canvas {display:block;width:100%;height:auto}
+.review-stage.is-placing {cursor:crosshair}
+.review-word,.review-spot {position:absolute;min-width:0;padding:0;border:0;border-radius:2px;background:none;cursor:pointer}
+.review-word:hover {outline:2px solid #8e5cc4;outline-offset:1px}
+/* Two rings, so the focus shows on a white screenshot and on a dark one. */
+.review-word:focus-visible,.review-spot:focus-visible {outline:3px solid #1d1a3d;outline-offset:1px;box-shadow:0 0 0 7px var(--focus);z-index:1}
+.review-spot {border:2px dashed #fff;pointer-events:none}
+.review-tools,.review-actions {display:flex;flex-wrap:wrap;gap:.6rem}
+.review-tools p {flex:1 0 100%;margin:0}
+.review-list {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.15rem 1rem;margin:1rem 0;padding:.4rem .85rem .6rem;
+  border:1px solid var(--line-soft);border-radius:.6rem;background:var(--felt) #211a35
+}
+.review-list legend {padding:0 .35rem;font-weight:700;color:var(--heading-lavender)}
+.porter-composer-pane .review-list label {display:flex;align-items:center;gap:.6rem;min-height:44px;min-width:0;margin:0;padding:.3rem 0;color:var(--text);font-weight:400;line-height:1.3;cursor:pointer}
+.review-list span {min-width:0;overflow-wrap:anywhere}
+.review-list input {width:1.2rem;height:1.2rem;flex:none;accent-color:var(--accent)}
 @media(max-width:33rem){
   .porter-transcript {scrollbar-gutter:auto}
   .porter-compose-row {align-items:stretch;flex-direction:column;gap:.48rem}
@@ -61,5 +98,5 @@
 }
 @media(forced-colors:active){
   .porter-chat {background-image:none;box-shadow:none;border-color:CanvasText}
-  .porter-chat,.porter-bubble,.porter-compose-row textarea {border:1px solid CanvasText}
+  .porter-chat,.porter-bubble,.porter-attached,.porter-compose-row textarea {border:1px solid CanvasText}
 }

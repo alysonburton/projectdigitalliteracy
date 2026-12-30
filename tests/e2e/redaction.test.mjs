@@ -3,8 +3,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { detect, layoutWords } from "../../src/frontend/src/redaction/detect.js";
+import { detect, detectInPicture, findPersonalDetails, layoutWords } from "../../src/frontend/src/redaction/detect.js";
 import { SAMPLE_SCREENSHOTS } from "../../src/frontend/src/redaction/fixtures.js";
+import { combineReadings, findUnread, flipColors, toWords } from "../../src/frontend/src/redaction/readPicture.js";
 import { COVER, checkRegion, pad, redactPixels } from "../../src/frontend/src/redaction/redact.js";
 import { createFakeReceiver, createSendGate, fingerprint } from "../../src/frontend/src/redaction/sendGate.js";
 
@@ -181,5 +182,90 @@ describe("end to end on the made-up package text", () => {
     assert.equal(gate.send(bytes).sent, true);
     assert.equal(helper.matches(bytes), true);
     assert.equal(helper.matches(new Uint8Array(original.data.buffer)), false);
+  });
+});
+
+// What a real picture adds: more kinds of details, and words the reader got wrong or missed.
+describe("personal details in a real picture", () => {
+  const coveredIn = (...lines) => findPersonalDetails(layoutWords(lines.map((text) => ({ text })), LAYOUT)).map((r) => `${r.kind}: ${r.text}`);
+
+  for (const [line, expected] of [
+    ["Dear Mrs. Lopez, you owe a fee", ["name: Lopez,"]],
+    ["hi maria, your parcel is late", ["name: maria,"]],
+    ["My name is Robert Hale and I need help", ["name: Robert Hale"]],
+    ["Your card ending in 4821 was charged $940.00", ["number: 4821"]],
+    ["Account number: 0048-2291-7736.", ["number: 0048-2291-7736."]],
+    ["SSN 123-45-6789", ["number: 123-45-6789"]],
+    ["730 118 is your Harbor Bank code.", ["code: 730 118"]],
+    ["G-482913 is your verification code", ["code: G-482913"]],
+    ["Ship to 48 Maple Grove Street, Dayton, OH 45402", ["address: 48 Maple Grove Street,", "address: 45402"]],
+    ["Date of birth: 04/12/1957", ["birthday: 04/12/1957"]],
+    ["Call +44 20 7946 0958 today", ["phone: +44 20 7946 0958"]],
+    ["maria.lopez©example.com", ["email: maria.lopez©example.com"]],
+    ["https://pay.example.invalid/?to=maria@example.com", ["email: https://pay.example.invalid/?to=maria@example.com"]],
+  ]) it(`covers: ${line}`, () => assert.deepEqual(coveredIn(line), expected));
+
+  for (const line of ["Dear Customer, act now", "Hi Grandma, it's me. I need $800 before 5 PM", "Pay $1.99 at https://parcelpoint.example.invalid/hold", "Ref: today"])
+    it(`leaves the clues in: ${line}`, () => assert.deepEqual(coveredIn(line), []));
+
+  it("covers a name everywhere once it knows it", () => {
+    assert.deepEqual(coveredIn("Hi Maria, pay now", "Thanks for confirming, Maria."), ["name: Maria,", "name: Maria."]);
+  });
+
+  it("covers both halves of a phone number that wraps, but not a stray digit above one", () => {
+    assert.deepEqual(coveredIn("Call (555) 010-", "4477 today"), ["phone: (555) 010-", "phone: 4477"]);
+    assert.deepEqual(coveredIn("5G 1", "(555) 010-2231"), ["phone: (555) 010-2231"]);
+  });
+
+  it("keeps the company part of a sender's address, and none of the learner's", () => {
+    const from = { text: "<billing@help.example>", line: 0, x: 100, y: 10, w: 220, h: 20, at: 180 };
+    const [region] = findPersonalDetails([from]);
+    assert.deepEqual([region.x, region.w], [100, 80]);
+    const to = { text: "to:", line: 0, x: 10, y: 10, w: 30, h: 20 };
+    assert.equal(findPersonalDetails([to, from])[0].w, 220);
+  });
+});
+
+describe("a picture the reader had trouble with", () => {
+  const word = (text, x, unreadable = false, line = 0) => ({ text, line, x, y: 10, w: 40, h: 20, unreadable });
+
+  it("covers a few unclear words and anything it couldn't read", () => {
+    const photo = { x: 0, y: 100, w: 50, h: 50 };
+    const result = detectInPicture([word("Pay", 0), word("the", 50), word("fee", 100), word("today", 150), word("q%7", 200, true)], [photo]);
+    assert.equal(result.ok, true);
+    assert.deepEqual(result.regions.map((r) => r.kind), ["unclear", "unread"]);
+  });
+
+  it("stops when too much is unclear, or there's hardly any writing", () => {
+    const mostly = [word("Pay", 0), word("the", 50), word("fee", 100), word("xx", 150, true), word("yy", 200, true)];
+    assert.deepEqual(detectInPicture(mostly), { ok: false, reason: "unreadable" });
+    assert.deepEqual(detectInPicture([word("Pay", 0)]), { ok: false, reason: "no-text" });
+  });
+
+  it("adds words only the second reading found, without repeating the rest", () => {
+    const both = combineReadings([word("Pay", 0), word("~~", 50, true)], [word("Pay", 0), word("now", 50), word("Maria", 200)]);
+    assert.deepEqual(both.map((w) => w.text), ["Pay", "now", "Maria"]);
+  });
+
+  it("keeps every word box inside the picture", () => {
+    const row = { words: [{ text: "hi", confidence: 90, bbox: { x0: -2, y0: 1, x1: 30, y1: 12 } }, { text: " ", confidence: 9, bbox: { x0: 0, y0: 0, x1: 5, y1: 5 } }] };
+    const words = toWords([{ paragraphs: [{ lines: [row] }] }], 20, 10);
+    assert.deepEqual(words.map(({ x, y, w, h }) => ({ x, y, w, h })), [{ x: 0, y: 1, w: 20, h: 9 }]);
+  });
+
+  it("finds a busy spot with no words, and ignores plain color and a straight line", () => {
+    const image = { width: 200, height: 200, data: new Uint8ClampedArray(200 * 200 * 4).fill(255) };
+    const paint = (x, y, v) => image.data.set([v, v, v, 255], (y * 200 + x) * 4);
+    for (let x = 0; x < 200; x++) for (let y = 20; y < 22; y++) paint(x, y, 0);
+    assert.deepEqual(findUnread(image, []), []);
+    for (let y = 100; y < 150; y++) for (let x = 60; x < 140; x++) paint(x, y, ((x >> 1) + (y >> 1)) % 2 ? 200 : 255);
+    const [spot, ...more] = findUnread(image, []);
+    assert.equal(more.length, 0);
+    assert.ok(spot.x <= 64 && spot.y <= 104 && spot.x + spot.w >= 136 && spot.y + spot.h >= 144);
+    assert.deepEqual(findUnread(image, [{ x: 60, y: 100, w: 80, h: 50 }]), []);
+  });
+
+  it("flips white writing on a colored bubble to black on white", () => {
+    assert.deepEqual([...flipColors([255, 255, 255, 255, 52, 199, 89, 255])], [0, 0, 0, 255, 255, 255, 255, 255]);
   });
 });
