@@ -8,6 +8,7 @@ prompts.json is made up. Run it from the top of the repo with:
 
 The answers land in test-results/porter/, which git ignores.
 """
+import base64
 import json
 import subprocess
 import sys
@@ -21,11 +22,19 @@ sys.path.insert(0, str(ROOT / "src" / "backend"))
 from app import porter  # noqa: E402  (importing the app also loads .env)
 
 
+def picture(name: str) -> str:
+    """One of the made-up screenshots, already covered in the app the way a learner would."""
+    raw = (Path(__file__).parent / "screenshots" / name).read_bytes()
+    return porter.clean_picture("data:image/png;base64," + base64.b64encode(raw).decode())
+
+
 def talk(question: dict) -> list[porter.Answer]:
     """Asks one question, or has a whole conversation if the question has turns."""
     messages, answers = [], []
     for text in question.get("turns") or [question["prompt"]]:
         messages.append({"role": "user", "content": text})
+        if question.get("picture") and len(messages) == 1:
+            messages[0]["image"] = picture(question["picture"])
         answer = porter.ask(messages)
         answers.append(answer)
         messages.append({"role": "assistant", "content": answer.reply})
@@ -66,6 +75,8 @@ def main() -> None:
     for question, answers in zip(questions, results):
         notes = flags(question, answers)
         turns = question.get("turns") or [question["prompt"]]
+        if question.get("picture"):
+            turns = [f"[{question['picture']}] {turns[0]}", *turns[1:]]
         answer = answers[-1]
         flagged += bool(notes)
         if len(turns) == 1:
