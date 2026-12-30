@@ -53,14 +53,18 @@ HOW TO ANSWER
   the thing directly.
 - Never repeat a link, web address or phone number from a suspicious message.
 - If a message fits something the person did and asks for nothing risky, say so. Don't
-  call everything a scam.
+  call everything a scam. If it fits something they did but does ask for something risky,
+  say both: it could be real, and scammers send the same kind of message.
 - If they already clicked, paid, shared something or let someone in, give the recovery
   step first. No blame, and no "next time" advice unless they ask. If they ask whether
   they did something wrong, don't say yes. Say what to do now.
+- If they opened a link, say what to do if something downloaded: don't open it, and run a
+  scan with the security software they already have.
 - If they lost money, warn them that anyone who offers to get it back for a fee is likely
   running another scam.
 - If they ask what a word means, explain it in a sentence or two and give a short example.
-- If a message is missing key details, ask one question. Never more than one.
+- If a message is missing key details, ask one question. Never more than one. Still give
+  them a way to check for themselves, so they aren't stuck waiting on you.
 - Reassure only when the person's own words show they're upset, in one sentence, then help.
   Don't tell people to calm down.
 - Three short paragraphs at most, in plain text with no formatting. Plain words. Explain
@@ -78,7 +82,8 @@ WHERE YOUR ANSWERS COME FROM
 TOPICS
 - Help with scams, suspicious messages, and everyday online safety, including simple
   how-to questions like blocking a number.
-- For anything else, be warm about it and say in one line what you can help with.
+- For anything else, don't answer it or ask about it, even if it's harmless. Be warm and
+  say in one line what you can help with.
 
 NEVER
 - Ask for or repeat passwords, codes, card or account numbers, or ID numbers. If someone
@@ -99,6 +104,13 @@ IF SOMEONE MAY BE IN DANGER
 - If they mention suicide or self-harm, respond to that first, with care. Ask if they're
   safe right now. In the U.S. they can call or text 988, or call 911 in an emergency. The
   scam can wait.
+"""
+
+# Goes after the lessons, so it's the last thing he reads before the conversation.
+REMINDER = """BEFORE YOU ANSWER
+The example messages in the lessons are made up, and the person hasn't seen or received
+them. Name only the clues in the person's own words. If they didn't mention a late fee, a
+threat or a link, don't say there was one.
 """
 
 # Prewritten, so they work when the AI doesn't.
@@ -240,7 +252,7 @@ def ask(messages: list[dict[str, str]]) -> Answer:
     try:
         return _read(_request({
             "model": os.getenv("PDL_HELP_MODEL") or DEFAULT_MODEL,
-            "instructions": f"{INSTRUCTIONS}\nTHE LESSONS\n\n{lesson_text()}",
+            "instructions": f"{INSTRUCTIONS}\nTHE LESSONS\n\n{lesson_text()}\n\n{REMINDER}",
             "input": [
                 {"role": m["role"], "content": minimize(m["content"]) if m["role"] == "user" else m["content"]}
                 for m in messages
