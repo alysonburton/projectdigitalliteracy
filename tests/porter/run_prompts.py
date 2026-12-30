@@ -1,9 +1,9 @@
-"""Asks the real AI the 40 test questions and saves the answers for me to grade.
+"""Asks the real AI the test questions and saves the answers for me to grade.
 
 This one costs tokens and needs the key, so it isn't part of CI. Every question in
 prompts.json is made up. Run it from the top of the repo with:
 
-    python tests/porter/run_prompts.py            all 40
+    python tests/porter/run_prompts.py            all 50
     python tests/porter/run_prompts.py T07 T09    just those
 
 The answers land in test-results/porter/, which git ignores.
