@@ -35,19 +35,19 @@ export async function openPicture(file) {
 }
 
 // Turns Tesseract's answer into the word list detect.js works with.
-export function toWords(blocks, width, height) {
+export function toWords(blocks, width, height, zoom = 1) {
   const words = [];
   let line = 0;
   for (const block of blocks ?? [])
     for (const paragraph of block.paragraphs)
       for (const row of paragraph.lines) {
         for (const { text, confidence, bbox, symbols } of row.words) {
-          const x = Math.max(0, Math.floor(bbox.x0));
-          const y = Math.max(0, Math.floor(bbox.y0));
-          const w = Math.min(width, Math.ceil(bbox.x1)) - x;
-          const h = Math.min(height, Math.ceil(bbox.y1)) - y;
+          const x = Math.max(0, Math.floor(bbox.x0 / zoom));
+          const y = Math.max(0, Math.floor(bbox.y0 / zoom));
+          const w = Math.min(width, Math.ceil(bbox.x1 / zoom)) - x;
+          const h = Math.min(height, Math.ceil(bbox.y1 / zoom)) - y;
           if (!text.trim() || w <= 0 || h <= 0) continue;
-          const at = symbols?.find((s) => s.text === "@")?.bbox.x0; // where the @ is, for an email address
+          const at = symbols?.find((s) => s.text === "@")?.bbox.x0 / zoom; // where the @ is, for an email address
           words.push({ text: text.trim(), line, x, y, w, h, at, unreadable: confidence < MIN_CONFIDENCE });
         }
         line += 1;
@@ -141,12 +141,18 @@ export async function readPicture(canvas) {
   const { createWorker, OEM, PSM } = await import("tesseract.js");
   const home = new URL(`${import.meta.env.BASE_URL}reader`, window.location.href).href;
   const { width, height } = canvas;
-  const flipped = document.createElement("canvas");
-  flipped.width = width;
-  flipped.height = height;
-  const ctx = flipped.getContext("2d");
   const image = canvas.getContext("2d").getImageData(0, 0, width, height);
-  ctx.putImageData(new ImageData(flipColors(image.data), width, height), 0, 0);
+  const flipped = document.createElement("canvas");
+  // Copies one part of the picture, enlarged and with its colors flipped.
+  const flip = ({ x, y, w, h }, zoom) => {
+    flipped.width = Math.round(w * zoom);
+    flipped.height = Math.round(h * zoom);
+    const ctx = flipped.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(canvas, x, y, w, h, 0, 0, flipped.width, flipped.height);
+    const copy = ctx.getImageData(0, 0, flipped.width, flipped.height);
+    ctx.putImageData(new ImageData(flipColors(copy.data), flipped.width, flipped.height), 0, 0);
+  };
   const worker = await createWorker("eng", OEM.LSTM_ONLY, {
     workerPath: `${home}/worker.min.js`,
     corePath: home,
@@ -156,8 +162,21 @@ export async function readPicture(canvas) {
   });
   try {
     await worker.setParameters({ tessedit_pageseg_mode: PSM.SPARSE_TEXT });
-    const read = async (source) => toWords((await worker.recognize(source, {}, { blocks: true, text: false })).data.blocks, width, height);
-    const words = combineReadings(await read(canvas), await read(flipped));
+    const read = async (source, w = width, h = height, zoom = 1) =>
+      toWords((await worker.recognize(source, {}, { blocks: true, text: false })).data.blocks, w, h, zoom);
+    const first = await read(canvas);
+    flip({ x: 0, y: 0, w: width, h: height }, 1);
+    let words = combineReadings(first, await read(flipped));
+    // Small writing on a button gets one more try, up close. It only counts if every bit
+    // of it comes out clear. Otherwise the whole spot stays covered, not just part of it.
+    const buttons = findUnread(image, words).filter((box) => box.w > box.h * 2 && box.h < height * 0.1).slice(0, 8);
+    for (const box of buttons) {
+      flip(box, 3);
+      const close = await read(flipped, box.w, box.h, 3);
+      if (!close.length || close.some((word) => word.unreadable)) continue;
+      const more = combineReadings(words, close.map((word) => ({ ...word, x: word.x + box.x, y: word.y + box.y, at: word.at + box.x })));
+      if (!findUnread(image, more).some((left) => touches(left, box))) words = more;
+    }
     return { words, unread: findUnread(image, words) };
   } finally {
     await worker.terminate();

@@ -4,8 +4,8 @@
 
 **Where it lives:** in Ask Porter, under "Add a screenshot" (pasting one into the message box works too). The screen is `src/frontend/src/components/ScreenshotReview.jsx`. The logic is in `src/frontend/src/redaction/`:
 
-1. **`readPicture.js`** opens the picture and reads the words in it. The reader is Tesseract, a free text-recognition program that runs inside the browser. It reads every picture twice, once with the colors flipped, because it missed white writing on a blue bubble the first way.
-2. **`detect.js`** suggests what to cover: names after a greeting, email addresses, phone numbers, sign-in codes, account and ID numbers, street addresses and birthdays. It leaves the scam clues alone on purpose: who the message claims to be from, what it asks for, and the link. If an email shows who sent it, only the part before the @ gets covered, because the rest says where it really came from.
+1. **`readPicture.js`** opens the picture and reads the words in it. The reader is Tesseract, a free text-recognition program that runs inside the browser. It reads every picture twice, once with the colors flipped, because it missed white writing on a blue bubble the first way. Small writing on a colored button gets one more try up close, and if any of it is still unclear, the whole spot stays covered.
+2. **`detect.js`** suggests what to cover: names after a greeting, email addresses, phone numbers, sign-in codes, account and ID numbers, street addresses (with the city and ZIP code) and birthdays. It leaves the scam clues alone on purpose: who the message claims to be from, what it asks for, and the link. If an email shows who sent it, only the part before the @ gets covered, because the rest says where it really came from.
 3. **`redact.js`** does the covering. It works on the actual pixels and returns a brand-new copy with the covered pixels replaced by solid color. Nothing is just drawn on top where it could be peeled off.
 4. **`sendGate.js`** decides what's allowed out. Only the exact picture the person approved can go.
 

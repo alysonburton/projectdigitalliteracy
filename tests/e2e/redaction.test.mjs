@@ -198,7 +198,7 @@ describe("personal details in a real picture", () => {
     ["SSN 123-45-6789", ["number: 123-45-6789"]],
     ["730 118 is your Harbor Bank code.", ["code: 730 118"]],
     ["G-482913 is your verification code", ["code: G-482913"]],
-    ["Ship to 48 Maple Grove Street, Dayton, OH 45402", ["address: 48 Maple Grove Street,", "address: 45402"]],
+    ["Ship to 48 Maple Grove Street, Dayton, OH 45402", ["address: 48 Maple Grove Street,", "address: Dayton, OH 45402"]],
     ["Date of birth: 04/12/1957", ["birthday: 04/12/1957"]],
     ["Call +44 20 7946 0958 today", ["phone: +44 20 7946 0958"]],
     ["maria.lopez©example.com", ["email: maria.lopez©example.com"]],

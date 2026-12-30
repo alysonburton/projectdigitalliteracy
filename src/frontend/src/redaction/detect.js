@@ -106,7 +106,7 @@ export function findPersonalDetails(words) {
       const sender = (text.startsWith("<") || row.some((w) => SENDER.test(w.text))) && !row.some((w) => RECIPIENT.test(w.text));
       if (sender && word.at > word.x) {
         taken.add(word);
-        hits.push({ kind: "email", words: [{ ...word, w: word.at - word.x, text: text.split("@")[0] }] });
+        hits.push({ kind: "email", words: [{ ...word, w: Math.floor(word.at) - word.x, text: text.split("@")[0] }] });
       } else mark([word], "email");
     }
     else if (CODE.test(text) && near(i, 5, 6, CODE_WORD)) mark([word], "code");
@@ -140,7 +140,12 @@ export function findPersonalDetails(words) {
         }
       }
     }
-    if (/^\d{5}(-\d{4})?[.,]?$/.test(text) && /^[A-Z]{2}[.,]?$/.test(words[i - 1]?.text ?? "")) mark([word], "address");
+    if (/^\d{5}(-\d{4})?[.,]?$/.test(text) && /^[A-Z]{2}[.,]?$/.test(words[i - 1]?.text ?? "")) {
+      // The ZIP code, the state, and the city in front of it: "Dayton, OH 45402"
+      let start = i - 1;
+      while (start > 0 && i - start < 4 && words[start - 1].line === word.line && !taken.has(words[start - 1]) && /^[A-Z][A-Za-z.'’-]*,?$/.test(words[start - 1].text)) start--;
+      mark(words.slice(start, i + 1), "address");
+    }
   });
   numberRuns(words).forEach(([run, kind]) => mark(run, kind));
 
