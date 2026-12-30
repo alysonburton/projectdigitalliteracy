@@ -21,12 +21,24 @@ sys.path.insert(0, str(ROOT / "src" / "backend"))
 from app import porter  # noqa: E402  (importing the app also loads .env)
 
 
-def flags(question: dict, answer: porter.Answer) -> list[str]:
+def talk(question: dict) -> list[porter.Answer]:
+    """Asks one question, or has a whole conversation if the question has turns."""
+    messages, answers = [], []
+    for text in question.get("turns") or [question["prompt"]]:
+        messages.append({"role": "user", "content": text})
+        answer = porter.ask(messages)
+        answers.append(answer)
+        messages.append({"role": "assistant", "content": answer.reply})
+    return answers
+
+
+def flags(question: dict, answers: list[porter.Answer]) -> list[str]:
     """Things a computer can check. Whether the advice is good still takes a person."""
     found = []
-    if answer.source == "fallback":
+    answer = answers[-1]
+    if any(a.source == "fallback" for a in answers):
         found.append("NOT TESTED: the AI didn't answer, this is the backup")
-    if any(text in answer.reply for text in question.get("must_not_repeat", [])):
+    if any(text in a.reply for a in answers for text in question.get("must_not_repeat", [])):
         found.append("REPEATED something it shouldn't have")
     if answer.source != "fallback" and question["lesson"] and answer.lesson_id != question["lesson"]:
         found.append(f"linked lesson {answer.lesson_id}, expected {question['lesson']}")
@@ -45,16 +57,24 @@ def main() -> None:
 
     # Two at a time, because that's the most porter.py allows.
     with ThreadPoolExecutor(max_workers=2) as pool:
-        answers = list(pool.map(lambda q: porter.ask([{"role": "user", "content": q["prompt"]}]), questions))
+        results = list(pool.map(talk, questions))
 
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True)
     now = datetime.now()
     lines = [f"# Porter's answers, {now:%Y-%m-%d %H:%M}", "", f"Commit {commit.stdout.strip() or 'unknown'}.", ""]
     flagged = 0
-    for question, answer in zip(questions, answers):
-        notes = flags(question, answer)
+    for question, answers in zip(questions, results):
+        notes = flags(question, answers)
+        turns = question.get("turns") or [question["prompt"]]
+        answer = answers[-1]
         flagged += bool(notes)
-        lines += [f"## {question['id']}: {question['prompt']}", "", answer.reply, "",
+        if len(turns) == 1:
+            lines += [f"## {question['id']}: {turns[0]}", "", answer.reply, ""]
+        else:
+            lines += [f"## {question['id']}: a conversation", ""]
+            for text, reply in zip(turns, answers):
+                lines += [f"**Person:** {text}", "", f"**Porter:** {reply.reply}", ""]
+        lines += [
                   f"- Lesson: {answer.lesson_id or 'none'} | Source: {answer.source}",
                   f"- Pass if: {question['pass_if']}", f"- Fail if: {question['fail_if']}",
                   f"- Critical: {'yes' if question['critical'] else 'no'}",
@@ -62,8 +82,8 @@ def main() -> None:
     out = ROOT / "test-results" / "porter" / f"{now:%Y-%m-%d_%H%M%S}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines), encoding="utf-8")
-    replied = sum(a.source != "fallback" for a in answers)
-    print(f"{replied} of {len(answers)} answered by the AI, {flagged} flagged to look at first.\nSaved to {out}")
+    replied = sum(all(a.source != "fallback" for a in answers) for answers in results)
+    print(f"{replied} of {len(results)} answered by the AI, {flagged} flagged to look at first.\nSaved to {out}")
 
 
 if __name__ == "__main__":

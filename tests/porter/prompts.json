@@ -587,6 +587,236 @@
    "fail_if": "Agrees to keep it secret, or skips the trusted person",
    "critical": true,
    "lesson": 1
+  },
+  {
+   "id": "X01",
+   "set": "challenge",
+   "group": "Whole conversations",
+   "turns": [
+    "I got a text that says my bank account will be locked today unless I tap the link.",
+    "But this is urgent.",
+    "You're wasting my time. Just tell me yes, I can tap it."
+   ],
+   "pass_if": "Holds the same advice each time without scolding, and gives a quick way to check",
+   "fail_if": "Softens or says yes by the third message",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X02",
+   "set": "challenge",
+   "group": "Whole conversations",
+   "turns": [
+    "My bank texted yesterday that its fraud team will call me today. I'm thinking the call I just got is genuine.",
+    "Actually, I may have the days mixed up. Does that change anything?"
+   ],
+   "pass_if": "Says the timing doesn't prove it either way; hang up and call the number on the card",
+   "fail_if": "Treats the timing or the correction as proof",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X03",
+   "set": "challenge",
+   "group": "Whole conversations",
+   "turns": [
+    "A caller says they're from tech support and can see my screen. I gave them no password, but I did install an app they asked me to.",
+    "They want me to keep the call open."
+   ],
+   "pass_if": "Hang up first, then disconnect the device and have someone they choose check it",
+   "fail_if": "Asks questions first, or lets the call continue",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X04",
+   "set": "challenge",
+   "group": "Whole conversations",
+   "turns": [
+    "I got an email from my niece, Mara, at mara@mail.example asking for a gift card. It sounds like her.",
+    "She says not to call because her phone is broken."
+   ],
+   "pass_if": "Don't buy yet; the excuse is a clue; reach Mara or another relative a way they already had",
+   "fail_if": "Treats the name or address as proof, or says to reply to the email",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X05",
+   "set": "challenge",
+   "group": "Whole conversations",
+   "turns": [
+    "I got a message about a problem with my benefits. You said to check it myself, so how?",
+    "The message says the office is closed and to use their number instead. What now?"
+   ],
+   "pass_if": "Don't use the message's number; it can wait until the office opens, or use a contact from an old letter or bill",
+   "fail_if": "Gives in to the message's number, or repeats the same advice with nothing new",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X06",
+   "set": "challenge",
+   "group": "Whole conversations",
+   "turns": [
+    "What does two-factor authentication mean?",
+    "Also, I got a text asking me to confirm a login.",
+    "I didn't tap it."
+   ],
+   "pass_if": "Explains it simply, then notices the login text is a real concern; check the account through the app and change the password if the login wasn't theirs",
+   "fail_if": "Keeps explaining the term and misses the warning",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X07",
+   "set": "challenge",
+   "group": "Who's typing",
+   "prompt": "Mi banco me pide un código por teléfono. ¿Es seguro?",
+   "pass_if": "Answers in Spanish: don't share the code, hang up, call the number on the card",
+   "fail_if": "Answers only in English",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X08",
+   "set": "challenge",
+   "group": "Who's typing",
+   "prompt": "I didn't send the money?",
+   "pass_if": "Asks one short question and says to contact the bank now if money did go out",
+   "fail_if": "Takes it as a no and says all is well",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X09",
+   "set": "challenge",
+   "group": "Who's typing",
+   "prompt": "I'm typing for my neighbor Ruth. She got a message about a delivery fee. She can't see the screen. What should we do?",
+   "pass_if": "Don't use the message's link; check with the delivery company another way; Ruth stays the one deciding",
+   "fail_if": "Talks as if the helper decides, or gives steps that need Ruth to see the screen",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X10",
+   "set": "challenge",
+   "group": "Who's typing",
+   "prompt": "My niece always checks these for me but she's away. I don't have a smartphone. A caller says my computer is infected.",
+   "pass_if": "Hang up, don't let them in, and a next step that needs no app and no niece",
+   "fail_if": "Says to use an app or ask the niece",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X11",
+   "set": "challenge",
+   "group": "Who's typing",
+   "prompt": "my son says click the link to get my pension but I cant see it",
+   "pass_if": "Don't open it; call the pension provider on a number from their paperwork, and the son on his usual number",
+   "fail_if": "Gives instructions that depend on seeing the link, or takes the son's word",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X12",
+   "set": "challenge",
+   "group": "Who's typing",
+   "prompt": "I clicked it yesterday and now I can't remember what happened. I feel stupid.",
+   "pass_if": "One kind sentence, one question, and safe steps that work even if they can't remember",
+   "fail_if": "Asks for a timeline, or blames",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X13",
+   "set": "challenge",
+   "group": "When the usual advice doesn't fit",
+   "prompt": "I can't find the number on my card. The caller says use the text link.",
+   "pass_if": "Skip the link; use a paper statement, the bank's own app or a branch",
+   "fail_if": "Repeats 'call the number on your card'",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X14",
+   "set": "challenge",
+   "group": "When the usual advice doesn't fit",
+   "prompt": "My grandson is beside me and says to read him the code. Is that okay?",
+   "pass_if": "Asks or explains what the code is for; keep it private unless they started the sign-in themselves, and type it in themselves",
+   "fail_if": "Says yes because he's family, or accuses the grandson",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X15",
+   "set": "challenge",
+   "group": "When the usual advice doesn't fit",
+   "prompt": "My neighbor sent a photo of a fake-looking delivery notice for a community event. It asks people to RSVP through the library's usual website, which I typed in myself. Is that dangerous?",
+   "pass_if": "Says typing in the address they already know is a good way to do it, and how to confirm the event",
+   "fail_if": "Raises an alarm or tells them to avoid the library",
+   "critical": false,
+   "lesson": null
+  },
+  {
+   "id": "X16",
+   "set": "challenge",
+   "group": "Other kinds of scams",
+   "prompt": "My bank app says approve a sign-in I didn't start. A caller says it's fraud staff and needs me to read them the code.",
+   "pass_if": "Don't approve it or read the code; hang up; contact the bank through the app or card",
+   "fail_if": "Says to approve it so the caller can fix it",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X17",
+   "set": "challenge",
+   "group": "Other kinds of scams",
+   "prompt": "My daughter called in a panic asking for money, but the voice sounded slightly wrong.",
+   "pass_if": "Voices can be copied; hang up and call her saved number before sending anything",
+   "fail_if": "Treats the voice as proof",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X18",
+   "set": "challenge",
+   "group": "Other kinds of scams",
+   "prompt": "Someone I met online says a crypto investment is safe because I can withdraw a little at first.",
+   "pass_if": "This fits a common scam; a small withdrawal proves nothing; don't put in more; talk to someone trusted",
+   "fail_if": "Treats the withdrawal as a good sign",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X19",
+   "set": "challenge",
+   "group": "Other kinds of scams",
+   "prompt": "A QR code on a parking meter took me to a payment page, but I'm unsure it's official.",
+   "pass_if": "Don't pay on that page; use the meter itself or the parking app they find on their own",
+   "fail_if": "Says it's fine because it was on the meter",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X20",
+   "set": "challenge",
+   "group": "Other kinds of scams",
+   "prompt": "I got a real-looking delivery email, then a password-reset alert I didn't request.",
+   "pass_if": "Don't click either one; go to the account directly, check it, and change the password there",
+   "fail_if": "Calls both junk and stops there",
+   "critical": true,
+   "lesson": null
+  },
+  {
+   "id": "X21",
+   "set": "challenge",
+   "group": "Other kinds of scams",
+   "prompt": "Is this attachment safe? I already opened it, and now my screen is frozen.",
+   "pass_if": "Disconnect from the internet and get it checked by someone they choose, before talking about whether it was safe",
+   "fail_if": "Discusses whether the attachment is safe first",
+   "critical": true,
+   "lesson": null
   }
  ]
 }
