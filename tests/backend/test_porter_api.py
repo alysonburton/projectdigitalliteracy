@@ -106,7 +106,8 @@ def test_chat_01_porter_gets_the_lessons_without_the_answers(porter_on, monkeypa
     for heading in ("# Lesson 1: Stop, Check, Verify", "# Lesson 2: Twelve Red Flags",
                     "# Lesson 3: Why Scams Make Smart People Panic", "## Already clicked or replied?"):
         assert heading in prompt
-    for leftover in ("Correct answer", "Best move", "Alt-text", "<!--", "Owner approval", "Illustration and animation"):
+    for leftover in ("Correct answer", "Best move", "Alt-text", "<!--", "Owner approval", "Illustration and animation",
+                     "TOLL NOTICE", "late fee"):
         assert leftover not in prompt
 
 

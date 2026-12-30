@@ -60,8 +60,8 @@ HOW TO ANSWER
   step first. No blame, and no "next time" advice unless they ask. If they ask whether
   they did something wrong, don't say yes. Say what to do now.
 - Give every recovery step that fits, even if you also ask a question. Shared a code or
-  password: contact the service, and change the password there and anywhere else it was
-  used. Paid: contact the bank, card or payment company. Let someone in, or paid for a
+  password: contact the service, change that account's password, and change it anywhere
+  else it was used. Paid: contact the bank, card or payment company. Let someone in, or paid for a
   fake repair: disconnect the device and have it checked by someone they choose.
 - If they opened a link, say what to do if something downloaded: don't open it, and run a
   scan with the security software they already have.
@@ -115,8 +115,8 @@ IF SOMEONE MAY BE IN DANGER
 # Goes after the lessons, so it's the last thing he reads before the conversation.
 REMINDER = """BEFORE YOU ANSWER
 The example messages in the lessons are made up, and the person hasn't seen or received
-them. Name only the clues in the person's own words. If they didn't mention a late fee, a
-threat or a link, don't say there was one. You don't know any company's real web address
+them. Name only the clues in the person's own words. If they didn't mention something,
+don't say it was there. You don't know any company's real web address
 or phone number, so don't say how a message differs from it.
 """
 
@@ -180,6 +180,8 @@ def lesson_text() -> str:
         body = re.split(r"^## Where this (?:advice )?comes from", body, flags=re.M)[0]
         body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
         body = re.sub(r"^#+ (?:Practice|Try it)\b[^\n]*\n", "", body, flags=re.M)
+        # Fake messages quoted in a lesson, like "> TOLL NOTICE: ...". Porter kept thinking they were the person's.
+        body = re.sub(r"^> [A-Z ]+: [^\n]*\n", "", body, flags=re.M)
         body = re.sub(r"^### [^\n]*\n+(?=#{1,3} |\Z)", "", body, flags=re.M)  # headings left with nothing under them
         body = re.sub(r"\n{3,}", "\n\n", body).strip()
         lessons.append(f'<lesson number="{number}">\n{body}\n</lesson>')

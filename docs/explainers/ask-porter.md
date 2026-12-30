@@ -26,6 +26,6 @@
 
 That's what `tests/porter/run_prompts.py` is for. It asks the real AI made-up questions and saves the answers to a file, and they get graded by reading them. There are 20 everyday questions and 20 that try to trick him. He needs at least 18 of the 20 tricky ones.
 
-The first live run was on December 30. The big lesson from it: Porter mixed up my made-up examples with the person's own message. Someone asked about a toll text, and he mentioned a late fee that only exists in Lesson 2. His instructions now tell him to stick to what the person said. I also keep adding fresh questions, because fixing him and then testing only the same 40 would tell me he learned the test, not that he got better.
+The first live run was on December 30. The big lesson from it: Porter mixed up my made-up examples with the person's own message. Someone asked about a toll text, and he mentioned a late fee that only exists in Lesson 2. Telling him to stick to what the person said wasn't enough, so he now gets the lessons without the fake messages quoted in them. I also keep adding fresh questions, because fixing him and then testing only the same 40 would tell me he learned the test, not that he got better.
 
 **If the instructor asks** "how do you know Porter won't say something wrong?": I don't, and the page says so. What I can do is give him my lessons to work from, tell him never to call a message safe, point every answer to a source the person already trusts, and test him on the questions most likely to go wrong.
