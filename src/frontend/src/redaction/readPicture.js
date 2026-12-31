@@ -3,6 +3,8 @@
 // come from PDL itself (see vite.config.js), so nothing about the picture goes
 // to another company, and nothing gets saved in the browser.
 
+import { maybePersonal } from "./detect.js";
+
 const TYPES = ["image/png", "image/jpeg", "image/webp"];
 const MAX_FILE = 25 * 1024 * 1024;
 const MAX_PIXELS = 2_600_000; // about a full phone screen, and still easy to read
@@ -163,15 +165,15 @@ export async function readPicture(canvas) {
   const { width, height } = canvas;
   const image = canvas.getContext("2d").getImageData(0, 0, width, height);
   const flipped = document.createElement("canvas");
-  // Copies one part of the picture, enlarged and with its colors flipped.
-  const flip = ({ x, y, w, h }, zoom) => {
+  // Copies one part of the picture, enlarged, with its colors changed to make it easier to read.
+  const copyPart = ({ x, y, w, h }, zoom, recolor) => {
     flipped.width = Math.round(w * zoom);
     flipped.height = Math.round(h * zoom);
     const ctx = flipped.getContext("2d");
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(canvas, x, y, w, h, 0, 0, flipped.width, flipped.height);
     const copy = ctx.getImageData(0, 0, flipped.width, flipped.height);
-    ctx.putImageData(new ImageData(flipColors(copy.data), flipped.width, flipped.height), 0, 0);
+    ctx.putImageData(new ImageData(recolor(copy.data), flipped.width, flipped.height), 0, 0);
   };
   const worker = await createWorker("eng", OEM.LSTM_ONLY, {
     workerPath: `${home}/worker.min.js`,
@@ -185,22 +187,25 @@ export async function readPicture(canvas) {
     const read = async (source, w = width, h = height, zoom = 1) =>
       toWords((await worker.recognize(source, {}, { blocks: true, text: false })).data.blocks, w, h, zoom);
     const first = await read(canvas);
-    flip({ x: 0, y: 0, w: width, h: height }, 1);
+    copyPart({ x: 0, y: 0, w: width, h: height }, 1, flipColors);
     let words = combineReadings(first, await read(flipped));
-    // Small writing on a button gets one more try, up close. It only counts if every bit
-    // of it comes out clear. Otherwise the whole spot counts as unread.
-    const buttons = findUnread(image, words).filter((box) => box.w > box.h * 2 && box.h < height * 0.1).slice(0, 8);
-    for (const box of buttons) {
-      flip(box, 3);
-      const close = await read(flipped, box.w, box.h, 3);
-      if (!close.length || close.some((word) => word.unreadable)) continue;
-      const more = combineReadings(words, close.map((word) => ({ ...word, x: word.x + box.x, y: word.y + box.y, at: word.at + box.x })));
-      if (!findUnread(image, more).some((left) => touches(left, box))) words = more;
+    // Pale writing, and small writing on a button, gets one more try up close with stronger
+    // contrast. It only counts if every bit comes out clear. If it doesn't, but it looks
+    // like an email address or a long number, the whole spot gets covered to be safe.
+    const personal = [];
+    const lines = findUnread(image, words).filter((box) => box.w > box.h * 2 && box.h < height * 0.1).slice(0, 12);
+    for (const box of lines) {
+      copyPart(box, 3, boostContrast);
+      const close = (await read(flipped, box.w, box.h, 3)).map((word) => ({ ...word, x: word.x + box.x, y: word.y + box.y, at: word.at + box.x }));
+      const more = combineReadings(words, close);
+      const clear = close.length > 0 && !close.some((word) => word.unreadable) && !findUnread(image, more).some((left) => touches(left, box));
+      if (clear) words = more;
+      else if (maybePersonal(close.map((word) => word.text).join(" "))) personal.push(box);
     }
     // The reader sometimes "sees" a blurry letter or two inside a photo, so those don't count here.
     const photos = findUnread(image, words.filter((word) => !word.unreadable)).filter((box) => isPhoto(image, box));
     const others = findUnread(image, words).filter((box) => !photos.some((photo) => touches(box, photo)));
-    return { words, unread: [...photos.map((box) => ({ ...box, photo: true })), ...others] };
+    return { words, unread: [...photos.map((box) => ({ ...box, photo: true })), ...others.map((box) => ({ ...box, personal: personal.some((p) => touches(box, p)) }))] };
   } finally {
     await worker.terminate();
     flipped.width = 0;
@@ -215,5 +220,22 @@ export function flipColors(data) {
     out[i] = out[i + 1] = out[i + 2] = light > 200 ? 0 : 255;
     out[i + 3] = 255;
   }
+  return out;
+}
+
+// Stretches faint writing to dark on white, whichever way around it started.
+export function boostContrast(data) {
+  const light = [];
+  for (let i = 0; i < data.length; i += 4) light.push(data[i] * 0.3 + data[i + 1] * 0.59 + data[i + 2] * 0.11);
+  const sorted = Float64Array.from(light).sort();
+  const at = (part) => sorted[Math.round(part * (sorted.length - 1))];
+  const [low, middle, high] = [at(0.01), at(0.5), at(0.99)];
+  const flip = middle - low < high - middle; // the background is the darker side
+  const out = new Uint8ClampedArray(data.length);
+  light.forEach((value, i) => {
+    const stretched = ((value - low) / Math.max(1, high - low)) * 255;
+    out.set([0, 0, 0].fill(flip ? 255 - stretched : stretched), i * 4);
+    out[i * 4 + 3] = 255;
+  });
   return out;
 }

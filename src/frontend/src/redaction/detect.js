@@ -23,6 +23,7 @@ const CODE = /^[^\w]*([A-Z]{1,2}-)?\d{4,8}[^\w]*$/;
 const HALF_CODE = /^\d{3}[^\w]*$/;
 const NUMBER_LABEL = /^[^\w]*(account|acct|card|member|policy|case|claim|order|tracking|invoice|reference|ref|ssn|routing|id|ending)\b/i;
 const MASKED = /^[*•·xX#.…]{2,}-?\d{2,6}[^\w]*$/;
+const PHONE = /^\W*(1\D)?\d{3}[-.]\d{3}[-.]\d{4}\W*$/; // the number rules below pick these up
 const BIRTH_WORD = /^[^\w]*(born|birth|birthday|birthdate|dob)\b/i;
 const DATE = /^\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4}[^\w]*$/;
 const STREET = /^(st|street|ave|avenue|rd|road|dr|drive|ln|lane|blvd|boulevard|ct|court|way|pl|place|ter|terrace|cir|circle|hwy|highway|pkwy|parkway)[.,]*$/i;
@@ -112,7 +113,7 @@ export function findPersonalDetails(words) {
     else if (CODE.test(text) && near(i, 5, 6, CODE_WORD)) mark([word], "code");
     else if (HALF_CODE.test(text) && HALF_CODE.test(words[i + 1]?.text ?? "") && near(i, 5, 7, CODE_WORD)) mark([word, words[i + 1]], "code");
     else if (DATE.test(text) && near(i, 4, 0, BIRTH_WORD)) mark([word], "birthday");
-    else if (!/[$€£]/.test(text) && (MASKED.test(text) || digitsIn(text) >= 9 || (digitsIn(text) >= 4 && !DATE.test(text) && near(i, 3, 0, NUMBER_LABEL)))) {
+    else if (!/[$€£]/.test(text) && (MASKED.test(text) || (digitsIn(text) >= 9 && !PHONE.test(text)) || (digitsIn(text) >= 4 && !DATE.test(text) && near(i, 3, 0, NUMBER_LABEL)))) {
       mark([word], "number");
     }
 
@@ -181,12 +182,12 @@ export function detect(words) {
 
 // Part of a link, a price, a date or a time. Even when it's blurry, it isn't personal.
 const HARMLESS = /https?|www\.|:\/\/|\.(com|net|org)\b|[$€£%]|^\W*\d{1,2}[/:.]\d{1,2}([/:.]\d{2,4})?\W*$/i;
-const maybePersonal = (text) => EMAIL_PIECE.test(text) || (digitsIn(text) >= 4 && !HARMLESS.test(text));
+export const maybePersonal = (text) => EMAIL_PIECE.test(text) || (digitsIn(text) >= 4 && !HARMLESS.test(text));
 
 // For a real picture. Blurry words, icons and lines turn up in every screenshot, and
 // covering them all hid the message without protecting anyone. So an unclear word only
 // starts out covered if it could be an email address or a long number, and a spot with
-// no words only if it's a photo. The others are "optional": one tap covers them.
+// no words only if it's a photo or it looks like one of those up close. The others are "optional": one tap covers them.
 // If too much of it is unclear, it stops, because a wrong "all clear" is worse than no answer.
 export function detectInPicture(words, unread = []) {
   const real = words.filter((w) => /[A-Za-z0-9]{2}/.test(w.text));
@@ -198,6 +199,6 @@ export function detectInPicture(words, unread = []) {
   const unclear = words
     .filter((w) => w.unreadable && !/^[-–—·•.,:+|~'’]+$/.test(w.text) && !covered(w))
     .map(({ x, y, w, h, text }) => ({ kind: "unclear", x, y, w, h, text, optional: !maybePersonal(text) }));
-  const spots = unread.map(({ x, y, w, h, photo }) => ({ kind: photo ? "photo" : "unread", x, y, w, h, text: "", optional: !photo }));
+  const spots = unread.map(({ x, y, w, h, photo, personal }) => ({ kind: photo ? "photo" : "unread", x, y, w, h, text: "", optional: !photo && !personal }));
   return { ok: true, regions: [...regions, ...unclear, ...spots] };
 }

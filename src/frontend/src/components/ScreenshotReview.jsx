@@ -199,7 +199,7 @@ export default function ScreenshotReview({ file, onDone }) {
       {step === "checking" && (
         <>
           <p>
-            This is what Porter would see. I covered what I found, but I can miss things, like a name at the top, blurry writing or a face in a photo.
+            This is what Porter would see. {listed.length ? "I covered what I found, but I can miss things" : "I didn’t find anything personal, but I can miss things"}, like a name at the top, blurry writing or a face in a photo.
             Tap a word to cover it, or tap a cover to take it off. Leave the link and what they’re asking for, because those are clues.
           </p>
           <div className="review-body">

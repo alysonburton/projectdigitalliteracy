@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 
 import { detect, detectInPicture, findPersonalDetails, layoutWords } from "../../src/frontend/src/redaction/detect.js";
 import { SAMPLE_SCREENSHOTS } from "../../src/frontend/src/redaction/fixtures.js";
-import { combineReadings, findUnread, flipColors, isPhoto, toWords } from "../../src/frontend/src/redaction/readPicture.js";
+import { boostContrast, combineReadings, findUnread, flipColors, isPhoto, toWords } from "../../src/frontend/src/redaction/readPicture.js";
 import { COVER, checkRegion, pad, redactPixels } from "../../src/frontend/src/redaction/redact.js";
 import { createFakeReceiver, createSendGate, fingerprint } from "../../src/frontend/src/redaction/sendGate.js";
 
@@ -195,6 +195,7 @@ describe("personal details in a real picture", () => {
     ["My name is Robert Hale and I need help", ["name: Robert Hale"]],
     ["Your card ending in 4821 was charged $940.00", ["number: 4821"]],
     ["Account number: 0048-2291-7736.", ["number: 0048-2291-7736."]],
+    ["call 555-010-9999", ["phone: 555-010-9999"]],
     ["SSN 123-45-6789", ["number: 123-45-6789"]],
     ["730 118 is your Harbor Bank code.", ["code: 730 118"]],
     ["G-482913 is your verification code", ["code: G-482913"]],
@@ -295,5 +296,20 @@ describe("a picture the reader had trouble with", () => {
 
   it("flips white writing on a colored bubble to black on white", () => {
     assert.deepEqual([...flipColors([255, 255, 255, 255, 52, 199, 89, 255])], [0, 0, 0, 255, 255, 255, 255, 255]);
+  });
+});
+
+describe("pale writing", () => {
+  const gray = (...values) => values.flatMap((v) => [v, v, v, 255]);
+
+  it("turns pale gray on white, and white on a dark button, into dark on white", () => {
+    assert.deepEqual([...boostContrast(gray(255, 255, 255, 200, 255))], gray(255, 255, 255, 0, 255));
+    assert.deepEqual([...boostContrast(gray(100, 100, 100, 255, 100))], gray(255, 255, 255, 0, 255));
+  });
+
+  it("covers an unread spot that looked like a number up close, and leaves the others optional", () => {
+    const words = ["Pay", "the", "fee"].map((text, i) => ({ text, line: 0, x: i * 50, y: 10, w: 40, h: 20 }));
+    const spots = [{ x: 0, y: 50, w: 90, h: 20, personal: true }, { x: 0, y: 90, w: 90, h: 20 }];
+    assert.deepEqual(detectInPicture(words, spots).regions.map((r) => r.optional), [false, true]);
   });
 });

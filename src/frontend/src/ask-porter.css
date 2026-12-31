@@ -82,6 +82,7 @@
 .review-word:focus-visible,.review-spot:focus-visible {outline:3px solid #1d1a3d;outline-offset:1px;box-shadow:0 0 0 7px var(--focus);z-index:1}
 .review-spot {border:2px dashed #fff;pointer-events:none}
 .review-tools,.review-actions {display:flex;flex-wrap:wrap;gap:.6rem}
+.review-actions {margin-top:1rem}
 .review-tools p {flex:1 0 100%;margin:0}
 .review-list {
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.15rem 1rem;margin:1rem 0;padding:.4rem .85rem .6rem;
