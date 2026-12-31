@@ -127,7 +127,7 @@ This file preserves meaningful product and engineering reasoning so the project 
 
 **Context:** The privacy step from Unit 5 was always meant for Porter. The lessons, the game and Porter's chat work now, so it's time to connect them.
 
-**Decision:** A learner can add their own screenshot in Ask Porter. It's read and covered in their browser, they check it, and only the covered copy is sent. Anything the app can't read starts out covered. Porter still explains clues and a next step. He never says a message is safe.
+**Decision:** A learner can add their own screenshot in Ask Porter. It's read and covered in their browser, they check it, and only the covered copy is sent. It covers personal details and photos. Icons, links and other things it can't read stay visible, because covering them hid the message without protecting anyone. Porter still explains clues and a next step. He never says a message is safe.
 
 **Still open:** OpenAI may train on what this project's key sends, so testing stays on made-up screenshots until that changes.
 

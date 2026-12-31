@@ -118,9 +118,11 @@ export function findPersonalDetails(words) {
 
     const afterNameIs = /^(is|is:)$/i.test(text) && /^name$/i.test(words[i - 1]?.text ?? "");
     if (GREETING.test(text) || NAME_LABEL.test(text) || afterNameIs) {
-      // The name is the capitalized words after the greeting, up to the comma.
+      // The name is the capitalized words after the greeting, up to the comma. After
+      // "my name is", the last name can be on the next line.
       const name = [];
-      for (let k = i + 1; k < words.length && words[k].line === word.line && name.length < 3; k++) {
+      const lastLine = word.line + (afterNameIs ? 1 : 0);
+      for (let k = i + 1; k < words.length && words[k].line >= word.line && words[k].line <= lastLine && name.length < 3; k++) {
         const candidate = words[k].text;
         if (GREETING.test(candidate)) continue; // "Dear Mrs. Lopez"
         const lowercaseName = name.length === 0 && /^[a-z'’-]+,$/.test(candidate); // "hi maria,"
@@ -177,10 +179,15 @@ export function detect(words) {
   return { ok: true, regions: findPersonalDetails(words) };
 }
 
-// For a real picture. A few unclear words are normal (icons, a logo), so those get
-// covered too. If too much of it is unclear, it stops, because a wrong "all clear"
-// is worse than no answer.
-// "Unread" boxes are spots that look like writing or a photo but gave no words.
+// Part of a link, a price, a date or a time. Even when it's blurry, it isn't personal.
+const HARMLESS = /https?|www\.|:\/\/|\.(com|net|org)\b|[$€£%]|^\W*\d{1,2}[/:.]\d{1,2}([/:.]\d{2,4})?\W*$/i;
+const maybePersonal = (text) => EMAIL_PIECE.test(text) || (digitsIn(text) >= 4 && !HARMLESS.test(text));
+
+// For a real picture. Blurry words, icons and lines turn up in every screenshot, and
+// covering them all hid the message without protecting anyone. So an unclear word only
+// starts out covered if it could be an email address or a long number, and a spot with
+// no words only if it's a photo. The others are "optional": one tap covers them.
+// If too much of it is unclear, it stops, because a wrong "all clear" is worse than no answer.
 export function detectInPicture(words, unread = []) {
   const real = words.filter((w) => /[A-Za-z0-9]{2}/.test(w.text));
   const clear = real.filter((w) => !w.unreadable);
@@ -188,6 +195,9 @@ export function detectInPicture(words, unread = []) {
   if (clear.length < real.length * 0.7) return { ok: false, reason: "unreadable" };
   const regions = findPersonalDetails(words);
   const covered = (w) => regions.some((r) => w.x >= r.x && w.y >= r.y && w.x + w.w <= r.x + r.w && w.y + w.h <= r.y + r.h);
-  const unclear = words.filter((w) => w.unreadable && !/^[-–—·•.,:+|~'’]+$/.test(w.text) && !covered(w)).map(({ x, y, w, h, text }) => ({ kind: "unclear", x, y, w, h, text }));
-  return { ok: true, regions: [...regions, ...unclear, ...unread.map((box) => ({ ...box, kind: "unread", text: "" }))] };
+  const unclear = words
+    .filter((w) => w.unreadable && !/^[-–—·•.,:+|~'’]+$/.test(w.text) && !covered(w))
+    .map(({ x, y, w, h, text }) => ({ kind: "unclear", x, y, w, h, text, optional: !maybePersonal(text) }));
+  const spots = unread.map(({ x, y, w, h, photo }) => ({ kind: photo ? "photo" : "unread", x, y, w, h, text: "", optional: !photo }));
+  return { ok: true, regions: [...regions, ...unclear, ...spots] };
 }

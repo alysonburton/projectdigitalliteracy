@@ -10,9 +10,9 @@ import { createSendGate } from "../redaction/sendGate.js";
 
 const KIND = {
   name: "Name", phone: "Phone number", code: "Sign-in code", email: "Email address", number: "Account or ID number",
-  address: "Address", birthday: "Birthday", unclear: "Hard to read", unread: "Picture, or something I couldn’t read", word: "You covered",
+  address: "Address", birthday: "Birthday", unclear: "Hard to read", photo: "Photo", unread: "Something I couldn’t read", word: "You covered",
 };
-const NO_WORDS = ["unclear", "unread"]; // a bad guess at the words would only confuse people
+const NO_WORDS = ["unclear", "unread", "photo"]; // a bad guess at the words would only confuse people
 const COVER = [142, 92, 196, 255]; // purple, because a black cover disappears on a dark screenshot
 const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
@@ -72,7 +72,7 @@ export default function ScreenshotReview({ file, onDone }) {
         pixels.current = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
         // Top to bottom, then left to right, so the arrow keys follow the page.
         setItems([...others, ...suggested].sort((a, b) => (Math.abs(a.y - b.y) > Math.min(a.h, b.h) / 2 ? a.y - b.y : a.x - b.x)));
-        setCovered(new Set(suggested.map((region) => region.id)));
+        setCovered(new Set(suggested.filter((region) => !region.optional).map((region) => region.id)));
         setStep("checking");
       } catch {
         if (!left) stop("The part that reads pictures didn’t start.");
@@ -184,7 +184,7 @@ export default function ScreenshotReview({ file, onDone }) {
     width: `${(box.w / width) * 100}%`, height: `${(box.h / height) * 100}%`,
   });
   const label = (item) => (NO_WORDS.includes(item.kind) ? KIND[item.kind] : `${KIND[item.kind]}: ${item.text.replace(/^<|[,.;:>]+$/g, "")}`);
-  const listed = items.filter((item) => item.kind !== "word" || covered.has(item.id));
+  const listed = items.filter((item) => (item.kind !== "word" && !item.optional) || covered.has(item.id));
 
   return (
     <section className="review" aria-labelledby="review-title">
@@ -199,7 +199,7 @@ export default function ScreenshotReview({ file, onDone }) {
       {step === "checking" && (
         <>
           <p>
-            This is what Porter would see. I covered what I found, but I can miss things, like a name at the top or a face in a photo.
+            This is what Porter would see. I covered what I found, but I can miss things, like a name at the top, blurry writing or a face in a photo.
             Tap a word to cover it, or tap a cover to take it off. Leave the link and what they’re asking for, because those are clues.
           </p>
           <div className="review-body">

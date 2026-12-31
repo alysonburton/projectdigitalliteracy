@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 
 import { detect, detectInPicture, findPersonalDetails, layoutWords } from "../../src/frontend/src/redaction/detect.js";
 import { SAMPLE_SCREENSHOTS } from "../../src/frontend/src/redaction/fixtures.js";
-import { combineReadings, findUnread, flipColors, toWords } from "../../src/frontend/src/redaction/readPicture.js";
+import { combineReadings, findUnread, flipColors, isPhoto, toWords } from "../../src/frontend/src/redaction/readPicture.js";
 import { COVER, checkRegion, pad, redactPixels } from "../../src/frontend/src/redaction/redact.js";
 import { createFakeReceiver, createSendGate, fingerprint } from "../../src/frontend/src/redaction/sendGate.js";
 
@@ -229,11 +229,39 @@ describe("personal details in a real picture", () => {
 describe("a picture the reader had trouble with", () => {
   const word = (text, x, unreadable = false, line = 0) => ({ text, line, x, y: 10, w: 40, h: 20, unreadable });
 
-  it("covers a few unclear words and anything it couldn't read", () => {
-    const photo = { x: 0, y: 100, w: 50, h: 50 };
-    const result = detectInPicture([word("Pay", 0), word("the", 50), word("fee", 100), word("today", 150), word("q%7", 200, true)], [photo]);
-    assert.equal(result.ok, true);
-    assert.deepEqual(result.regions.map((r) => r.kind), ["unclear", "unread"]);
+  const clear = [word("Pay", 0), word("the", 50), word("fee", 100), word("today", 150), word("at", 200), word("home", 250), word("now", 300)];
+  const startsCovered = (words, unread) => detectInPicture(words, unread).regions.filter((r) => !r.optional).map((r) => r.text || r.kind);
+
+  it("leaves icons, blurry words and blurry links alone, but keeps them one tap away", () => {
+    const icon = { x: 0, y: 100, w: 50, h: 50 };
+    const blurry = [word("q%7", 350, true), word("https://shop.example/s/2027", 400, true), word("12/31/2026", 450, true)];
+    assert.deepEqual(startsCovered([...clear, ...blurry], [icon]), []);
+    assert.deepEqual(detectInPicture([...clear, ...blurry], [icon]).regions.map((r) => r.kind), ["unclear", "unclear", "unclear", "unread"]);
+  });
+
+  it("still covers a photo, and blurry writing that could be personal", () => {
+    const photo = { x: 0, y: 100, w: 50, h: 50, photo: true };
+    assert.deepEqual(startsCovered([...clear, word("0l0-7781", 350, true), word("maria@exam", 400, true)], [photo]), ["maria@exam", "0l0-7781", "photo"]);
+  });
+
+  it("covers a last name that wraps onto the next line", () => {
+    const reply = [word("My", 0), word("name", 50), word("is", 100), word("Carol", 150), word("Whitman.", 0, false, 1), word("My", 50, false, 1), word("Harbor", 100, false, 1)];
+    assert.deepEqual(startsCovered(reply), ["Carol", "Whitman."]);
+  });
+
+  it("knows a photo from gray blur, an icon and a link", () => {
+    const image = { width: 200, height: 200, data: new Uint8ClampedArray(200 * 200 * 4).fill(255) };
+    const box = { x: 20, y: 20, w: 80, h: 80 };
+    const paint = (color) => {
+      for (let y = 20; y < 100; y++) for (let x = 20; x < 100; x++) image.data.set([...color(x, y), 255], (y * 200 + x) * 4);
+    };
+    paint((x, y) => [x * 2, 120, y * 2]);
+    assert.equal(isPhoto(image, box), true);
+    assert.equal(isPhoto(image, { ...box, w: 10 }), false);
+    paint((x, y) => [x + y, x + y, x + y]);
+    assert.equal(isPhoto(image, box), false);
+    paint((x) => (x % 4 ? [38, 38, 40] : [59, 130, 246]));
+    assert.equal(isPhoto(image, box), false);
   });
 
   it("stops when too much is unclear, or there's hardly any writing", () => {

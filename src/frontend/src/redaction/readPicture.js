@@ -69,8 +69,7 @@ export function combineReadings(first, second) {
 }
 
 // Finds spots with a lot of fine detail where no words were read: a photo, a logo,
-// or writing the reader missed. Nobody can promise those are harmless, so they
-// start out covered. It looks at how much the brightness changes inside small squares.
+// or writing the reader missed. It looks at how much the brightness changes inside small squares.
 export function findUnread({ width, height, data }, words) {
   const size = Math.max(8, Math.round(Math.sqrt(width * height) / 90));
   const cols = Math.ceil(width / size);
@@ -136,6 +135,27 @@ export function findUnread({ width, height, data }, words) {
   return boxes;
 }
 
+// Tells a photo from the icons, lines and blurry writing that also have no words. A photo
+// is a good size both ways and full of different colors.
+export function isPhoto({ width, height, data }, box) {
+  const small = Math.min(width, height) * 0.07;
+  if (box.w < small || box.h < small) return false;
+  const colors = new Set();
+  let colorful = 0;
+  let seen = 0;
+  const step = Math.max(1, Math.floor(Math.min(box.w, box.h) / 60));
+  for (let y = box.y; y < box.y + box.h; y += step)
+    for (let x = box.x; x < box.x + box.w; x += step) {
+      const i = (y * width + x) * 4;
+      const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+      seen++;
+      if (Math.max(r, g, b) - Math.min(r, g, b) < 24) continue;
+      colorful++;
+      colors.add(((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4));
+    }
+  return colorful > seen * 0.25 && colors.size >= 30;
+}
+
 // Reads the picture. Returns the words, plus the spots it couldn't read.
 export async function readPicture(canvas) {
   const { createWorker, OEM, PSM } = await import("tesseract.js");
@@ -168,7 +188,7 @@ export async function readPicture(canvas) {
     flip({ x: 0, y: 0, w: width, h: height }, 1);
     let words = combineReadings(first, await read(flipped));
     // Small writing on a button gets one more try, up close. It only counts if every bit
-    // of it comes out clear. Otherwise the whole spot stays covered, not just part of it.
+    // of it comes out clear. Otherwise the whole spot counts as unread.
     const buttons = findUnread(image, words).filter((box) => box.w > box.h * 2 && box.h < height * 0.1).slice(0, 8);
     for (const box of buttons) {
       flip(box, 3);
@@ -177,7 +197,10 @@ export async function readPicture(canvas) {
       const more = combineReadings(words, close.map((word) => ({ ...word, x: word.x + box.x, y: word.y + box.y, at: word.at + box.x })));
       if (!findUnread(image, more).some((left) => touches(left, box))) words = more;
     }
-    return { words, unread: findUnread(image, words) };
+    // The reader sometimes "sees" a blurry letter or two inside a photo, so those don't count here.
+    const photos = findUnread(image, words.filter((word) => !word.unreadable)).filter((box) => isPhoto(image, box));
+    const others = findUnread(image, words).filter((box) => !photos.some((photo) => touches(box, photo)));
+    return { words, unread: [...photos.map((box) => ({ ...box, photo: true })), ...others] };
   } finally {
     await worker.terminate();
     flipped.width = 0;
